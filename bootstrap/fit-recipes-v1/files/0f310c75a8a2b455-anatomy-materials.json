@@ -1,0 +1,1570 @@
+{
+  "schema": 1,
+  "status": "literature_informed_priors_not_calibrated",
+  "reference_conditions": {
+    "ct_kvp": 120,
+    "mr_field_t": 1.5,
+    "ct_contrast": "unenhanced; absent iodine_mg_ml means no additive iodine",
+    "us_frequency_unit": "MHz",
+    "us_attenuation_law": "alpha_db_per_cm(f) = attenuation_db_cm_at_1mhz * (f / 1 MHz)^attenuation_power"
+  },
+  "scope": "Optional input catalog for CADS fitted-chest labels from chest_fit/build_labels.py and tube_vessels.py at main 122db2f. Name mapping, not numeric voxel IDs; current rendering defaults unchanged.",
+  "evidence_policy": "Every material is a prior. Provenance within each modality distinguishes literature values, inherited priors and assumed surrogates. All US diffuse amplitudes, new-organ MR PD and T2* are uncalibrated. No fitting or population-average claim.",
+  "integration_notes": [
+    "ct/mr/us blocks use the existing CTRole/MRRole/AcousticRole input field names. They are per-material values, not a new camera/acquisition preset.",
+    "Elemental compositions are reference metadata for a future composition-aware CT engine. Current CT uses HU with water/bone and optional iodine bases, not these fractions. Composition-reference density is not necessarily the bulk/effective US density.",
+    "Unsplit labels with multiple regions and no material require an explicit region; no silent lumen/wall, tissue/air or CSF/cord averaging. The named regions are a contract for future geometry, not claims that the current mesh separates them.",
+    "Heart (fitted) delegates to native tissue/cavity/valve properties. HOLE is invalid, not soft tissue. Generic body/other labels use an explicitly uncertain soft-tissue surrogate, not the chest builder coarse fat class.",
+    "No native blood velocities, gadolinium kinetics, respiratory motion, US fibre directions or layer thicknesses are manufactured by this catalog. MR is pinned to 1.5 T; 3 T requires separately sourced values."
+  ],
+  "sources": {
+    "nist_icru44": {
+      "title": "NIST X-ray mass attenuation: ICRU-44 material compositions, Table 2",
+      "url": "https://pml.nist.gov/PhysRefData/XrayMassCoef/tab2.html",
+      "use": "Elemental mass fractions and nominal composition-reference density; organ substitutions are declared, not organ-specific measurements."
+    },
+    "de_bazelaire_2004": {
+      "title": "de Bazelaire et al., Radiology 230:652-659 (2004), Tables 1-2",
+      "url": "https://doi.org/10.1148/radiol.2303021331",
+      "full_text_url": "https://dash.harvard.edu/bitstreams/40e213b7-1731-479f-b6c3-1224f9b5c4da/download",
+      "use": "In-vivo 1.5 T T1/T2 means for abdominal tissues; small healthy cohort. PD and T2* are not supplied by these tables."
+    },
+    "stanisz_2005": {
+      "title": "Stanisz et al., Magn Reson Med 54:507-512 (2005)",
+      "url": "https://doi.org/10.1002/mrm.20605",
+      "use": "Existing cardiac material priors; includes animal/ex-vivo tissues and human blood, not a universal in-vivo human atlas."
+    },
+    "ct_variability_2014": {
+      "title": "CT Hounsfield Numbers of Soft Tissues on Unenhanced Abdominal CT Scans: Variability Between Two Different Manufacturers MDCT Scanners",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015439/",
+      "use": "Unenhanced organ/fat/muscle HU variability; rounded priors are not scanner-independent population means."
+    },
+    "gray_2022": {
+      "title": "Effects of human tissue acoustic properties, abdominal wall shape, and respiratory motion on ultrasound-mediated hyperthermia for targeted drug delivery to pancreatic tumors, Table 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9612938/",
+      "use": "Density, sound speed and attenuation simulation priors; human pancreas measurements distinguished from literature/model values."
+    },
+    "gray_2024": {
+      "title": "Gray et al., Sound speed and attenuation of human pancreas and pancreatic tumors, Med Phys 51:809-825",
+      "url": "https://doi.org/10.1002/mp.16622",
+      "use": "Context for human versus non-human ex-vivo pancreas acoustic differences; not clinical backscatter calibration."
+    },
+    "itis_2025": {
+      "title": "IT IS Tissue Properties Database v5.0 (2025)",
+      "url": "https://itis.swiss/virtual-population/tissue-properties/downloads/database-v5-0",
+      "use": "Reference and substitution guidance, not an assertion that every illustrative value below was extracted from this database."
+    },
+    "existing_priors": {
+      "title": "Frozen existing renderer priors at main 122db2f",
+      "paths": [
+        "src/cardioforger/imaging/configs/ct_materials_default.json",
+        "src/cardioforger/imaging/configs/mr_materials_default.json",
+        "src/cardioforger/imaging/configs/acoustic_materials_realism.json"
+      ],
+      "use": "Preserved input conventions and explicitly uncalibrated cardiac/thorax priors; appearance values are assumptions."
+    }
+  },
+  "compositions": {
+    "water": {
+      "density_kg_m3": 1000,
+      "element_mass_fractions": {
+        "H": 0.111898,
+        "O": 0.888102
+      },
+      "source_id": "nist_icru44"
+    },
+    "air": {
+      "density_kg_m3": 1.205,
+      "element_mass_fractions": {
+        "C": 0.000124,
+        "N": 0.755268,
+        "O": 0.231781,
+        "Ar": 0.012827
+      },
+      "source_id": "nist_icru44"
+    },
+    "adipose": {
+      "density_kg_m3": 950,
+      "element_mass_fractions": {
+        "H": 0.114,
+        "C": 0.598,
+        "N": 0.007,
+        "O": 0.278,
+        "Na": 0.001,
+        "S": 0.001,
+        "Cl": 0.001
+      },
+      "source_id": "nist_icru44"
+    },
+    "blood": {
+      "density_kg_m3": 1060,
+      "element_mass_fractions": {
+        "H": 0.102,
+        "C": 0.11,
+        "N": 0.033,
+        "O": 0.745,
+        "Na": 0.001,
+        "P": 0.001,
+        "S": 0.002,
+        "Cl": 0.003,
+        "K": 0.002,
+        "Fe": 0.001
+      },
+      "source_id": "nist_icru44"
+    },
+    "cortical_bone": {
+      "density_kg_m3": 1920,
+      "element_mass_fractions": {
+        "H": 0.034,
+        "C": 0.155,
+        "N": 0.042,
+        "O": 0.435,
+        "Na": 0.001,
+        "Mg": 0.002,
+        "P": 0.103,
+        "S": 0.003,
+        "Ca": 0.225
+      },
+      "source_id": "nist_icru44"
+    },
+    "brain": {
+      "density_kg_m3": 1040,
+      "element_mass_fractions": {
+        "H": 0.107,
+        "C": 0.145,
+        "N": 0.022,
+        "O": 0.712,
+        "Na": 0.002,
+        "P": 0.004,
+        "S": 0.002,
+        "Cl": 0.003,
+        "K": 0.003
+      },
+      "source_id": "nist_icru44"
+    },
+    "breast": {
+      "density_kg_m3": 1020,
+      "element_mass_fractions": {
+        "H": 0.106,
+        "C": 0.332,
+        "N": 0.03,
+        "O": 0.527,
+        "Na": 0.001,
+        "P": 0.001,
+        "S": 0.002,
+        "Cl": 0.001
+      },
+      "source_id": "nist_icru44"
+    },
+    "lung_parenchyma": {
+      "density_kg_m3": 1050,
+      "element_mass_fractions": {
+        "H": 0.103,
+        "C": 0.105,
+        "N": 0.031,
+        "O": 0.749,
+        "Na": 0.002,
+        "P": 0.002,
+        "S": 0.003,
+        "Cl": 0.003,
+        "K": 0.002
+      },
+      "source_id": "nist_icru44"
+    },
+    "skeletal_muscle": {
+      "density_kg_m3": 1050,
+      "element_mass_fractions": {
+        "H": 0.102,
+        "C": 0.143,
+        "N": 0.034,
+        "O": 0.71,
+        "Na": 0.001,
+        "P": 0.002,
+        "S": 0.003,
+        "Cl": 0.001,
+        "K": 0.004
+      },
+      "source_id": "nist_icru44"
+    },
+    "soft_tissue": {
+      "density_kg_m3": 1060,
+      "element_mass_fractions": {
+        "H": 0.102,
+        "C": 0.143,
+        "N": 0.034,
+        "O": 0.708,
+        "Na": 0.002,
+        "P": 0.003,
+        "S": 0.003,
+        "Cl": 0.002,
+        "K": 0.003
+      },
+      "source_id": "nist_icru44"
+    }
+  },
+  "materials": {
+    "air": {
+      "composition_id": "air",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": -1000,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: air outside the body is -1000 HU by definition of the HU scale (ambient air at the scan table)."
+      },
+      "mr": {
+        "pd_relative": 1e-06,
+        "t1_ms": 1000,
+        "t2_ms": 50,
+        "t2star_ms": 1.0,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Air: proton density 1e-6 of water is a DOCUMENTED PLACEHOLDER, because pd_relative must be positive; the signal is effectively zero. T1, T2 and T2* are arbitrary and irrelevant at that density."
+      },
+      "us": {
+        "density_kg_m3": 1.2,
+        "sound_speed_m_s": 343,
+        "attenuation_db_cm_at_1mhz": 100.0,
+        "attenuation_power": 2.0,
+        "diffuse_rms_relative": 0.0,
+        "provenance": "Air at room temperature: density 1.2 kg/m^3 and speed 343 m/s are standard values; the attenuation is an ASSUMED very high effective value (air is a total reflector for imaging, the engine does not propagate in it); no scatterers.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Effective propagation/near-zero positive MR PD placeholders from current engine; gas interfaces and reverberation are not resolved by these constants."
+    },
+    "blood": {
+      "composition_id": "blood",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 45,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: unenhanced blood typically 40-50 HU; CCTA arterial-phase enhancement of the left heart and aorta assumed at 350 HU plateau with the right heart unenhanced; no bolus kinetics, mixing or recirculation modelled."
+      },
+      "mr": {
+        "pd_relative": 0.85,
+        "t1_ms": 1441,
+        "t2_ms": 290,
+        "t2star_ms": 60,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. T1 1441 ms and T2 290 ms for blood from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density relative to water (~0.85) and T2* (~60 ms, oxygenation dependent) are assumed."
+      },
+      "us": {
+        "density_kg_m3": 1049,
+        "sound_speed_m_s": 1590,
+        "attenuation_db_cm_at_1mhz": 0.0596,
+        "attenuation_power": 1.56,
+        "diffuse_rms_relative": 0.015,
+        "provenance": "Whole human blood 37C measured density/speed and attenuation fit (Treeby 2011, PMID 21208728); relative diffuse amplitude assumed.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Unenhanced, zero added iodine. Flow and contrast timing are acquisition/run inputs, not a fixed anatomy property. Oxygenation/haematocrit dependence omitted."
+    },
+    "myocardium": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 40,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: unenhanced myocardium typically 30-50 HU at 120 kVp; no myocardial perfusion enhancement modelled."
+      },
+      "mr": {
+        "pd_relative": 0.8,
+        "t1_ms": 1030,
+        "t2_ms": 40,
+        "t2star_ms": 35,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. T1 1030 ms and T2 40 ms for (bovine) heart tissue from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density relative to water (~0.8) and T2* (~35 ms, typical normal septal value at 1.5 T) are assumed."
+      },
+      "us": {
+        "density_kg_m3": 1050,
+        "sound_speed_m_s": 1580,
+        "attenuation_db_cm_at_1mhz": 1.0,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.25,
+        "backscatter_anisotropy_db": 21.3,
+        "provenance": "Illustrative density/sound speed and attenuation prior. Quarter-strength diffuse amplitude selected in the saved-heart visual comparison. Yociss/Fei angle fit (21 MHz excised rat myocardium), 21.3 dB contrast, applied at clinical frequency as an uncalibrated prior; not human scanner calibration. Independent realism.fibre_strength and myocardial_strength multiply these source parameters.",
+        "backscatter_anisotropy_model": "yociss_fei_2021"
+      },
+      "limits": "Composition uses generic soft tissue. Native heart sublabels and fibre directions must remain authoritative."
+    },
+    "valve": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 60,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: valve tissue/annulus treated as soft tissue (roughly 50-100 HU unenhanced); calcification not modelled."
+      },
+      "mr": {
+        "pd_relative": 0.75,
+        "t1_ms": 1000,
+        "t2_ms": 40,
+        "t2star_ms": 25,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Valve leaflet tissue: ASSUMED myocardium-like T1/T2 (compare heart in Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T); proton density and T2* assumed."
+      },
+      "us": {
+        "density_kg_m3": 1120,
+        "sound_speed_m_s": 1650,
+        "attenuation_db_cm_at_1mhz": 0.8,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.2,
+        "provenance": "Unmeasured collagenous-shell surrogate retained from the sibling catalog; needs calibration.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Unmeasured collagenous-tissue surrogate; geometry and fibre orientation are separate inputs."
+    },
+    "vessel_wall": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 45,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: vessel wall about soft tissue, 40-50 HU."
+      },
+      "mr": {
+        "pd_relative": 0.8,
+        "t1_ms": 1008,
+        "t2_ms": 44,
+        "t2star_ms": 30,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Vessel wall: ASSUMED equal to skeletal muscle, T1 1008 ms and T2 44 ms from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density relative to water (~0.8) and T2* (~30 ms) are assumed."
+      },
+      "us": {
+        "density_kg_m3": 1085,
+        "sound_speed_m_s": 1565,
+        "attenuation_db_cm_at_1mhz": 0.6,
+        "attenuation_power": 1.1,
+        "diffuse_rms_relative": 0.4,
+        "provenance": "Artery surrogate from histology-phantom study (PMC13201891); not a measured aorta/vein map.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Wall only, never the blood-filled interior. No layer-resolved elastin/collagen model."
+    },
+    "fat": {
+      "composition_id": "adipose",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": -100,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: adipose tissue typically -120 to -80 HU."
+      },
+      "mr": {
+        "pd_relative": 0.9,
+        "t1_ms": 260,
+        "t2_ms": 70,
+        "t2star_ms": 20,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Adipose tissue: assumed textbook values (T1 about 250-290 ms, T2 about 60-85 ms at 1.5 T; approximate, not taken from a single table); proton density, T2* assumed. Chemical shift of the fat methylene peak about -3.4 ppm relative to water is recorded but NOT modelled.",
+        "chemical_shift_ppm": -3.4
+      },
+      "us": {
+        "density_kg_m3": 911,
+        "sound_speed_m_s": 1440,
+        "attenuation_db_cm_at_1mhz": 1.1,
+        "attenuation_power": 1.1,
+        "diffuse_rms_relative": 0.22,
+        "provenance": "Histology-phantom global parameters (PMC13201891); not epicardial fat of this subject.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Effective fat prior; MR chemical shift is recorded but support depends on the selected engine."
+    },
+    "muscle": {
+      "composition_id": "skeletal_muscle",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 55,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: skeletal muscle typically 40-60 HU."
+      },
+      "mr": {
+        "pd_relative": 0.8,
+        "t1_ms": 1008,
+        "t2_ms": 44,
+        "t2star_ms": 30,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. T1 1008 ms and T2 44 ms for skeletal muscle from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density and T2* assumed."
+      },
+      "us": {
+        "density_kg_m3": 1085,
+        "sound_speed_m_s": 1585,
+        "attenuation_db_cm_at_1mhz": 0.6,
+        "attenuation_power": 1.1,
+        "diffuse_rms_relative": 0.55,
+        "provenance": "Histology-phantom parameters (PMC13201891); anisotropy not resolved.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Native fibre directions are separate from scalar material priors; no invented directions for chest muscles."
+    },
+    "skin": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 40,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: skin typically 30-60 HU."
+      },
+      "mr": {
+        "pd_relative": 0.7,
+        "t1_ms": 800,
+        "t2_ms": 45,
+        "t2star_ms": 25,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Skin: ASSUMED approximate textbook values (T1 about 800 ms, T2 about 45 ms at 1.5 T); proton density and T2* assumed."
+      },
+      "us": {
+        "density_kg_m3": 1100,
+        "sound_speed_m_s": 1600,
+        "attenuation_db_cm_at_1mhz": 0.8,
+        "attenuation_power": 1.1,
+        "diffuse_rms_relative": 0.6,
+        "provenance": "Histology-phantom parameters (PMC13201891); relative diffuse amplitude assumed.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Generic soft-tissue composition; skin layers not resolved."
+    },
+    "connective": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 40,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: connective tissue about 30-60 HU."
+      },
+      "mr": {
+        "pd_relative": 0.65,
+        "t1_ms": 700,
+        "t2_ms": 35,
+        "t2star_ms": 15,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Connective tissue (fascia, tendon-like): ASSUMED approximate values with reduced proton density and short T2; not from a single table."
+      },
+      "us": {
+        "density_kg_m3": 1100,
+        "sound_speed_m_s": 1600,
+        "attenuation_db_cm_at_1mhz": 0.6,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.15,
+        "provenance": "Unmeasured mediastinal connective-tissue surrogate from the sibling catalog.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Uncalibrated connective-tissue surrogate, not a measured fascia or cartilage composition."
+    },
+    "bone_effective": {
+      "composition_id": "cortical_bone",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 700,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: one role for cortical (above 1000 HU) and cancellous (about 300-800 HU) bone of the sternum and spine, set to about 700 HU; the shell and core are not resolved separately."
+      },
+      "mr": {
+        "pd_relative": 0.05,
+        "t1_ms": 300,
+        "t2_ms": 1.0,
+        "t2star_ms": 0.4,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Bone (cortical and cancellous as one role): ASSUMED very low proton density and very short T2/T2* (sub-millisecond to about 1 ms), so it is almost signal-free with conventional readout; T1 assumed. Marrow fat is not modelled."
+      },
+      "us": {
+        "density_kg_m3": 1900,
+        "sound_speed_m_s": 3500,
+        "attenuation_db_cm_at_1mhz": 10.0,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.15,
+        "provenance": "ASSUMED effective prior for cortical bone: density about 1900 kg/m^3, speed about 3500 m/s, attenuation of the order of 10 dB/cm/MHz (published values vary widely); sternum and spine as one role; not calibrated.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Coarse existing cortical-like surrogate for an unsplit bone label; misses marrow signal and trabecular partial volume. Prefer cortex/marrow regions when supplied."
+    },
+    "bone_cortex": {
+      "composition_id": "cortical_bone",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 700,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: one role for cortical (above 1000 HU) and cancellous (about 300-800 HU) bone of the sternum and spine, set to about 700 HU; the shell and core are not resolved separately."
+      },
+      "mr": {
+        "pd_relative": 0.05,
+        "t1_ms": 300,
+        "t2_ms": 1.0,
+        "t2star_ms": 0.4,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Bone (cortical and cancellous as one role): ASSUMED very low proton density and very short T2/T2* (sub-millisecond to about 1 ms), so it is almost signal-free with conventional readout; T1 assumed. Marrow fat is not modelled."
+      },
+      "us": {
+        "density_kg_m3": 1900,
+        "sound_speed_m_s": 3500,
+        "attenuation_db_cm_at_1mhz": 10.0,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.15,
+        "provenance": "ASSUMED effective prior for cortical bone: density about 1900 kg/m^3, speed about 3500 m/s, attenuation of the order of 10 dB/cm/MHz (published values vary widely); sternum and spine as one role; not calibrated.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Cortical bone only. Acoustic longitudinal-wave surrogate; mode conversion not modelled."
+    },
+    "lung": {
+      "composition_id": "lung_parenchyma",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": -800,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: aerated lung parenchyma typically -700 to -900 HU."
+      },
+      "mr": {
+        "pd_relative": 0.15,
+        "t1_ms": 1200,
+        "t2_ms": 30,
+        "t2star_ms": 2.0,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Inflated lung: ASSUMED low proton density (about 0.1-0.2 of water) and very short T2* (about 1-2 ms at 1.5 T) from textbook ranges; T1 and T2 assumed. T2* is not used by the bSSFP model; the low proton density alone makes lung dark here."
+      },
+      "us": {
+        "density_kg_m3": 300,
+        "sound_speed_m_s": 600,
+        "attenuation_db_cm_at_1mhz": 8.0,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.01,
+        "provenance": "Illustrative effective aerated-lung settings from the sibling catalog; not validated.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Composition is wet parenchyma, not bulk aerated lung. Bulk aeration is implicit in HU, effective acoustic density and MR PD; air-tissue microstructure is unresolved."
+    },
+    "liver": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 55,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: unenhanced liver parenchyma about 50-65 HU (non-contrast; no portal-venous enhancement is modelled)."
+      },
+      "mr": {
+        "pd_relative": 0.8,
+        "t1_ms": 576,
+        "t2_ms": 46,
+        "t2star_ms": 28,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. T1 576 ms and T2 46 ms for liver at 1.5 T from Stanisz et al., Magn Reson Med 54:507-512 (2005); proton density 0.8 and T2* 28 ms assumed (no iron or fat loading)."
+      },
+      "us": {
+        "density_kg_m3": 1060,
+        "sound_speed_m_s": 1595,
+        "attenuation_db_cm_at_1mhz": 0.5,
+        "attenuation_power": 1.1,
+        "diffuse_rms_relative": 0.5,
+        "provenance": "Liver prior: density about 1060 kg/m^3, speed about 1595 m/s and attenuation about 0.5 dB/cm/MHz are typical soft-tissue literature values (ASSUMED here, not measured on this subject); diffuse scattering strength assumed.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Generic soft-tissue composition. No iron, steatosis, perfusion or contrast kinetics. Existing liver priors retained."
+    },
+    "fluid": {
+      "composition_id": "water",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 10,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: serous fluid typically 0-20 HU."
+      },
+      "mr": {
+        "pd_relative": 1.0,
+        "t1_ms": 3000,
+        "t2_ms": 800,
+        "t2star_ms": 100,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Serous (pericardial) fluid: ASSUMED water-like free fluid, T1 about 3000 ms and T2 several hundred ms at 1.5 T; approximate, not from Stanisz et al. (2005) tissue table."
+      },
+      "us": {
+        "density_kg_m3": 1000,
+        "sound_speed_m_s": 1530,
+        "attenuation_db_cm_at_1mhz": 0.0022,
+        "attenuation_power": 2.0,
+        "diffuse_rms_relative": 0.0,
+        "provenance": "Assumed near-water/plasma surrogate from the sibling catalog.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Water-like serous/bile/contents surrogate; actual bile concentration and debris differ. Not blood."
+    },
+    "soft_tissue": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 40,
+        "provenance": "ASSUMED textbook prior, not a measurement of this subject: connective tissue about 30-60 HU."
+      },
+      "mr": {
+        "pd_relative": 0.65,
+        "t1_ms": 700,
+        "t2_ms": 35,
+        "t2star_ms": 15,
+        "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Connective tissue (fascia, tendon-like): ASSUMED approximate values with reduced proton density and short T2; not from a single table."
+      },
+      "us": {
+        "density_kg_m3": 1100,
+        "sound_speed_m_s": 1600,
+        "attenuation_db_cm_at_1mhz": 0.6,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.15,
+        "provenance": "Unmeasured mediastinal connective-tissue surrogate from the sibling catalog.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Fallback only for explicitly generic soft-tissue labels; not a claim that an unidentified region is adipose."
+    },
+    "spleen": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "ct_variability_2014",
+        "de_bazelaire_2004",
+        "gray_2022"
+      ],
+      "ct": {
+        "hu": 45,
+        "provenance": "Rounded unenhanced 120 kVp prior, 45 HU; scanner-dependent values discussed by ct_variability_2014. Not a population mean."
+      },
+      "mr": {
+        "pd_relative": 0.85,
+        "t1_ms": 1057,
+        "t2_ms": 79,
+        "t2star_ms": 35,
+        "provenance": "de_bazelaire_2004 Tables 1-2: 1.5 T in-vivo T1 1057 ms, T2 79 ms. PD .85 and T2* 35 ms assumed."
+      },
+      "us": {
+        "density_kg_m3": 1089,
+        "sound_speed_m_s": 1567,
+        "attenuation_db_cm_at_1mhz": 0.52,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.5,
+        "provenance": "gray_2022 Table 1 model priors: density 1089 kg/m3, speed 1567 m/s, attenuation .52 f dB/cm (f in MHz). Diffuse RMS .5 assumed.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Generic soft-tissue elemental surrogate; no perfusion/contrast enhancement."
+    },
+    "kidney_cortex": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "ct_variability_2014",
+        "de_bazelaire_2004",
+        "itis_2025"
+      ],
+      "ct": {
+        "hu": 30,
+        "provenance": "Rounded unenhanced renal cortex prior, 30 HU at 120 kVp, informed by ct_variability_2014 scanner variability."
+      },
+      "mr": {
+        "pd_relative": 0.85,
+        "t1_ms": 966,
+        "t2_ms": 87,
+        "t2star_ms": 40,
+        "provenance": "de_bazelaire_2004 Tables 1-2: 1.5 T T1 966 ms and T2 87 ms. PD .85 and T2* 40 ms assumed."
+      },
+      "us": {
+        "density_kg_m3": 1050,
+        "sound_speed_m_s": 1560,
+        "attenuation_db_cm_at_1mhz": 1.0,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.35,
+        "provenance": "Illustrative renal soft-tissue prior: 1050 kg/m3, 1560 m/s, 1 dB/cm at 1 MHz, linear power; diffuse RMS .35 assumed. Not extracted from an organ-specific human measurement.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Cortex only; collecting system, sinus fat and medulla are separate regions."
+    },
+    "kidney_medulla": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "de_bazelaire_2004"
+      ],
+      "ct": {
+        "hu": 30,
+        "provenance": "Assumed unenhanced 30 HU medullary surrogate; not inferred from cortical CT measurements."
+      },
+      "mr": {
+        "pd_relative": 0.85,
+        "t1_ms": 1412,
+        "t2_ms": 85,
+        "t2star_ms": 40,
+        "provenance": "de_bazelaire_2004 Tables 1-2: 1.5 T T1 1412 ms, T2 85 ms. PD .85 and T2* 40 ms assumed."
+      },
+      "us": {
+        "density_kg_m3": 1050,
+        "sound_speed_m_s": 1560,
+        "attenuation_db_cm_at_1mhz": 1.0,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.25,
+        "provenance": "Assumed same speed, density and attenuation as renal cortex; diffuse RMS .25 assumed.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "No medulla-specific acoustic or CT measurement. Cortex/medulla need geometry, not merely another number."
+    },
+    "kidney_effective": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "ct_variability_2014",
+        "de_bazelaire_2004",
+        "itis_2025"
+      ],
+      "ct": {
+        "hu": 30,
+        "provenance": "Assumed 30 HU for unresolved whole renal parenchyma, unenhanced at 120 kVp."
+      },
+      "mr": {
+        "pd_relative": 0.85,
+        "t1_ms": 1100,
+        "t2_ms": 86,
+        "t2star_ms": 40,
+        "provenance": "Illustrative single-compartment renal surrogate T1 1100 ms/T2 86 ms between de_bazelaire_2004 cortex/medulla means; PD .85/T2* 40 ms assumed. Not an exact Bloch mixture."
+      },
+      "us": {
+        "density_kg_m3": 1050,
+        "sound_speed_m_s": 1560,
+        "attenuation_db_cm_at_1mhz": 1.0,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.3,
+        "provenance": "Illustrative whole-parenchyma renal prior; diffuse RMS .3 assumed. No renal microstructure calibration.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Coarse kidney only; prefer cortex/medulla/fluid/fat region assignments when available."
+    },
+    "pancreas": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "de_bazelaire_2004",
+        "gray_2022",
+        "gray_2024"
+      ],
+      "ct": {
+        "hu": 40,
+        "provenance": "Assumed unenhanced 40 HU at 120 kVp; broad soft-tissue prior, not a measured organ average."
+      },
+      "mr": {
+        "pd_relative": 0.8,
+        "t1_ms": 584,
+        "t2_ms": 46,
+        "t2star_ms": 30,
+        "provenance": "de_bazelaire_2004 Tables 1-2: 1.5 T T1 584 ms and T2 46 ms; PD .8 and T2* 30 ms assumed."
+      },
+      "us": {
+        "density_kg_m3": 1087,
+        "sound_speed_m_s": 1549,
+        "attenuation_db_cm_at_1mhz": 0.58,
+        "attenuation_power": 1.51,
+        "diffuse_rms_relative": 0.55,
+        "provenance": "gray_2022 Table 1 human normal pancreas: speed 1549 m/s, attenuation .58 f^1.51 dB/cm (f in MHz); model density 1087 kg/m3 is a separate literature prior, not measured with those human samples. RMS .55 assumed.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Normal ex-vivo propagation data do not calibrate in-vivo backscatter or age-related fatty infiltration."
+    },
+    "adrenal": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44"
+      ],
+      "ct": {
+        "hu": 30,
+        "provenance": "Assumed normal unenhanced adrenal soft tissue at 30 HU, not a lipid-rich adenoma prior."
+      },
+      "mr": {
+        "pd_relative": 0.8,
+        "t1_ms": 900,
+        "t2_ms": 60,
+        "t2star_ms": 30,
+        "provenance": "Assumed 1.5 T soft-tissue surrogate T1 900/T2 60/T2* 30 ms, PD .8; no adrenal-specific measurement used."
+      },
+      "us": {
+        "density_kg_m3": 1050,
+        "sound_speed_m_s": 1540,
+        "attenuation_db_cm_at_1mhz": 0.5,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.4,
+        "provenance": "Assumed generic soft tissue: 1050 kg/m3, 1540 m/s, .5 dB/cm at 1 MHz, linear power, RMS .4.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Unmeasured surrogate for a small gland; not suitable for adrenal pathology classification."
+    },
+    "breast": {
+      "composition_id": "breast",
+      "source_ids": [
+        "nist_icru44"
+      ],
+      "ct": {
+        "hu": 20,
+        "provenance": "Assumed mixed glandular/fat breast 20 HU at 120 kVp; composition varies strongly between subjects."
+      },
+      "mr": {
+        "pd_relative": 0.8,
+        "t1_ms": 900,
+        "t2_ms": 60,
+        "t2star_ms": 30,
+        "provenance": "Assumed mixed-breast effective 1.5 T T1 900/T2 60/T2* 30 ms and PD .8. Not a fat/gland Bloch mixture."
+      },
+      "us": {
+        "density_kg_m3": 1020,
+        "sound_speed_m_s": 1540,
+        "attenuation_db_cm_at_1mhz": 0.75,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.5,
+        "provenance": "Assumed mixed breast propagation/scattering surrogate, density 1020 kg/m3 from nist_icru44; speed 1540 m/s, attenuation .75 dB/cm at 1 MHz and RMS .5 uncalibrated.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Mammary gland is not pure adipose. Gland/fat geometry and separate spectra needed for realistic heterogeneity."
+    },
+    "gut_wall": {
+      "composition_id": "soft_tissue",
+      "source_ids": [
+        "nist_icru44",
+        "gray_2022"
+      ],
+      "ct": {
+        "hu": 40,
+        "provenance": "Assumed unenhanced gastrointestinal wall 40 HU at 120 kVp; excludes lumen contents."
+      },
+      "mr": {
+        "pd_relative": 0.8,
+        "t1_ms": 900,
+        "t2_ms": 60,
+        "t2star_ms": 30,
+        "provenance": "Assumed 1.5 T muscular soft-tissue surrogate: PD .8/T1 900/T2 60/T2* 30 ms."
+      },
+      "us": {
+        "density_kg_m3": 1045,
+        "sound_speed_m_s": 1535,
+        "attenuation_db_cm_at_1mhz": 0.43,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.35,
+        "provenance": "gray_2022 Table 1 stomach/duodenum wall model: 1045 kg/m3, 1535 m/s, .43 f dB/cm; diffuse RMS .35 assumed.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Wall-only surrogate for stomach/esophagus/bowel; layers, food, gas and motility are separate."
+    },
+    "csf": {
+      "composition_id": "water",
+      "source_ids": [
+        "nist_icru44",
+        "existing_priors"
+      ],
+      "ct": {
+        "hu": 0,
+        "provenance": "Assumed water-like CSF at 0 HU, unenhanced at 120 kVp."
+      },
+      "mr": {
+        "pd_relative": 1.0,
+        "t1_ms": 4000,
+        "t2_ms": 2000,
+        "t2star_ms": 500,
+        "provenance": "Assumed water-like CSF at 1.5 T: PD 1, T1 4000/T2 2000/T2* 500 ms; not a measured value."
+      },
+      "us": {
+        "density_kg_m3": 1000,
+        "sound_speed_m_s": 1530,
+        "attenuation_db_cm_at_1mhz": 0.0022,
+        "attenuation_power": 2.0,
+        "diffuse_rms_relative": 0.0,
+        "provenance": "Existing water-like fluid surrogate; near-water attenuation, no diffuse scatterers.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "CSF only, not the entire spinal canal. Flow and pulsatility not provided by material constants."
+    },
+    "cord": {
+      "composition_id": "brain",
+      "source_ids": [
+        "nist_icru44"
+      ],
+      "ct": {
+        "hu": 35,
+        "provenance": "Assumed CNS soft tissue 35 HU at 120 kVp."
+      },
+      "mr": {
+        "pd_relative": 0.75,
+        "t1_ms": 850,
+        "t2_ms": 80,
+        "t2star_ms": 40,
+        "provenance": "Assumed mixed-cord 1.5 T PD .75, T1 850/T2 80/T2* 40 ms; grey/white matter not resolved."
+      },
+      "us": {
+        "density_kg_m3": 1040,
+        "sound_speed_m_s": 1540,
+        "attenuation_db_cm_at_1mhz": 0.6,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.3,
+        "provenance": "Assumed cord soft-tissue surrogate; NIST brain density/composition substituted, speed/attenuation/RMS unmeasured.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Brain elemental composition is a declared spinal-cord surrogate, not cord-specific data."
+    },
+    "bone_marrow": {
+      "composition_id": "adipose",
+      "source_ids": [
+        "nist_icru44",
+        "de_bazelaire_2004"
+      ],
+      "ct": {
+        "hu": -30,
+        "provenance": "Assumed adult fatty marrow effective -30 HU at 120 kVp; red/yellow marrow and trabeculae vary."
+      },
+      "mr": {
+        "pd_relative": 0.8,
+        "t1_ms": 549,
+        "t2_ms": 49,
+        "t2star_ms": 15,
+        "provenance": "de_bazelaire_2004 Tables 1-2 L4 marrow at 1.5 T: T1 549/T2 49 ms; PD .8 and T2* 15 ms assumed. Fat shift -3.4 ppm is an optional engine input, not multi-peak calibration.",
+        "chemical_shift_ppm": -3.4
+      },
+      "us": {
+        "density_kg_m3": 1000,
+        "sound_speed_m_s": 1500,
+        "attenuation_db_cm_at_1mhz": 0.6,
+        "attenuation_power": 1.0,
+        "diffuse_rms_relative": 0.3,
+        "provenance": "Assumed fatty marrow effective prior, not cortical bone; diffuse scattering uncalibrated.",
+        "backscatter_anisotropy_db": 0.0
+      },
+      "limits": "Adipose elemental surrogate; not a patient-specific red/yellow marrow mixture. Needs separate cortex geometry."
+    }
+  },
+  "labels": {
+    "Adrenal gland L": {
+      "material": "adrenal"
+    },
+    "Adrenal gland R": {
+      "material": "adrenal"
+    },
+    "Air": {
+      "material": "air"
+    },
+    "Aorta": {
+      "regions": {
+        "lumen": "blood",
+        "wall": "vessel_wall"
+      }
+    },
+    "Bone 554-1": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-10": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-11": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-2": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-3": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-4": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-5": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-6": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-7": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-8": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bone 554-9": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Bowel space": {
+      "regions": {
+        "wall": "gut_wall",
+        "fluid_contents": "fluid",
+        "gas_contents": "air"
+      }
+    },
+    "Carotid artery L": {
+      "regions": {
+        "lumen": "blood",
+        "wall": "vessel_wall"
+      }
+    },
+    "Colon": {
+      "regions": {
+        "wall": "gut_wall",
+        "fluid_contents": "fluid",
+        "gas_contents": "air"
+      }
+    },
+    "Deep muscle of back L": {
+      "material": "muscle"
+    },
+    "Deep muscle of back R": {
+      "material": "muscle"
+    },
+    "Duodenum": {
+      "regions": {
+        "wall": "gut_wall",
+        "fluid_contents": "fluid",
+        "gas_contents": "air"
+      }
+    },
+    "Esophagus": {
+      "regions": {
+        "wall": "gut_wall",
+        "fluid_contents": "fluid",
+        "gas_contents": "air"
+      }
+    },
+    "Gallbladder": {
+      "regions": {
+        "lumen": "fluid",
+        "wall": "gut_wall"
+      }
+    },
+    "HOLE": {
+      "reject": "Unfilled construction label; repair anatomy before rendering."
+    },
+    "Heart (fitted)": {
+      "delegate": "native_heart"
+    },
+    "Iliopsoas L": {
+      "material": "muscle"
+    },
+    "Iliopsoas R": {
+      "material": "muscle"
+    },
+    "Inferior vena cava": {
+      "regions": {
+        "lumen": "blood",
+        "wall": "vessel_wall"
+      }
+    },
+    "Kidney L": {
+      "material": "kidney_effective",
+      "regions": {
+        "cortex": "kidney_cortex",
+        "medulla": "kidney_medulla",
+        "collecting_fluid": "fluid",
+        "sinus_fat": "fat"
+      }
+    },
+    "Kidney R": {
+      "material": "kidney_effective",
+      "regions": {
+        "cortex": "kidney_cortex",
+        "medulla": "kidney_medulla",
+        "collecting_fluid": "fluid",
+        "sinus_fat": "fat"
+      }
+    },
+    "Liver": {
+      "material": "liver"
+    },
+    "Lower lobe of lung L": {
+      "material": "lung"
+    },
+    "Lower lobe of lung R": {
+      "material": "lung"
+    },
+    "Mammary gland L": {
+      "material": "breast"
+    },
+    "Mammary gland R": {
+      "material": "breast"
+    },
+    "Mediastinum": {
+      "regions": {
+        "fat": "fat",
+        "connective": "connective"
+      }
+    },
+    "Middle lobe of lung R": {
+      "material": "lung"
+    },
+    "Muscle (other)": {
+      "material": "muscle"
+    },
+    "Pancreas": {
+      "material": "pancreas"
+    },
+    "Portal vein and splenic vein": {
+      "regions": {
+        "lumen": "blood",
+        "wall": "vessel_wall"
+      }
+    },
+    "Psoas major L": {
+      "material": "muscle"
+    },
+    "Psoas major R": {
+      "material": "muscle"
+    },
+    "Pulmonary artery": {
+      "regions": {
+        "lumen": "blood",
+        "wall": "vessel_wall"
+      }
+    },
+    "Pulmonary vein": {
+      "regions": {
+        "lumen": "blood",
+        "wall": "vessel_wall"
+      }
+    },
+    "Rectus abdominis L": {
+      "material": "muscle"
+    },
+    "Rectus abdominis R": {
+      "material": "muscle"
+    },
+    "Rib 1": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 10": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 11": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 12": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 13": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 14": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 15": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 16": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 17": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 18": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 19": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 2": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 20": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 21": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 22": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 23": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 24": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 3": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 4": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 5": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 6": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 7": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 8": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Rib 9": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Small intestine": {
+      "regions": {
+        "wall": "gut_wall",
+        "fluid_contents": "fluid",
+        "gas_contents": "air"
+      }
+    },
+    "Soft tissue (body)": {
+      "material": "soft_tissue"
+    },
+    "Soft tissue (other)": {
+      "material": "soft_tissue"
+    },
+    "Spinal canal": {
+      "regions": {
+        "csf": "csf",
+        "cord": "cord",
+        "fat": "fat"
+      }
+    },
+    "Spinal cord": {
+      "material": "cord"
+    },
+    "Spleen": {
+      "material": "spleen"
+    },
+    "Sternum": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Stomach": {
+      "regions": {
+        "wall": "gut_wall",
+        "fluid_contents": "fluid",
+        "gas_contents": "air"
+      }
+    },
+    "Subcutaneous tissue": {
+      "material": "fat"
+    },
+    "Trachea": {
+      "regions": {
+        "lumen": "air",
+        "wall": "connective"
+      }
+    },
+    "Upper lobe of lung L": {
+      "material": "lung"
+    },
+    "Upper lobe of lung R": {
+      "material": "lung"
+    },
+    "Vertebra 1": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 10": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 11": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 12": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 13": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 14": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 15": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 16": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 17": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 18": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 19": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 2": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 20": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 21": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 22": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 23": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 24": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 3": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 4": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 5": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 6": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 7": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 8": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    },
+    "Vertebra 9": {
+      "material": "bone_effective",
+      "regions": {
+        "cortex": "bone_cortex",
+        "marrow": "bone_marrow"
+      }
+    }
+  }
+}

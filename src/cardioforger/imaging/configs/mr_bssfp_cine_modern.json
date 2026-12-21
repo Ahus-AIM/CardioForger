@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sequence": "bssfp",
+  "field_t": 1.5,
+  "tr_ms": 3.2,
+  "te_ms": 1.6,
+  "flip_deg": 60.0,
+  "matrix": [
+    200,
+    200
+  ],
+  "fov_m": [
+    0.24,
+    0.24
+  ],
+  "slice_thickness_m": 0.006,
+  "slice_subsamples": 8,
+  "plane": null,
+  "phases": 32,
+  "start_time_s": 20.8,
+  "phase_duration_s": 0.025,
+  "views_per_segment": 200,
+  "noise_relative": 0.03,
+  "provenance": "ILLUSTRATIVE modern 1.5 T 2D cine bSSFP target, not a scanner protocol: 200 x 200 over 240 mm (1.2 mm in-plane), 6 mm slice, TR 3.2 ms / TE 1.6 ms for the longer readout, flip 60 deg, 32 phases of 25 ms (an 800 ms beat). Render with a 0.6 mm raster (--spacing-m 0.0006: two raster cells per pixel). The plane is null: supply one or use --four-chamber-fraction / --short-axis-fraction. As in mr_bssfp_cine_default.json all ny lines of a phase are placed in phase_duration_s from one simulated beat: a scanner acquires them segmented over 8-12 beats (about 8-10 lines per beat at this TR and phase duration) and relies on beat-to-beat periodicity; no segmented multi-beat timeline is modelled. Full-effects default: eight analytic Biot-Savart receive loops, independent complex Gaussian channel noise, prescribed B0, tissue susceptibility, chemical shift and bounded B1/cosine slice excitation. All field/coil coefficients are illustrative priors, not scanner calibration. The *_reference.json preset retains the prior acquisition unchanged.",
+  "coils": {
+    "count": 8,
+    "geometry": "loop",
+    "ring_radius_m": 0.18,
+    "loop_radius_m": 0.08
+  },
+  "off_resonance": {
+    "offset_hz": 12.0,
+    "linear_hz_per_m": [
+      80.0,
+      -40.0,
+      20.0
+    ]
+  },
+  "chemical_shift": {
+    "enabled": true
+  },
+  "susceptibility": {
+    "role_ppm": {
+      "lung": 6.0,
+      "air": 9.0,
+      "fat": 0.4
+    },
+    "b0_axis": [
+      0,
+      0,
+      1
+    ],
+    "coarse_factor": 2,
+    "padding_factor": 2
+  },
+  "excitation": {
+    "b1_scale": 0.9,
+    "linear_per_m": [
+      0.3,
+      -0.2,
+      0.1
+    ],
+    "minimum": 0.5,
+    "maximum": 1.5,
+    "slice_profile": "cosine"
+  }
+}

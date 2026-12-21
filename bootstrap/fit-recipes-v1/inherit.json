@@ -1,0 +1,69 @@
+{
+ "format": "fit-recipes-v1",
+ "provenance": "Small recipes that fit-anatomy inherits from the v1 model of the default chest (anatomy/configs/default_prepared_models.json, fit_defaults): its default scenes, coronary template, detail-spec digests and the small JSON files it pins, stored once per content. Written by scripts/fit_recipes.py build.",
+ "source_model": "the v1 model of the default chest (not part of this repository)",
+ "source_model_sha256": "2d0a3a95e92e4192839aa27f5b60ccad27f81bdf86bf14580b8fd62c9d7b39c0",
+ "files": [
+  "files/01fce5db5a7e7c56-retain-1mm-partition.json",
+  "files/0369e13057829b2b-tricuspid_subvalvular.json",
+  "files/070ef67f306c8631-scene-us.json",
+  "files/0f310c75a8a2b455-anatomy-materials.json",
+  "files/26583769ea8d8b48-scene_coronaries_default.json",
+  "files/2a428c0c60a65f3e-root12-context-pinned.json",
+  "files/2edcdc8b1d8e8953-us-connectivity.json",
+  "files/321599417ca8074f-coronaries.json",
+  "files/38fdac6673b150a3-subvalvular.json",
+  "files/3b3077379625b621-manifest.json",
+  "files/5790f473c6982b2d-pericardium_envelope_default.json",
+  "files/a8293bcc6be33ba6-vascular.json",
+  "files/bc1e71e163476c47-texture.json",
+  "files/bf828cf8728c6526-scene-ct_mr.json",
+  "files/d9b3607ee99c7201-manifest.json",
+  "files/e4db9b7444c05603-routing-attempts.json",
+  "files/geometry.npz"
+ ],
+ "sha256": {
+  "files/01fce5db5a7e7c56-retain-1mm-partition.json": "01fce5db5a7e7c5695cce8f697d4809cf055a48ca8dedd4dec5a3326da26d8cf",
+  "files/0369e13057829b2b-tricuspid_subvalvular.json": "0369e13057829b2bce70c85109ce2a873b56cd376f6b3639e714c0be8870950b",
+  "files/070ef67f306c8631-scene-us.json": "070ef67f306c86319299138c38e82569f6626382db80fe108e130b0ccb071fdd",
+  "files/0f310c75a8a2b455-anatomy-materials.json": "0f310c75a8a2b4555a55b0e880d92250a8fac37235cac726cb0384fb41ce154a",
+  "files/26583769ea8d8b48-scene_coronaries_default.json": "26583769ea8d8b484a7a614912c2cca76f1387c70eb4c5cf29da58e1b697f28a",
+  "files/2a428c0c60a65f3e-root12-context-pinned.json": "2a428c0c60a65f3ee36c4b235dbffdb9a6ea5106bd8293ae421deb35d86438c7",
+  "files/2edcdc8b1d8e8953-us-connectivity.json": "2edcdc8b1d8e8953d9c0c02583fc5a27795529136cbcd82c481e8612fceb2459",
+  "files/321599417ca8074f-coronaries.json": "321599417ca8074f75d8c7921807180e382578b002c58cb8d6e413f353870858",
+  "files/38fdac6673b150a3-subvalvular.json": "38fdac6673b150a389c46d0049ef381e9de3b77759b9d9d6ea5e7ce6dc6a3c18",
+  "files/3b3077379625b621-manifest.json": "3b3077379625b621b43d392be0a3eea330b80a5d15e14c97c9854b8a300e1ae8",
+  "files/5790f473c6982b2d-pericardium_envelope_default.json": "5790f473c6982b2d7bb2a3c1841b1312966eadb0a979d33851cea6602cf16e36",
+  "files/a8293bcc6be33ba6-vascular.json": "a8293bcc6be33ba6aa0cffc88591d2d385cacad8b2a97438cc8b98da2ac4100c",
+  "files/bc1e71e163476c47-texture.json": "bc1e71e163476c477ec9ba3425842c3e56295def1d91e6c3909f150f1fc534d0",
+  "files/bf828cf8728c6526-scene-ct_mr.json": "bf828cf8728c6526fd8d408047fe1e077f399c8ecc058f282f5b3824fea72fb7",
+  "files/d9b3607ee99c7201-manifest.json": "d9b3607ee99c72016f5981bfab698c3391d076e033637461e95e05dcf8f8eb2c",
+  "files/e4db9b7444c05603-routing-attempts.json": "e4db9b7444c056039e366c4a1981a6aa81d79f9f5154b0090ecaa3b3973e0fa9",
+  "files/geometry.npz": "ee5d3ba499f02a782fc3b3c41494579f2ff4c20d34bcfcf06b155d6f0a92d0d6"
+ },
+ "default_scenes": {
+  "ct_mr": "files/bf828cf8728c6526-scene-ct_mr.json",
+  "us": "files/070ef67f306c8631-scene-us.json"
+ },
+ "coronary_template": "files/a8293bcc6be33ba6-vascular.json",
+ "attached_detail_specs": {
+  "coronary_arteries": "e9282cfaf2c9ebee782ddefffddc74405ac2fd47d4eba9b7b34b5e75eb1cffc8",
+  "native_partition": "bc15efb9b70edf34e228726eaf40ca7441f63e8966f03e6bace3acd4aca4714f",
+  "subvalvular": "b5e7c7797882294825dbe485fd4534766ffc9748530cb72ff2d275544c40c69e",
+  "tricuspid_subvalvular": "4e5859f98b427267658aa4b1dc99b3959cd27c27e2de724807601ec14b93c394"
+ },
+ "realism_default": {
+  "version": 1,
+  "parent_identity": "93f9c01d9bf873abe5aac9792af167b146b4edde0c20ef3c8970897ff2fc5144",
+  "authorization": "",
+  "limits": [
+   "Native partition supported CT/MR only; acoustic replacement remains unqualified.",
+   "Vessel pressure-area motion remains an imaging kinematic surrogate, not mechanics.",
+   "Physical attachment geometry and categorical ownership are discrete preparation."
+  ]
+ },
+ "leaflet_imaging": {
+  "minimum_thickness_m": 0.0015,
+  "policy": "Requested imaging floor; saved mechanics unchanged"
+ }
+}

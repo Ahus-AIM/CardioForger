@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "distal-cable-slowing",
+  "description": "Reduced distal Purkinje cable conduction target on the same generated graph.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "conduction": {
+      "class_velocity_m_s": {
+        "distal": 2.0
+      }
+    }
+  },
+  "notes": [
+    "2 m/s versus shipped 3 m/s; within measured isolated-cable calibration. Apply through conduction_parameters after AV preparation. The ionic model is ventricular ORd, not a dedicated Purkinje waveform."
+  ],
+  "sources": [
+    "src/cardioforger/electrical/configs/conduction_properties_v1.json",
+    "src/cardioforger/electrical/conduction_parameters.py"
+  ]
+}

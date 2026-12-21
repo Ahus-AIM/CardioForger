@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "layers": [
+    {
+      "layer": "anatomy",
+      "spec": {
+        "schema": 1,
+        "model": "@prepared",
+        "position": "ct_mr",
+        "provenance": "Prepared canonical anatomical model; no per-view fitting",
+        "materials": "0f310c75a8a2b455-anatomy-materials.json"
+      }
+    },
+    {
+      "layer": "coronary_arteries",
+      "spec": "321599417ca8074f-coronaries.json"
+    },
+    {
+      "layer": "texture",
+      "spec": "bc1e71e163476c47-texture.json"
+    },
+    {
+      "layer": "native_partition",
+      "spec": "01fce5db5a7e7c56-retain-1mm-partition.json"
+    }
+  ],
+  "subvalvular": {
+    "muscles": [
+      {
+        "role": "anterolateral",
+        "azimuth_deg": 145.0,
+        "height": 0.5,
+        "heads": 1,
+        "length_m": 0.02,
+        "radius_m": 0.004,
+        "rise_deg": 45.0
+      },
+      {
+        "role": "posteromedial",
+        "azimuth_deg": -80.0,
+        "height": 0.48,
+        "heads": 2,
+        "length_m": 0.02,
+        "radius_m": 0.003,
+        "rise_deg": 45.0
+      }
+    ],
+    "base_flare": 0.3,
+    "base_embed_m": 0.001,
+    "chord_radius_m": 0.00025,
+    "basal_chords_per_head": 2,
+    "basal_chord_radius_m": 0.0005,
+    "strands": {
+      "count": 90,
+      "length_m": [
+        0.008,
+        0.03
+      ],
+      "radius_m": [
+        0.0005,
+        0.0012
+      ],
+      "crossing_deg": 35.0,
+      "head_fraction": 0.15,
+      "smooth_outflow_m": 0.02,
+      "weights": {
+        "basal": {
+          "septal": 0,
+          "anterior": 0,
+          "lateral": 0,
+          "inferior": 0
+        },
+        "mid": {
+          "septal": 0,
+          "anterior": 0.5,
+          "lateral": 0.9,
+          "inferior": 0.7
+        },
+        "apical": {
+          "septal": 0.3,
+          "anterior": 1,
+          "lateral": 1,
+          "inferior": 1
+        }
+      },
+      "seed": 20261214
+    },
+    "ring_points": 12,
+    "axial_samples": 10,
+    "false_tendon_probability": 0.5,
+    "false_tendon_radius_m": 0.001
+  },
+  "tricuspid_subvalvular": {
+    "muscles": [
+      {
+        "role": "anterior",
+        "azimuth_deg": 100.0,
+        "height": 0.52,
+        "heads": 1,
+        "length_m": 0.0105,
+        "radius_m": 0.0035,
+        "rise_deg": 45.0
+      },
+      {
+        "role": "posterior",
+        "azimuth_deg": -110.0,
+        "height": 0.55,
+        "heads": 2,
+        "length_m": 0.012,
+        "radius_m": 0.0028,
+        "rise_deg": 45.0
+      }
+    ],
+    "base_flare": 0.3,
+    "base_embed_m": 0.001,
+    "chord_radius_m": 0.00025,
+    "basal_chords_per_head": 2,
+    "basal_chord_radius_m": 0.0005,
+    "strands": {
+      "count": 45,
+      "length_m": [
+        0.01,
+        0.035
+      ],
+      "radius_m": [
+        0.0009,
+        0.002
+      ],
+      "crossing_deg": 40.0,
+      "head_fraction": 0.1,
+      "smooth_outflow_m": 0.03,
+      "weights": {
+        "basal": {
+          "septal": 0,
+          "anterior": 0.3,
+          "lateral": 0.3,
+          "inferior": 0.3
+        },
+        "mid": {
+          "septal": 0.4,
+          "anterior": 0.8,
+          "lateral": 0.8,
+          "inferior": 0.8
+        },
+        "apical": {
+          "septal": 1,
+          "anterior": 1,
+          "lateral": 1,
+          "inferior": 1
+        }
+      },
+      "seed": 20261214
+    },
+    "ring_points": 12,
+    "axial_samples": 10,
+    "false_tendon_probability": 0.0,
+    "false_tendon_radius_m": 0.001,
+    "moderator_band_radius_m": 0.00225,
+    "moderator_band_heights": [
+      0.36,
+      0.5
+    ]
+  }
+}

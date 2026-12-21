@@ -1,0 +1,139 @@
+[
+  {
+    "dominance": "right",
+    "clearance_mm": 2.5,
+    "screen": {
+      "status": "verified_limited",
+      "sample_step_m": 0.0005,
+      "signed_distance_policy": "closest-feature pseudonormal; edge sums and angle-weighted vertices",
+      "coronary_centreline_samples": 1837,
+      "inside_chamber_samples": {
+        "LV": 0,
+        "RV": 0,
+        "LA": 0,
+        "RA": 0
+      },
+      "inside_native_myocardium_samples": 0,
+      "minimum_signed_epicardial_face_gap_m": 0.0007518965525607453,
+      "minimum_epicardial_wall_clearance_m": 0.0001816213104710905,
+      "wall_clearance_minima": {
+        "left_main": {
+          "clearance_m": 0.00020000000000000004,
+          "point_m": [
+            0.008090798242241005,
+            -0.041042777569786415,
+            0.03604065817685777
+          ]
+        },
+        "lad.1": {
+          "clearance_m": 0.00019887861877129282,
+          "point_m": [
+            0.015738832797210466,
+            -0.04566028417246842,
+            0.04021186233380922
+          ]
+        },
+        "lad.2": {
+          "clearance_m": 0.00023470937024234437,
+          "point_m": [
+            0.04803129488067056,
+            -0.07956306216822237,
+            0.003322667420799931
+          ]
+        },
+        "lad.3": {
+          "clearance_m": 0.00037605247040392104,
+          "point_m": [
+            0.04702814601420019,
+            -0.08559429301102428,
+            -0.014874555013340066
+          ]
+        },
+        "circumflex.1": {
+          "clearance_m": 0.0001816213104710905,
+          "point_m": [
+            0.02060359752170115,
+            -0.016202758832592177,
+            0.0351467293575198
+          ]
+        },
+        "circumflex.2": {
+          "clearance_m": 0.00019838816736025068,
+          "point_m": [
+            0.03230583766135218,
+            -0.0017235243038790408,
+            0.02352833100570843
+          ]
+        },
+        "rca.1": {
+          "clearance_m": 0.0001859943381728988,
+          "point_m": [
+            0.005717799138774654,
+            -0.07628269035388356,
+            0.02448506162274563
+          ]
+        },
+        "rca.2": {
+          "clearance_m": 0.00018438509712023911,
+          "point_m": [
+            -0.053686401937427394,
+            -0.06585773948570889,
+            -0.010878651295665783
+          ]
+        },
+        "diagonal_1": {
+          "clearance_m": 0.00019107230229781252,
+          "point_m": [
+            0.05076128504319619,
+            -0.05602649332736935,
+            0.01879602862555803
+          ]
+        },
+        "diagonal_2": {
+          "clearance_m": 0.00019990269141223607,
+          "point_m": [
+            0.061064939439348084,
+            -0.07638587930884436,
+            -0.009913665241826967
+          ]
+        },
+        "obtuse_marginal_1": {
+          "clearance_m": 0.0001983066083924287,
+          "point_m": [
+            0.04741894961061872,
+            -0.0009475552681348573,
+            0.011062599961789486
+          ]
+        },
+        "acute_marginal": {
+          "clearance_m": 0.00020000000000000177,
+          "point_m": [
+            -0.025432332251677025,
+            -0.07640122420943997,
+            0.012722955322985056
+          ]
+        },
+        "pda": {
+          "clearance_m": 0.0003000000000000001,
+          "point_m": [
+            -0.005334329753063334,
+            -0.01981728230460239,
+            -0.030324282502704
+          ]
+        },
+        "posterolateral": {
+          "clearance_m": 0.00023529529616135814,
+          "point_m": [
+            0.0010248296764023834,
+            -0.01528405066364533,
+            -0.03824888162686404
+          ]
+        }
+      },
+      "samples_more_than_0_2mm_inside_epicardium": 0,
+      "nonjunction_near_centreline_crossings": [],
+      "junction_max_gap_m": 0.0,
+      "scope": "0.5 mm centreline samples, native myocardial cells, exact cavity triangles and local epicardial face signs and sampled wall clearance; gross routing screen only. Continuous wall intersections, clinical course and fluid-ready lumen unions remain unqualified."
+    }
+  }
+]

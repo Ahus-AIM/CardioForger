@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "ra-enlarged",
+  "title": "Enlarged right atrium",
+  "description": "Right atrium enlarged to 1.6 times its volume, geometry only.",
+  "clinical_intent": "Anatomical variation for imaging and signal studies; no change of material, cell or loading. Unqualified: not calibrated to a disease.",
+  "overlays": {
+    "shape": {
+      "ra_volume_factor": 1.6
+    }
+  }
+}

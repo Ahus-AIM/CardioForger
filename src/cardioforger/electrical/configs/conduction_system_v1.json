@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "name": "his-purkinje-v1",
+  "provenance": "Anatomical His-Purkinje network. His bundle from the top of the RV septum (near the septal tricuspid attachment) through the septal crest to the LV septum below the aortic valve; left bundle branch down the LV septum, fanning into anterior (toward the anterolateral papillary muscle, passing the high anterior paraseptal wall), posterior (toward the posteromedial papillary muscle, passing the posterior paraseptal wall) and septal fascicles; right bundle branch crossing the septum and descending on the RV septum to the septomarginal band, then through the moderator band (free-running) to the anterior papillary muscle. The distal network joins junction sites spread 3 mm apart to seeds along the fascicles and RV branches by endocardial shortest paths (after Camps et al. 2023), covering the endocardium to about 80 % (LV) and 70 % (RV) of the apex-to-mitral height; the bases and RV outflow have no junctions (Durrer et al. 1970: latest activation there). Velocities: His 1.5, bundle branches 2.0, fascicles and distal network 3.0 m/s (Purkinje 2-4 m/s). Junction resistance and tissue current gain are calibrated on the conduction bench to anterograde delays of a few ms (openCARP: 3-12 ms anterograde, 1-5 ms retrograde). Not fitted to an ECG.",
+  "seed": 20261024,
+  "spacing_mm": 0.25,
+  "surface_contact_mm": 1.5,
+  "septal_distance_mm": 15.0,
+  "cell_model": {
+    "fixture": "ohara_endo",
+    "model": "ohara",
+    "note": "phase 1: O'Hara endocardial cells on cable nodes (correct sodium-driven conduction; Purkinje action potential shape not modelled)"
+  },
+  "calibration": {
+    "spacing_mm": 0.25,
+    "points": [
+      [
+        0.008,
+        1.0699
+      ],
+      [
+        0.012,
+        1.3544
+      ],
+      [
+        0.018,
+        1.6954
+      ],
+      [
+        0.027,
+        2.105
+      ],
+      [
+        0.04,
+        2.5836
+      ],
+      [
+        0.06,
+        3.1811
+      ],
+      [
+        0.09,
+        3.9098
+      ],
+      [
+        0.135,
+        4.7987
+      ]
+    ],
+    "units": "[sigma * a in S/m * mm, conduction velocity in m/s]",
+    "source": "conduction_bench cable: isolated straight 40 mm cable, 0.25 mm spacing, 2 mm stimulus, O'Hara endo, dt 10 us; velocity between 25 and 75 % of the length. For equal sigma*a the velocity is identical at radii 0.05, 0.1 and 0.2 mm; spacing 0.125 mm is 0.8 % faster than 0.25 mm."
+  },
+  "classes": {
+    "his": {
+      "radius_mm": 0.5,
+      "conduction_velocity_m_s": 1.5
+    },
+    "bundle": {
+      "radius_mm": 0.3,
+      "conduction_velocity_m_s": 2.0
+    },
+    "fascicle": {
+      "radius_mm": 0.2,
+      "conduction_velocity_m_s": 3.0
+    },
+    "distal": {
+      "radius_mm": 0.1,
+      "conduction_velocity_m_s": 3.0
+    }
+  },
+  "his_stimulus": {
+    "offset_s": 0.13,
+    "length_mm": 2.0,
+    "note": "His activation 30 ms before the upstream first ventricular stimulus (0.16 s): HV interval 35-55 ms clinically, measured to the earliest ventricular activation; amplitude, duration and period follow the upstream ventricular rows"
+  },
+  "junctions": {
+    "resistance_ohm": 300000.0,
+    "tissue_current_gain": 250.0,
+    "tissue_radius_mm": 1.0,
+    "endocardial_mm": 1.0,
+    "note": "R 300 kOhm, gain 250: in the heart (EP-only trace) junction delays 2.2/3.9/5.8 ms (p5/50/95), 99.9 % anterograde; physiological anterograde 3-12 ms. On the isolated-junction bench (conduction_bench junction, one terminal on a 0.7 mm endocardial slab) gain 500 gives 5.1 ms anterograde / 2.7 ms retrograde and gain 200 blocks: neighbouring junctions excite the endocardium together, as in a dense terminal network. The gain stands for the unresolved transitional-cell zone (openCARP PMJscale analogue)."
+  },
+  "branches": [
+    {
+      "name": "his",
+      "class": "his",
+      "route": "straight",
+      "waypoints": [
+        {
+          "chamber": "RV",
+          "wall": "septal",
+          "height": 0.9,
+          "angle_deg": 0
+        },
+        {
+          "chamber": "LV",
+          "wall": "septal",
+          "height": 0.85,
+          "angle_deg": 15
+        }
+      ]
+    },
+    {
+      "name": "lbb",
+      "class": "bundle",
+      "parent": "his",
+      "waypoints": [
+        {
+          "chamber": "LV",
+          "wall": "septal",
+          "height": 0.72,
+          "angle_deg": 10
+        }
+      ]
+    },
+    {
+      "name": "lbb_anterior",
+      "class": "fascicle",
+      "parent": "lbb",
+      "waypoints": [
+        {
+          "chamber": "LV",
+          "wall": "free",
+          "height": 0.68,
+          "angle_deg": 60
+        },
+        {
+          "chamber": "LV",
+          "wall": "free",
+          "height": 0.5,
+          "angle_deg": 120
+        }
+      ]
+    },
+    {
+      "name": "lbb_posterior",
+      "class": "fascicle",
+      "parent": "lbb",
+      "waypoints": [
+        {
+          "chamber": "LV",
+          "wall": "free",
+          "height": 0.5,
+          "angle_deg": -60
+        },
+        {
+          "chamber": "LV",
+          "wall": "free",
+          "height": 0.35,
+          "angle_deg": -110
+        }
+      ]
+    },
+    {
+      "name": "lbb_septal",
+      "class": "fascicle",
+      "parent": "lbb",
+      "waypoints": [
+        {
+          "chamber": "LV",
+          "wall": "septal",
+          "height": 0.45,
+          "angle_deg": 0
+        }
+      ]
+    },
+    {
+      "name": "rbb",
+      "class": "bundle",
+      "parent": "his",
+      "waypoints": [
+        {
+          "chamber": "RV",
+          "wall": "septal",
+          "height": 0.78,
+          "angle_deg": 5
+        },
+        {
+          "chamber": "RV",
+          "wall": "septal",
+          "height": 0.42,
+          "angle_deg": 10
+        }
+      ]
+    },
+    {
+      "name": "moderator_band",
+      "class": "bundle",
+      "parent": "rbb",
+      "route": "straight",
+      "waypoints": [
+        {
+          "chamber": "RV",
+          "wall": "free",
+          "height": 0.35,
+          "angle_deg": 25
+        }
+      ]
+    }
+  ],
+  "distal": [
+    {
+      "chamber": "LV",
+      "max_height": 0.8,
+      "graph_spacing_mm": 0.75,
+      "junction_spacing_mm": 3.0,
+      "seeds": [
+        {
+          "branch": "lbb_septal",
+          "at": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "branch": "lbb_anterior",
+          "at": [
+            0.35,
+            0.7,
+            1.0
+          ]
+        },
+        {
+          "branch": "lbb_posterior",
+          "at": [
+            0.4,
+            0.75,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "chamber": "RV",
+      "max_height": 0.7,
+      "graph_spacing_mm": 0.75,
+      "junction_spacing_mm": 3.0,
+      "seeds": [
+        {
+          "branch": "rbb",
+          "at": [
+            0.6,
+            1.0
+          ]
+        },
+        {
+          "branch": "moderator_band",
+          "at": [
+            1.0
+          ]
+        }
+      ]
+    }
+  ]
+}

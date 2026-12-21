@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "low-systemic-resistance",
+  "title": "Reduced systemic resistance",
+  "description": "At fixed pressure gradient systemic peripheral flow scales by 1/0.7; reduced vasodilated loading only.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/systemic-resistance-down"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "At fixed pressure gradient systemic peripheral flow scales by 1/0.7; reduced vasodilated loading only."
+  }
+}

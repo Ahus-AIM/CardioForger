@@ -1,0 +1,560 @@
+{
+ "format": "cardiac-data-package-v1",
+ "data_version": "main-root12",
+ "model": "thin-ias-v6+conduction-av-v1+aortic-root-v1+rounded-av-v1+root-continuity-v1+pulmonary-annulus-v1+gv1-pulmonary-trunk-v1+tissue-labels-v1+la-apposition-v1+fibre-q32-v1+ep-canonical-v1+hand-mesh-v1",
+ "anatomy": "thin-ias-v6+aortic-root-v1+root-continuity-v1+pulmonary-annulus-v1+gv1-pulmonary-trunk-v1+tissue-labels-v1+la-apposition-v1+fibre-q32-v1+ep-canonical-v1+hand-mesh-v1",
+ "identity": "1fad456d9a9088c5ee184c45aa397e645b1fc1f2ba0b29642bef44bb1602378c",
+ "content_sha256": "040832c02cd1e27ccc062b890473c2e753f1a2850e8790d6614aa12adb975cd2",
+ "ring_valves_sha256": "18bbb860f635ff4af960382315e71fc2df50fc6ae073f39a63515f308d7680ad",
+ "options": {
+  "reverse": true,
+  "reverse_policy": "minimum-extrapolation",
+  "forward_policy": "containing-tissue",
+  "reverse_tolerance": 0.001,
+  "workers": 6,
+  "forward_fill_nearest": true
+ },
+ "archive_sha256": "767085e72787ed43ffc63642b0731ef083db7c01cc5ea1a8d0ffc481201b7bbf",
+ "archive_bytes": 75519468,
+ "unpacked_bytes": 4027813689,
+ "files": {
+  "prepared/ecg-main/weights.npy": {
+   "kind": "derived",
+   "by": "ecg",
+   "sha256": "22102c37232c4bc53f6ae2f098e1fa39572630fa3501fab522e0a34846a2df15"
+  },
+  "prepared/electrical/mass.npz": {
+   "kind": "derived",
+   "by": "electrical",
+   "sha256": "0ad6d484ae76ab47c6b7f2a0cb1fb0b582adb24b0caf43df645657f2e4c022f8"
+  },
+  "prepared/electrical/material.npy": {
+   "kind": "derived",
+   "by": "electrical",
+   "sha256": "454a12b0fe8caaaa45692a0f31f084ca585fc6452fc263e44ac062af69656d00"
+  },
+  "prepared/electrical/stiffness.npz": {
+   "kind": "derived",
+   "by": "electrical",
+   "sha256": "e46f8520b77c7282399fa032a5a6bdf61478baf9fce43b9970bffffa1a1e49e4"
+  },
+  "prepared/electrical/stimulation.npy": {
+   "kind": "derived",
+   "by": "electrical",
+   "sha256": "c39265e079b1e342d7e1f93dc8a55feaec1d1a930401412c95baff299c6458ee"
+  },
+  "prepared/feedback/basis.npy": {
+   "kind": "derived",
+   "by": "feedback",
+   "sha256": "a5eacceb8d7c5b8881bbd00c249ed46e73e9428bdd2e58122da0d8d02220ba6a"
+  },
+  "prepared/feedback/cells.npy": {
+   "kind": "derived",
+   "by": "feedback",
+   "sha256": "72e303868eca180030d418d20472233780ba1b731ed6772e5efc9a1695d534fc"
+  },
+  "prepared/feedback/conductivity.npy": {
+   "kind": "derived",
+   "by": "feedback",
+   "sha256": "9c7dfc5a6e469e279bb543fef9097403375afbdec49354ade7c62d20ffbbf7e3"
+  },
+  "prepared/feedback/materials.npy": {
+   "kind": "derived",
+   "by": "feedback",
+   "sha256": "9fa2321013dda773d5f2040266ef500d3953447360b0dcdfc56e25693c36dfa4"
+  },
+  "prepared/mapping/mapping.npz": {
+   "kind": "derived",
+   "by": "mapping",
+   "sha256": "38352c840549a3bf86308c9b482daa9f4386438030564d64b41adb1406620574"
+  },
+  "prepared/mechanics/case.npz": {
+   "kind": "derived",
+   "by": "case",
+   "sha256": "55b05ebdece52ece93f2d5eb3b50520367adf493e84726b3fe03ab58b1130bf1"
+  },
+  "source/JPhys/geoFiles/EP.vtu": {
+   "kind": "derived",
+   "by": "ep_mesh",
+   "sha256": "d9bfaa9575da2de06635a85009f8d4ff96d3aa6d8ce93e178c74439bb3970956"
+  },
+  "source/JPhys/geoFiles/heart.mass.mat": {
+   "kind": "derived",
+   "by": "operators",
+   "sha256": "0dcfa778ad31c73c7b18a1e0074b6fd9886ec18603baaf5fdc92275cb54139cb"
+  },
+  "source/JPhys/geoFiles/heart.mat": {
+   "kind": "derived",
+   "by": "operators",
+   "sha256": "ef35735e712c5f3af921b2ae5611aeaee2e1cb88f763db902996ead132708863"
+  },
+  "aortic-root-remodel.json": {
+   "kind": "payload",
+   "sha256": "f17d82f27201bb7cb7b671965baf5a946fb23ae21584c7691990fd2c64afdd84"
+  },
+  "ep-canonical.json": {
+   "kind": "payload",
+   "sha256": "1a087c64cfd86b68c0f464e32a2bec72e52d065bd6c36bd3303ea587a9b2918f"
+  },
+  "ep-kept-nodes.npz": {
+   "kind": "payload",
+   "sha256": "dcd549b79e2757e02487868b37a449dad4a254ff3bf0742b81a290032eb520b9"
+  },
+  "fibre-code.json": {
+   "kind": "payload",
+   "sha256": "48835be2094088a16a1f27f02e8bf273987079181fef6aaf86dc2ac0c5648ae7"
+  },
+  "hand-mesh.json": {
+   "kind": "payload",
+   "sha256": "8d07eab1c6c04b74dc055f644081ffb7a8341a7f1905bd5b8e9d41c60388a850"
+  },
+  "la-apposition.json": {
+   "kind": "payload",
+   "sha256": "59246f300065e8ba5eefc70e5d026c170f6c75709c29bf35587d00057c6d7b3e"
+  },
+  "main-prepared.json": {
+   "kind": "payload",
+   "sha256": "9ceb7dce52ac2af612ca7bd3e7ac4150fcc531b152c90ef6f7fa656446887fb4"
+  },
+  "prepared/coarse-flow.npz": {
+   "kind": "payload",
+   "sha256": "3f1d20a3adbdbe53e9d08b18c189943ebbb03a05a7f319438fafbda315b8f415"
+  },
+  "prepared/ecg-main/metadata.json": {
+   "kind": "payload",
+   "sha256": "67358c3580aca524e9fbb13d73e384bd79d7d32a1ba8c06a45bbb031040d9fdc"
+  },
+  "prepared/electrical-av/CourtemancheEtAl.bin": {
+   "kind": "payload",
+   "sha256": "6470ab187fd1084e1863c8252dcd3e43fd4f22fd95d7672f26cc3a8808f81f4b"
+  },
+  "prepared/electrical-av/CourtemancheEtAl_APG.bin": {
+   "kind": "payload",
+   "sha256": "d8c7983405f9ee940e2ff1d7c8d06cdd1bb0eae04ffac935f455e45fa75926a6"
+  },
+  "prepared/electrical-av/CourtemancheEtAl_CT.bin": {
+   "kind": "payload",
+   "sha256": "15eb26d6395b47ec879924b08ded65e16b3e8c1e57e3b3614696edf44c5fffdd"
+  },
+  "prepared/electrical-av/av-node-report.json": {
+   "kind": "payload",
+   "sha256": "5ea309852fbf982cb582a07df7272aaa1cf46922d9373f60c3b494934e79ad9b"
+  },
+  "prepared/electrical-av/av-node.npz": {
+   "kind": "payload",
+   "sha256": "c2ad673e8a9a0d029faff905c615df797046adccfe2497370c345f1d0e8dac1f"
+  },
+  "prepared/electrical-av/conduction-report.json": {
+   "kind": "payload",
+   "sha256": "fa062c530b7c2ef45d26d7a5615fe556021a99267e69820472ffe6ddbd6fbf82"
+  },
+  "prepared/electrical-av/conduction-system.npz": {
+   "kind": "payload",
+   "sha256": "32cf2c3616d5c4e205147488a5b878bbb5c6294f936abdb8d0857002db10d4b5"
+  },
+  "prepared/electrical-av/manifest.json": {
+   "kind": "payload",
+   "sha256": "a9d62d20ade7ca1d8817cf69e19d10ac6bdad369d081f8d8ca9add1d1a66cb87"
+  },
+  "prepared/electrical-av/mass.npz": {
+   "kind": "copy",
+   "of": "prepared/electrical/mass.npz",
+   "sha256": "0ad6d484ae76ab47c6b7f2a0cb1fb0b582adb24b0caf43df645657f2e4c022f8"
+  },
+  "prepared/electrical-av/material.npy": {
+   "kind": "copy",
+   "of": "prepared/electrical/material.npy",
+   "sha256": "454a12b0fe8caaaa45692a0f31f084ca585fc6452fc263e44ac062af69656d00"
+  },
+  "prepared/electrical-av/ohara_endo.bin": {
+   "kind": "payload",
+   "sha256": "d1f0a81a1bafdc5b9867a170cad1327b868165f764737eced532231f4d68705e"
+  },
+  "prepared/electrical-av/ohara_epi.bin": {
+   "kind": "payload",
+   "sha256": "a0c7d24299bb94dac11818203c3630aef82632f7b6e10da32891b592b32b8122"
+  },
+  "prepared/electrical-av/ohara_mid.bin": {
+   "kind": "payload",
+   "sha256": "f4a642cd3df3c539c806aad1636b5af1bc7a2c09ca8276d34d0208bd42f95e6e"
+  },
+  "prepared/electrical-av/points.npy": {
+   "kind": "payload",
+   "sha256": "84dde788c2e24432ad09f2da25383a9a4bca34164a9991df226c06824967c351"
+  },
+  "prepared/electrical-av/stiffness.npz": {
+   "kind": "copy",
+   "of": "prepared/electrical/stiffness.npz",
+   "sha256": "e46f8520b77c7282399fa032a5a6bdf61478baf9fce43b9970bffffa1a1e49e4"
+  },
+  "prepared/electrical-av/stimulation.npy": {
+   "kind": "payload",
+   "sha256": "474ce9b1dc5b2101c13a5a7b219ff996e28ca220801d4b5c40bd418d6b0a427c"
+  },
+  "prepared/electrical-conduction/CourtemancheEtAl.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl.bin",
+   "sha256": "6470ab187fd1084e1863c8252dcd3e43fd4f22fd95d7672f26cc3a8808f81f4b"
+  },
+  "prepared/electrical-conduction/CourtemancheEtAl_APG.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl_APG.bin",
+   "sha256": "d8c7983405f9ee940e2ff1d7c8d06cdd1bb0eae04ffac935f455e45fa75926a6"
+  },
+  "prepared/electrical-conduction/CourtemancheEtAl_CT.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl_CT.bin",
+   "sha256": "15eb26d6395b47ec879924b08ded65e16b3e8c1e57e3b3614696edf44c5fffdd"
+  },
+  "prepared/electrical-conduction/conduction-report.json": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/conduction-report.json",
+   "sha256": "fa062c530b7c2ef45d26d7a5615fe556021a99267e69820472ffe6ddbd6fbf82"
+  },
+  "prepared/electrical-conduction/conduction-system.npz": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/conduction-system.npz",
+   "sha256": "32cf2c3616d5c4e205147488a5b878bbb5c6294f936abdb8d0857002db10d4b5"
+  },
+  "prepared/electrical-conduction/manifest.json": {
+   "kind": "payload",
+   "sha256": "7b5194567606dedd050f4132c90777f1673a505fcfd66f8c159ca80974527b15"
+  },
+  "prepared/electrical-conduction/mass.npz": {
+   "kind": "copy",
+   "of": "prepared/electrical/mass.npz",
+   "sha256": "0ad6d484ae76ab47c6b7f2a0cb1fb0b582adb24b0caf43df645657f2e4c022f8"
+  },
+  "prepared/electrical-conduction/material.npy": {
+   "kind": "copy",
+   "of": "prepared/electrical/material.npy",
+   "sha256": "454a12b0fe8caaaa45692a0f31f084ca585fc6452fc263e44ac062af69656d00"
+  },
+  "prepared/electrical-conduction/ohara_endo.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_endo.bin",
+   "sha256": "d1f0a81a1bafdc5b9867a170cad1327b868165f764737eced532231f4d68705e"
+  },
+  "prepared/electrical-conduction/ohara_epi.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_epi.bin",
+   "sha256": "a0c7d24299bb94dac11818203c3630aef82632f7b6e10da32891b592b32b8122"
+  },
+  "prepared/electrical-conduction/ohara_mid.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_mid.bin",
+   "sha256": "f4a642cd3df3c539c806aad1636b5af1bc7a2c09ca8276d34d0208bd42f95e6e"
+  },
+  "prepared/electrical-conduction/points.npy": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/points.npy",
+   "sha256": "84dde788c2e24432ad09f2da25383a9a4bca34164a9991df226c06824967c351"
+  },
+  "prepared/electrical-conduction/stiffness.npz": {
+   "kind": "copy",
+   "of": "prepared/electrical/stiffness.npz",
+   "sha256": "e46f8520b77c7282399fa032a5a6bdf61478baf9fce43b9970bffffa1a1e49e4"
+  },
+  "prepared/electrical-conduction/stimulation.npy": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/stimulation.npy",
+   "sha256": "474ce9b1dc5b2101c13a5a7b219ff996e28ca220801d4b5c40bd418d6b0a427c"
+  },
+  "prepared/electrical-main/CourtemancheEtAl.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl.bin",
+   "sha256": "6470ab187fd1084e1863c8252dcd3e43fd4f22fd95d7672f26cc3a8808f81f4b"
+  },
+  "prepared/electrical-main/CourtemancheEtAl_APG.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl_APG.bin",
+   "sha256": "d8c7983405f9ee940e2ff1d7c8d06cdd1bb0eae04ffac935f455e45fa75926a6"
+  },
+  "prepared/electrical-main/CourtemancheEtAl_CT.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl_CT.bin",
+   "sha256": "15eb26d6395b47ec879924b08ded65e16b3e8c1e57e3b3614696edf44c5fffdd"
+  },
+  "prepared/electrical-main/av-node-report.json": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/av-node-report.json",
+   "sha256": "5ea309852fbf982cb582a07df7272aaa1cf46922d9373f60c3b494934e79ad9b"
+  },
+  "prepared/electrical-main/av-node.npz": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/av-node.npz",
+   "sha256": "c2ad673e8a9a0d029faff905c615df797046adccfe2497370c345f1d0e8dac1f"
+  },
+  "prepared/electrical-main/conduction-parameters.json": {
+   "kind": "payload",
+   "sha256": "8e6b5ea1c2dfb375e823cb881d7ac9e49148124efc603b17cab10f8459c1270d"
+  },
+  "prepared/electrical-main/conduction-report.json": {
+   "kind": "payload",
+   "sha256": "cc7a5ac7f55e5b1f3494c547039705c8baa41fa30b6f739434dbd3ac7cf5a766"
+  },
+  "prepared/electrical-main/conduction-system.npz": {
+   "kind": "payload",
+   "sha256": "c48412dbb1fed1a38eac898bc6b1f31cc460d8dd7c2fed5970c63ef9be3b7c99"
+  },
+  "prepared/electrical-main/manifest.json": {
+   "kind": "payload",
+   "sha256": "f22eb468fd855470e1728f207a52276002f814374aac2ee275afaf6e7fdbb93d"
+  },
+  "prepared/electrical-main/mass.npz": {
+   "kind": "copy",
+   "of": "prepared/electrical/mass.npz",
+   "sha256": "0ad6d484ae76ab47c6b7f2a0cb1fb0b582adb24b0caf43df645657f2e4c022f8"
+  },
+  "prepared/electrical-main/material.npy": {
+   "kind": "copy",
+   "of": "prepared/electrical/material.npy",
+   "sha256": "454a12b0fe8caaaa45692a0f31f084ca585fc6452fc263e44ac062af69656d00"
+  },
+  "prepared/electrical-main/ohara_endo.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_endo.bin",
+   "sha256": "d1f0a81a1bafdc5b9867a170cad1327b868165f764737eced532231f4d68705e"
+  },
+  "prepared/electrical-main/ohara_epi.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_epi.bin",
+   "sha256": "a0c7d24299bb94dac11818203c3630aef82632f7b6e10da32891b592b32b8122"
+  },
+  "prepared/electrical-main/ohara_mid.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_mid.bin",
+   "sha256": "f4a642cd3df3c539c806aad1636b5af1bc7a2c09ca8276d34d0208bd42f95e6e"
+  },
+  "prepared/electrical-main/points.npy": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/points.npy",
+   "sha256": "84dde788c2e24432ad09f2da25383a9a4bca34164a9991df226c06824967c351"
+  },
+  "prepared/electrical-main/stiffness.npz": {
+   "kind": "copy",
+   "of": "prepared/electrical/stiffness.npz",
+   "sha256": "e46f8520b77c7282399fa032a5a6bdf61478baf9fce43b9970bffffa1a1e49e4"
+  },
+  "prepared/electrical-main/stimulation.npy": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/stimulation.npy",
+   "sha256": "474ce9b1dc5b2101c13a5a7b219ff996e28ca220801d4b5c40bd418d6b0a427c"
+  },
+  "prepared/electrical/CourtemancheEtAl.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl.bin",
+   "sha256": "6470ab187fd1084e1863c8252dcd3e43fd4f22fd95d7672f26cc3a8808f81f4b"
+  },
+  "prepared/electrical/CourtemancheEtAl_APG.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl_APG.bin",
+   "sha256": "d8c7983405f9ee940e2ff1d7c8d06cdd1bb0eae04ffac935f455e45fa75926a6"
+  },
+  "prepared/electrical/CourtemancheEtAl_CT.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl_CT.bin",
+   "sha256": "15eb26d6395b47ec879924b08ded65e16b3e8c1e57e3b3614696edf44c5fffdd"
+  },
+  "prepared/electrical/manifest.json": {
+   "kind": "payload",
+   "sha256": "768b1eda236f12973b7a373099cf4ad22c100361f01c8018bc7323c9c0211b94"
+  },
+  "prepared/electrical/ohara_endo.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_endo.bin",
+   "sha256": "d1f0a81a1bafdc5b9867a170cad1327b868165f764737eced532231f4d68705e"
+  },
+  "prepared/electrical/ohara_epi.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_epi.bin",
+   "sha256": "a0c7d24299bb94dac11818203c3630aef82632f7b6e10da32891b592b32b8122"
+  },
+  "prepared/electrical/ohara_mid.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_mid.bin",
+   "sha256": "f4a642cd3df3c539c806aad1636b5af1bc7a2c09ca8276d34d0208bd42f95e6e"
+  },
+  "prepared/electrical/points.npy": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/points.npy",
+   "sha256": "84dde788c2e24432ad09f2da25383a9a4bca34164a9991df226c06824967c351"
+  },
+  "prepared/feedback/feedback.json": {
+   "kind": "payload",
+   "sha256": "dff4abbb7e722a1b888ecc10e23453769a1c68c42a13882fa469c424991f56d7"
+  },
+  "prepared/feedback/fibre-q32.npy": {
+   "kind": "payload",
+   "sha256": "c35bb9771aaf293305d0e1e387f440b8b8093393314bdbf54be7724aa492319a"
+  },
+  "prepared/mapping/forward-fill.json": {
+   "kind": "payload",
+   "sha256": "ee12d8e71f53b34cd947df0372bc595a8c09358507d9fa55e0501bbca219bd3e"
+  },
+  "prepared/mapping/mapping.json": {
+   "kind": "payload",
+   "sha256": "ae4d0316b6f20eb6da9e1bdee76317c29ac5f40a83f3ffb89daf2430f1ff6d7d"
+  },
+  "prepared/mapping/reverse-fill.json": {
+   "kind": "payload",
+   "sha256": "770a3f23f5a3f624dbfe432fae04eab311c7d8fd9b0631acf59d2f69df2ca79c"
+  },
+  "prepared/mechanics/case.json": {
+   "kind": "payload",
+   "sha256": "b44c7d95ae3c61f268cc04ca39f5d2bf980849fc89e22ad7d5130934accbee78"
+  },
+  "prepared/ring-valves/aortic.npz": {
+   "kind": "payload",
+   "sha256": "0495876e37f499c5a947bc9eb1e051afb22a83ecee49e144935db084e562515b"
+  },
+  "prepared/ring-valves/mitral.npz": {
+   "kind": "payload",
+   "sha256": "0d2fb24f02aa10ba3b91d263351812e2d86f3f440f2397fe520ce26217c8832d"
+  },
+  "prepared/ring-valves/pulmonary.npz": {
+   "kind": "payload",
+   "sha256": "c3ac1a1d791f9b2199ff4df57534c5d534e4bf89ec69e7527523e7abb7669162"
+  },
+  "prepared/ring-valves/right-valves.json": {
+   "kind": "payload",
+   "sha256": "b08aa022ace091f0943a451ebcad87936ec2dc7cb6bb19b642010474a8f87dd3"
+  },
+  "prepared/ring-valves/tricuspid.npz": {
+   "kind": "payload",
+   "sha256": "d6efbd5f6d1ca421919429b845936365c8075a26fd35008cc7d247cd1e48b7f8"
+  },
+  "prepared/valves/aortic.npz": {
+   "kind": "payload",
+   "sha256": "45d6878a77164f4692854eb6cb39a2e7691d57ce63e5c0493f54135a552acde1"
+  },
+  "prepared/valves/mitral.npz": {
+   "kind": "payload",
+   "sha256": "899e1a029296dde5e2d65586cfa64915ce17aa329ec01a6f2b3de562788697c6"
+  },
+  "prepared/valves/tricuspid.npz": {
+   "kind": "payload",
+   "sha256": "2daf8bace98079b9532697501eb25586769b929d11913610b4ce1ae1437585cd"
+  },
+  "prepared/valves/valves.json": {
+   "kind": "payload",
+   "sha256": "4816075829c2057965563aedadaac7c07c62b34fa5b1fb065cad5e2bd03cc061"
+  },
+  "root-continuity.json": {
+   "kind": "payload",
+   "sha256": "06d5aee0674d22e27e8b3db8269101afab3e08a95d3546a0de3b601c5a254fa6"
+  },
+  "septum-remodel.json": {
+   "kind": "payload",
+   "sha256": "3e3ccf730788e9e93b59ba7ba55eaf7ff2ff5a486bbad50dae653d79e4705784"
+  },
+  "source-main-prepared.json": {
+   "kind": "payload",
+   "sha256": "11ec9080d0bc757800ba10bea2eda7cc11afc92ed41c8285f74dcff81a5d6f62"
+  },
+  "source/JPhys/geoFiles/heart.vec": {
+   "kind": "payload",
+   "sha256": "d75d4bf2e710269c852a683338de123d90dca3aaed1279d090633266928c793f"
+  },
+  "source/JPhys/materialFiles/materialIntra.def": {
+   "kind": "payload",
+   "sha256": "25839a9a6b84d780d06bb124b398d70d7898b728f780fd5b5f67b2edbaaf72e7"
+  },
+  "source/JPhys/settings/IV.aclt": {
+   "kind": "payload",
+   "sha256": "e0eeece2595c62e5529c79c21e8d5e1481f088dc709ec2c4a295d890fc18112f"
+  },
+  "source/JPhys/settings/ultrasound_IV.xml": {
+   "kind": "payload",
+   "sha256": "ec87b9edc07c782cdfe2fab111fc87385aabdbccf10f2594ea3f37b2aacfa8ed"
+  },
+  "source/JPhys/stimFiles/stimulation.acnd": {
+   "kind": "payload",
+   "sha256": "18b96027d1c8201cb2f4b52bfaf8a5b50e418f6e2440a9d931a64b506c8651c3"
+  },
+  "source/JPhys/tetgen/InflatedState.node": {
+   "kind": "payload",
+   "sha256": "81b4f5f4358366caa55c146b43fd49aeb5a8585862d3c451f86a84e83bdb883c"
+  },
+  "source/JPhys/tetgen/UnloadedState_Final.node": {
+   "kind": "payload",
+   "sha256": "0707dfb0dd2a42dcd4bb758184484c941d6aaf925703521b28a62c59c84ee8be"
+  },
+  "source/JPhys/tetgen/heartT4.bases": {
+   "kind": "payload",
+   "sha256": "65fc52c11b2d68ae616df4af77f2f925122575e5989e0a0610ad9e801d715481"
+  },
+  "source/JPhys/tetgen/heartT4.ele": {
+   "kind": "payload",
+   "sha256": "2d49b087d3ba25b50c58af4ab9ad00a1ad8da427ef259efbf8ea91404bc74a7b"
+  },
+  "source/JPhys/tetgen/heartT4.node": {
+   "kind": "payload",
+   "sha256": "5a5bc9e5e85b33971a282f2dd97313e2a87ab58ae6d5a9cffbe9a25e4bf05481"
+  },
+  "source/JPhys/tetgen/heartT4.sur": {
+   "kind": "payload",
+   "sha256": "248f729587b087b098a8eef1eca1919683f93400548de0f291b03c86f599c0b2"
+  },
+  "source/cell-fixtures/CourtemancheEtAl.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl.bin",
+   "sha256": "6470ab187fd1084e1863c8252dcd3e43fd4f22fd95d7672f26cc3a8808f81f4b"
+  },
+  "source/cell-fixtures/CourtemancheEtAl_APG.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl_APG.bin",
+   "sha256": "d8c7983405f9ee940e2ff1d7c8d06cdd1bb0eae04ffac935f455e45fa75926a6"
+  },
+  "source/cell-fixtures/CourtemancheEtAl_CT.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/CourtemancheEtAl_CT.bin",
+   "sha256": "15eb26d6395b47ec879924b08ded65e16b3e8c1e57e3b3614696edf44c5fffdd"
+  },
+  "source/cell-fixtures/ohara_endo.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_endo.bin",
+   "sha256": "d1f0a81a1bafdc5b9867a170cad1327b868165f764737eced532231f4d68705e"
+  },
+  "source/cell-fixtures/ohara_epi.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_epi.bin",
+   "sha256": "a0c7d24299bb94dac11818203c3630aef82632f7b6e10da32891b592b32b8122"
+  },
+  "source/cell-fixtures/ohara_mid.bin": {
+   "kind": "copy",
+   "of": "prepared/electrical-av/ohara_mid.bin",
+   "sha256": "f4a642cd3df3c539c806aad1636b5af1bc7a2c09ca8276d34d0208bd42f95e6e"
+  },
+  "source/notices/CC-BY-NC-4.0.txt": {
+   "kind": "payload",
+   "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"
+  },
+  "source/notices/CardioMechanics-CITATION.cff": {
+   "kind": "payload",
+   "sha256": "2436b85e1d56974b171fd7cac0d909ce552208c7694dc75b125566fa2f12054f"
+  },
+  "source/notices/CardioMechanics-GPL-3.0.txt": {
+   "kind": "payload",
+   "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+  },
+  "source/notices/Zenodo-10526554.json": {
+   "kind": "payload",
+   "sha256": "88d8248354ad1daed77adad10e830e3de8fac93c556108eb2fcda87e156eb3de"
+  },
+  "tissue-labels.json": {
+   "kind": "payload",
+   "sha256": "ea736b4c41c919e8d7f6107212913f90fb7b6faacb9c2e1fa82f95c5346274b9"
+  }
+ },
+ "parts": [
+  {
+   "name": "payload.tar.xz.part000",
+   "sha256": "4277025f417fd73c8ec8ef19ebb5d208bbe6214bfa6a06ec5ead9b458803dfb6"
+  },
+  {
+   "name": "payload.tar.xz.part001",
+   "sha256": "b2ac869c8d3a5e84109e1ac08cc51c123132d94d0616567f601203554f5bb9b5"
+  }
+ ]
+}

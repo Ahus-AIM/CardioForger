@@ -1,0 +1,87 @@
+---
+name: CI
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+
+# A newer push to a pull request replaces a run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Light checks only, without installing the project. The test suite takes too long for hosted
+  # runners: run it locally before a release (docs/model.md, Tests).
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.12.1"
+
+      - name: Check lockfile
+        run: uv lock --check
+
+      - name: Run file checks
+        env:
+          SKIP: ruff-check,ruff-format
+        run: uvx pre-commit@4.7.0 run --all-files
+
+      - name: Run ruff
+        run: |
+          uvx ruff@0.17.1 check .
+          uvx ruff@0.17.1 format --check .
+
+  # Conventional commits on main decide the version, the tag, the changelog and the GitHub release.
+  release:
+    name: Semantic release
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: release
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+
+      # The first version is tagged by hand; until then nothing is released.
+      - name: Look for the first version tag
+        id: first
+        run: |
+          if [ -n "$(git tag --list 'v*')" ]; then
+            echo "tagged=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No version tag yet: nothing to release"
+          fi
+
+      - name: Force release branch on workflow SHA
+        if: steps.first.outputs.tagged == 'true'
+        run: git checkout -B "${{ github.ref_name }}" "${{ github.sha }}"
+
+      - name: Set up uv
+        if: steps.first.outputs.tagged == 'true'
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.12.1"
+
+      - name: Create semantic version release
+        if: steps.first.outputs.tagged == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uvx --from python-semantic-release==10.1.0 semantic-release -vv version

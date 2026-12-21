@@ -1,0 +1,84 @@
+{
+  "case": "250",
+  "heart_config": "heart_pipeline/configs/case250-v5-cs.json",
+  "coronary_config": "configs/coronary-case250.json",
+  "fat_config": "fat_chain/configs/fat.json",
+  "whole_model_config": "configs/whole-model-case250.json",
+  "recorded": {
+    "heart": "1fee704bf5e2578929542003e0457a92bd25835e0754f089f3becb74abf6fe71",
+    "arterial_graph": "dd22bec550894e673fd8ba749b426dda577962ff5b45a5a69978d04985ca19f4",
+    "venous_graph": "5505d7983c273778735b44944839b17b4c4ca988c7ac754722cbcdf8f86f9012",
+    "registry": "0af1453cf342b5a934a26cb970203e838059c37104b92670295fae1afa68b2f4",
+    "fat": "3443bea9be1a0998566097a1509f83ac2f58b109c74d848472a5f7a9b7c1c81f",
+    "assembled_mesh": "ebb7b1b9dafc73d540dcc659e10c604b2f55201a8015cdb5956207d57c3ddd84",
+    "pad_mesh": "3666dbc6b2221a904dd381910c59036e7c254db1179b0ce512737805e2d543d2"
+  },
+  "heart_name": "joint-vessels-v5-cs",
+  "pack_sources": {
+    "inputs": {
+      "version": "ct250-inputs-v2",
+      "files": {
+        "inputs/pressure-heart-original.npz": {
+          "artifact_path": "cardiac/ct-joint-aorta/inputs/pressure-heart-original.npz",
+          "role": "heart build input_heart: repaired pressure heart of case 250 (fat label 2001 present)",
+          "record": "output of the pressure-heart repair recipe"
+        },
+        "inputs/arch-250.json": {
+          "artifact_path": "cardiac/ct-joint-aorta/inputs/arch-250.json",
+          "role": "heart build arch: arch and branch description of the case 250 aorta",
+          "record": "ascending-aorta-contour (its source_mesh field is an artifact-root path kept so that the hash stays the recorded one; nothing reads it)"
+        },
+        "inputs/arch-wall-250.npz": {
+          "artifact_path": "cardiac/ct-joint-aorta/inputs/arch-wall-250.npz",
+          "role": "heart build arch_wall: upper aortic wall surface of case 250",
+          "record": "ascending-aorta-contour"
+        },
+        "inputs/venous-graph-before.npz": {
+          "artifact_path": "cardiac/ct-joint-remesh/coronary/j2/venous-graph-before.npz",
+          "role": "heart build bores.vessel_graphs: raw coronary vein graph (sizes the vein-entry bores)",
+          "record": "coronary_atlas generate, seed 7, j2 graphs of ct-joint-remesh"
+        },
+        "inputs/tree.json": {
+          "artifact_path": "cardiac/ct-joint-coronary-vessels/250-7/tree.json",
+          "role": "coronary chain tree: generated coronary tree of case 250 (generator seed 7), seated on the rebuilt heart",
+          "record": "coronary_atlas generate ATLAS MESH OUT --seed 7 (ct-arterial-junctions/atlas-generate-250-7/tree.json is the same file)"
+        }
+      }
+    },
+    "mesh": {
+      "version": "ct250-mesh-v2",
+      "files": {
+        "joint-vessels-v5-cs.npz": {
+          "artifact_path": "cardiac/ct-coronary-connections/joint-vessels-v5-cs/joint-vessels-v5-cs.npz",
+          "role": "finished heart (whole-model heart): joint-vessels-v5-cs",
+          "record": "ct_mesh.rebuild heart stage (clean-room rebuild bit-identical)"
+        },
+        "fat-best.npz": {
+          "artifact_path": "cardiac/ct250-fat-anatomical/fat-best.npz",
+          "role": "finished epicardial fat (whole-model fat), shell fat",
+          "record": "ct_mesh.rebuild fat stage (shell fat, fat_chain/configs/fat.json)"
+        },
+        "trees/arterial-graph.npz": {
+          "artifact_path": "cardiac/ct-coronary-connections/trees/arterial-graph.npz",
+          "role": "seated, pruned coronary artery graph on the finished heart",
+          "record": "ct_mesh.rebuild coronary stage"
+        },
+        "trees/venous-graph.npz": {
+          "artifact_path": "cardiac/ct-coronary-connections/trees/venous-graph.npz",
+          "role": "seated, pruned coronary vein graph on the finished heart",
+          "record": "ct_mesh.rebuild coronary stage"
+        },
+        "trees/vessel-registry.json": {
+          "artifact_path": "cardiac/ct-fat-v5/rooted/coronary/vessel-registry.json",
+          "role": "vessel registry of the seated trees (tube roots of the fat chain)",
+          "record": "ct_mesh.rebuild coronary stage"
+        },
+        "tagged-before-cs-stub.npz": {
+          "artifact_path": "cardiac/ct-percase/full/rebuild/heart/run/work/tagged_before_cs_stub.npz",
+          "role": "template heart before its coronary-sinus stub stage (input of the stub pose stage)",
+          "record": "ct_mesh.heart_pipeline stage_cs_stub: work/tagged_before_cs_stub.npz; the stock stub and volume repair stages reproduce joint-vessels-v5-cs.npz from it"
+        }
+      }
+    }
+  }
+}

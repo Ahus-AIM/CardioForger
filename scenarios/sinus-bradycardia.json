@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "sinus-bradycardia",
+  "title": "Sinus bradycardia, 50 bpm",
+  "description": "Sinus rate 50 bpm: the sinus-node stimulus period is 1.2 s instead of 0.8 s; everything else unchanged.",
+  "clinical_intent": "Narrow QRS at 50 bpm with a long diastasis and large end-diastolic volume. Reduced mechanism experiment: no autonomic changes; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "stimulation": {
+      "sinus": {"period_s": 1.2}
+    }
+  },
+  "notes": ["A 1.6 s run (--steps 1600) holds the second beat; the default 0.8 s shows one beat and the diastasis."],
+  "expected_signature": {
+    "status": "experimental",
+    "heart_rate_bpm": 50
+  }
+}

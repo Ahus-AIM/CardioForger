@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "provenance": "Illustrative, ADDED anatomy that is not part of the source heart model and never fed back to the solver; typical healthy adult, not patient-specific. Epicardial fat (EAT) distribution after Sacks & Fain, Am Heart J 2007 and Iacobellis, Obesity 2009 (thickest in the AV and interventricular grooves and over the RV free wall, thin over the LV lateral wall); thickness ranges collected by Bertaso et al., Arq Bras Cardiol 2013 (AV groove about 10-15 mm, anterior interventricular groove about 5-10 mm, RV free wall about 3-6 mm on CT/MR) and Iacobellis & Willens, JASE 2009 (echo RV free wall median about 7 mm at the thickest point); total EAT about 70-140 ml on CT (Shmilovich et al., Am J Cardiol 2011; Rosito et al., Circulation 2008: 100-140 ml pericardial-sac fat), so the field is scaled to 140 ml (prism estimate in the reference configuration). Regional base LV 0.6 mm, RV 3.5 mm, atria 1.2 mm; Gaussian groove bands 13 mm (AV, sigma 5 mm) and 7 mm (IV, sigma 4 mm); grooves and notches narrower than about 30 mm are filled to 0.75 x their depth below a 15 mm closing of the heart (capped at 12 mm), so the sac bridges them; lobulation 15 % with an 8 mm correlation length. Interatrial contact 8 mm: the Karlsruhe mesh folds the atrial septum into a wedge-shaped slit between the LA and RA walls (about 1 mm wide deep inside, opening to about 12 mm at the outer groove, up to 32 mm below the closing); atrial epicardium facing the other atrium within 8 mm (one connected patch of 311 vertices) gets no fat, fluid or shell and a connective band as thick as the gap, so the septum reads as one wall instead of two walls around a fat stripe (bright on bSSFP); fat at the wider outer groove (Waterston's groove) stays. Fluid film 0.8 mm (normal 15-50 ml, Adler et al., ESC 2015) and fibrous pericardium 1 mm (at most 2 mm on CT/MR, Wang et al., RadioGraphics 2003). The AV groove offset 7 mm is the measured distance from the mitral/tricuspid annulus vertices of the Karlsruhe mesh to the nearest epicardial vertices (6.0 mm minimum, 9.5 mm at the 1st percentile). Measured on the Karlsruhe case. The original uniform-base model is the same keys with the optional fat_* keys removed and fat_base_m 1.5 mm, AV 7 mm (sigma 8 mm), IV 6 mm (sigma 6 mm).",
+  "fat_base_m": 0.0006,
+  "fat_rv_m": 0.0035,
+  "fat_atria_m": 0.0012,
+  "fat_av_groove_m": 0.013,
+  "fat_iv_groove_m": 0.007,
+  "av_groove_sigma_m": 0.005,
+  "iv_groove_sigma_m": 0.004,
+  "av_locus_offset_m": 0.007,
+  "fat_fill_radius_m": 0.015,
+  "fat_fill_fraction": 0.75,
+  "fat_fill_max_m": 0.012,
+  "fat_volume_ml": 140.0,
+  "fat_lobulation": 0.15,
+  "fat_lobulation_length_m": 0.008,
+  "fat_lobulation_seed": 0,
+  "interatrial_contact_gap_m": 0.008,
+  "fluid_m": 0.0008,
+  "shell_m": 0.001,
+  "connective_m": 0.001
+}

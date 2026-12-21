@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "reduced-biventricular-tension",
+  "title": "Weakened contraction of both ventricles",
+  "description": "Composition of reduced LV and RV Land17 tension.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "reduced-lv-tension",
+    "reduced-rv-tension"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "Both ventricular Tref values scale by 0.7; atria are unchanged."
+  }
+}

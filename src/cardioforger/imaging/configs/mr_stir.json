@@ -1,0 +1,224 @@
+{
+  "coils": {
+    "count": 8,
+    "geometry": "loop",
+    "ring_radius_m": 0.3,
+    "ring_start_deg": 0.0,
+    "sigma_m": null,
+    "loop_radius_m": 0.08,
+    "b0_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "acceleration": 1,
+    "acs_lines": 0,
+    "shading_correction": 0.7
+  },
+  "off_resonance": {
+    "offset_hz": 70.0,
+    "linear_hz_per_m": [
+      26.666666666666668,
+      -13.333333333333334,
+      6.666666666666667
+    ],
+    "quadratic_hz_per_m2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "map_path": null
+  },
+  "chemical_shift": {
+    "enabled": true
+  },
+  "susceptibility": {
+    "role_ppm": {
+      "lung": 6.0,
+      "air": 9.0,
+      "fat": 0.4
+    },
+    "b0_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "coarse_factor": 2,
+    "padding_factor": 2
+  },
+  "excitation": {
+    "b1_scale": 0.9,
+    "linear_per_m": [
+      0.3,
+      -0.2,
+      0.1
+    ],
+    "minimum": 0.5,
+    "maximum": 1.5,
+    "slice_profile": "cosine"
+  },
+  "acquisition": {
+    "readout_duration_ms": 0.4
+  },
+  "pulmonary": {
+    "tree_directory": "@prepared",
+    "waveforms": "@record",
+    "distensibility_per_mmhg": [
+      0.01,
+      0.015
+    ],
+    "delay_s": [
+      0.0,
+      0.0
+    ],
+    "flow_scale": 1.0,
+    "excursion_limit": 0.25,
+    "interface_width_m": 7.5e-05,
+    "profile_exponent": 4.0,
+    "grow_tree": true,
+    "connected_vessels": true,
+    "connected_distensibility_per_mmhg": [
+      0.003,
+      0.02,
+      0.01,
+      0.015
+    ],
+    "caval_ivc_fraction": 0.65,
+    "connected_attachment_gap_m": 0.01,
+    "connected_min_component_voxels": 64,
+    "pulsatility_scale": 1.0,
+    "compliance_closure": "circulation"
+  },
+  "cine_history": {
+    "lines_per_segment": 1,
+    "startup_cycles": 0,
+    "source_step_s": 0.02,
+    "transport_margin_m": 0.006,
+    "block_pulses": 16,
+    "checkpoint_history": true
+  },
+  "schema": 1,
+  "sequence": "pulse",
+  "field_t": 1.5,
+  "tr_ms": 1500,
+  "te_ms": 60.0,
+  "flip_deg": 90.0,
+  "matrix": [
+    160,
+    160
+  ],
+  "fov_m": [
+    0.28,
+    0.28
+  ],
+  "slice_thickness_m": 0.008,
+  "slice_subsamples": 8,
+  "plane": null,
+  "phases": 1,
+  "start_time_s": 0.004,
+  "phase_duration_s": 0.798,
+  "views_per_segment": 160,
+  "noise_relative": 0.12,
+  "provenance": "Explicit cardiac stir through the shared Bloch/transport event engine. Source-bound anatomy, material properties, pulmonary pulsation, coils, fields and complex noise retained. Gated single-echo Cartesian rows with ideal instantaneous RF/spoiling; fixed periodic source replay. STIR uses double-inversion blood preparation plus slice-selective short-TI fat inversion and TE60ms spin echo. Not a vendor TSE/EPI implementation or calibrated clinical acquisition. bSSFP remains the default.",
+  "pulse_sequence": {
+    "schema": 1,
+    "name": "stir",
+    "parameters": {
+      "blood_wait_s": 0.8200000000000001,
+      "excitation_deg": 90.0,
+      "fat_inversion_s": 0.18,
+      "half_echo_s": 0.03,
+      "inversion_deg": 180.0,
+      "refocusing_deg": 180.0
+    },
+    "events": [
+      {
+        "kind": "rf",
+        "flip_deg": "inversion_deg",
+        "phase_deg": 0.0,
+        "selective": false
+      },
+      {
+        "kind": "rf",
+        "flip_deg": "inversion_deg",
+        "phase_deg": 0.0,
+        "selective": true
+      },
+      {
+        "kind": "spoil"
+      },
+      {
+        "kind": "evolve",
+        "duration_s": "blood_wait_s",
+        "gradient_t_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "rf",
+        "flip_deg": "inversion_deg",
+        "phase_deg": 0.0,
+        "selective": true
+      },
+      {
+        "kind": "spoil"
+      },
+      {
+        "kind": "evolve",
+        "duration_s": "fat_inversion_s",
+        "gradient_t_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "rf",
+        "flip_deg": "excitation_deg",
+        "phase_deg": 0.0,
+        "selective": true
+      },
+      {
+        "kind": "evolve",
+        "duration_s": "half_echo_s",
+        "gradient_t_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "rf",
+        "flip_deg": "refocusing_deg",
+        "phase_deg": 90.0,
+        "selective": true
+      },
+      {
+        "kind": "evolve",
+        "duration_s": "half_echo_s",
+        "gradient_t_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "adc",
+        "phase_deg": 0.0
+      },
+      {
+        "kind": "spoil"
+      }
+    ],
+    "variants": [
+      {
+        "name": "image",
+        "parameters": {}
+      }
+    ],
+    "max_step_s": 0.02,
+    "phase_increment_deg": 0.0
+  }
+}

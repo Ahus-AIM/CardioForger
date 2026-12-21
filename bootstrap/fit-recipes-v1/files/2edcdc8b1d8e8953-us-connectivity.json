@@ -1,0 +1,259 @@
+{
+  "method": "Face bridges only at existing edge/corner contacts in the largest artery component",
+  "changed_voxels": 41,
+  "original_labels_changed": {
+    "63": 5,
+    "64": 36
+  },
+  "largest_26_component_voxels": 142928,
+  "before_6_components_in_supported_tree": 2459,
+  "after_6_components_in_supported_tree": 2425,
+  "before_6_components_all_arteries": 4326,
+  "after_6_components_all_arteries": 4292,
+  "largest_6_components_after": [
+    92305,
+    2649,
+    1533,
+    1400,
+    1324,
+    1136,
+    855,
+    834,
+    676,
+    547
+  ],
+  "joins": [
+    {
+      "components": [
+        4,
+        6
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        133,
+        723
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        36,
+        53
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        378,
+        502
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        133,
+        364
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        133,
+        367
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        133,
+        148
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        133,
+        753
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        133,
+        327
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        692,
+        922
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        692,
+        990
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        133,
+        1094
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        6,
+        9
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        10,
+        17
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        133,
+        252
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        51,
+        133
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        133,
+        597
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        133,
+        977
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        133,
+        1081
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        133,
+        1092
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        133,
+        1144
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        133,
+        1154
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        285,
+        529
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        692,
+        762
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        133,
+        881
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        2,
+        5
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        407,
+        816
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        327,
+        386
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        133,
+        529
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        115,
+        133
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        692,
+        989
+      ],
+      "new_voxels": 2
+    },
+    {
+      "components": [
+        115,
+        366
+      ],
+      "new_voxels": 1
+    },
+    {
+      "components": [
+        487,
+        746
+      ],
+      "new_voxels": 1
+    }
+  ],
+  "limits": "Categorical connectivity repair at source resolution; no new distant branches, native cells, veins, organ or other vessel labels changed. No CFD or continuous-calibre qualification."
+}

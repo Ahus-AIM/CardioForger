@@ -1,0 +1,2689 @@
+{
+  "schema": 1,
+  "provenance": "Named echo poses per chest (context identity) whose probe-to-heart sector paths rule 10 of surround_prepare keeps free of lung (the apical and parasternal windows). Copied from anatomy-v5/view-planes/poses.json (the poses plot_view_planes.py draws): PLAX from us-plax-settings/report.json pose.pose_mm (sector 90 deg, depth 160 mm); A4C-low-joint-0 from anatomy-v5/integrate-us-a4c/pose-manifest.json; A2C/A3C/A5C from PoseSampler.nominal(view) on model-v4 US shifted by the same A4C-low-joint-0 shift. Apical sector 90 deg (us_view_default generation), depth 200 mm. Millimetres in the model grid frame; origin is the pose origin (after the apical inward indentation). A new chest needs its own entry.",
+  "contexts": {
+    "94f6b1bd40de53b5b4092a3f1269c0571f8de521cb6aef9fdd3d851a2875871b": {
+      "source": {
+        "PLAX": "established: us-plax-settings/report.json pose.pose_mm",
+        "A4C": "established: anatomy-v5/integrate-us-a4c/pose-manifest.json A4C-low-joint-0",
+        "A2C": "named pose: cardioforger.imaging.us.pose_sampler.PoseSampler.nominal('A2C') on model-v4 US (shared apical window, roll/A5C elevation tilt), then .shifted() with the A4C-low-joint-0 shift",
+        "A3C": "named pose: cardioforger.imaging.us.pose_sampler.PoseSampler.nominal('A3C') on model-v4 US (shared apical window, roll/A5C elevation tilt), then .shifted() with the A4C-low-joint-0 shift",
+        "A5C": "named pose: cardioforger.imaging.us.pose_sampler.PoseSampler.nominal('A5C') on model-v4 US (shared apical window, roll/A5C elevation tilt), then .shifted() with the A4C-low-joint-0 shift"
+      },
+      "shift": {
+        "kind": "joint",
+        "level": "low",
+        "lateral_mm": 1.2509546660466695,
+        "intercostal_mm": 3.9721380096957546,
+        "inward_mm": 2.3270570707355804,
+        "tilt_lateral_deg": -1.6487568600564488,
+        "tilt_elevation_deg": -1.1990022905326474
+      },
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -28.019988,
+            288.78527,
+            411.04334
+          ],
+          "axis": [
+            -0.148952,
+            -0.98288,
+            -0.108445
+          ],
+          "lateral": [
+            0.64805,
+            -0.179862,
+            0.740055
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -69.045221,
+            279.760386,
+            371.527376
+          ],
+          "axis": [
+            0.307128,
+            -0.889893,
+            0.337289
+          ],
+          "lateral": [
+            -0.947905,
+            -0.317543,
+            0.025345
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -89.131177,
+            275.219064,
+            344.397512
+          ],
+          "axis": [
+            0.427311,
+            -0.778522,
+            0.459684
+          ],
+          "lateral": [
+            -0.155693,
+            0.43748,
+            0.885647
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -89.104286,
+            276.012639,
+            343.605967
+          ],
+          "axis": [
+            0.405084,
+            -0.791968,
+            0.45683
+          ],
+          "lateral": [
+            0.398511,
+            0.602644,
+            0.691382
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -90.495447,
+            275.855853,
+            346.585863
+          ],
+          "axis": [
+            0.396504,
+            -0.65111,
+            0.647179
+          ],
+          "lateral": [
+            -0.885006,
+            -0.458491,
+            0.080936
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "843f5e7809c7903765ffb5c3fc1ac8f8b91dfa3ad5804fe8b433b71dba7bce57": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (15c45a2143bf516d93f8a614a9ef1c9724eca049c7b9d2d81d6158f3b304751b)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (15c45a2143bf516d93f8a614a9ef1c9724eca049c7b9d2d81d6158f3b304751b)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (15c45a2143bf516d93f8a614a9ef1c9724eca049c7b9d2d81d6158f3b304751b)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (15c45a2143bf516d93f8a614a9ef1c9724eca049c7b9d2d81d6158f3b304751b)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (15c45a2143bf516d93f8a614a9ef1c9724eca049c7b9d2d81d6158f3b304751b)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -26.812901,
+            313.183539,
+            -253.199816
+          ],
+          "axis": [
+            -0.221351,
+            -0.911374,
+            -0.346989
+          ],
+          "lateral": [
+            0.869354,
+            -0.345628,
+            0.353221
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -127.019512,
+            293.268371,
+            -310.945193
+          ],
+          "axis": [
+            0.619706,
+            -0.774272,
+            0.128324
+          ],
+          "lateral": [
+            -0.784244,
+            -0.617247,
+            0.062991
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -127.019512,
+            293.268371,
+            -310.945193
+          ],
+          "axis": [
+            0.619706,
+            -0.774272,
+            0.128324
+          ],
+          "lateral": [
+            -0.030884,
+            0.13932,
+            0.989766
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -127.019512,
+            293.268371,
+            -310.945193
+          ],
+          "axis": [
+            0.619706,
+            -0.774272,
+            0.128324
+          ],
+          "lateral": [
+            0.430409,
+            0.472003,
+            0.769391
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -127.159997,
+            293.615613,
+            -309.291636
+          ],
+          "axis": [
+            0.605658,
+            -0.739548,
+            0.29368
+          ],
+          "lateral": [
+            -0.784244,
+            -0.617247,
+            0.062991
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "45e9ebec948abcac75cb1551f181cf03cd3fa09cff039977398d2070e40c5d4d": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (9fa8f74de7eed15626e939319b4242a3b20811669ce882db2a202d0aa5d1f050)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (9fa8f74de7eed15626e939319b4242a3b20811669ce882db2a202d0aa5d1f050)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (9fa8f74de7eed15626e939319b4242a3b20811669ce882db2a202d0aa5d1f050)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (9fa8f74de7eed15626e939319b4242a3b20811669ce882db2a202d0aa5d1f050)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (9fa8f74de7eed15626e939319b4242a3b20811669ce882db2a202d0aa5d1f050)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -26.323125,
+            273.840604,
+            534.035654
+          ],
+          "axis": [
+            -0.19497,
+            -0.959627,
+            -0.202737
+          ],
+          "lateral": [
+            0.817633,
+            -0.273189,
+            0.506798
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -116.039827,
+            249.733049,
+            454.142931
+          ],
+          "axis": [
+            0.574028,
+            -0.675489,
+            0.462824
+          ],
+          "lateral": [
+            -0.798806,
+            -0.586207,
+            0.135171
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -116.039827,
+            249.733049,
+            454.142931
+          ],
+          "axis": [
+            0.574028,
+            -0.675489,
+            0.462824
+          ],
+          "lateral": [
+            -0.175064,
+            0.450913,
+            0.875232
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -116.039827,
+            249.733049,
+            454.142931
+          ],
+          "axis": [
+            0.574028,
+            -0.675489,
+            0.462824
+          ],
+          "lateral": [
+            0.316996,
+            0.70447,
+            0.635009
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -116.392336,
+            250.516449,
+            455.457181
+          ],
+          "axis": [
+            0.538777,
+            -0.597149,
+            0.594249
+          ],
+          "lateral": [
+            -0.798806,
+            -0.586207,
+            0.135171
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "d0c3d646826443a66869bcd5c7cd9d9d9c6ae3fd5e8c7304c5fe1fd6d1d00ecc": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (3e876201ca3c99a49e4d56695f76796f9e47974ab534521c7cf0a7f0be2e2433)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (3e876201ca3c99a49e4d56695f76796f9e47974ab534521c7cf0a7f0be2e2433)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (3e876201ca3c99a49e4d56695f76796f9e47974ab534521c7cf0a7f0be2e2433)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (3e876201ca3c99a49e4d56695f76796f9e47974ab534521c7cf0a7f0be2e2433)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (3e876201ca3c99a49e4d56695f76796f9e47974ab534521c7cf0a7f0be2e2433)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -35.49893,
+            305.872027,
+            708.469912
+          ],
+          "axis": [
+            -0.194132,
+            -0.847573,
+            -0.493896
+          ],
+          "lateral": [
+            0.785864,
+            -0.435713,
+            0.438831
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -137.864734,
+            309.849025,
+            599.149111
+          ],
+          "axis": [
+            0.51687,
+            -0.814815,
+            0.26253
+          ],
+          "lateral": [
+            -0.844087,
+            -0.536202,
+            -0.002368
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -137.864734,
+            309.849025,
+            599.149111
+          ],
+          "axis": [
+            0.51687,
+            -0.814815,
+            0.26253
+          ],
+          "lateral": [
+            -0.137654,
+            0.223573,
+            0.964918
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -137.864734,
+            309.849025,
+            599.149111
+          ],
+          "axis": [
+            0.51687,
+            -0.814815,
+            0.26253
+          ],
+          "lateral": [
+            0.372161,
+            0.490049,
+            0.788256
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -138.101923,
+            310.216814,
+            600.415622
+          ],
+          "axis": [
+            0.493151,
+            -0.778036,
+            0.389181
+          ],
+          "lateral": [
+            -0.844087,
+            -0.536202,
+            -0.002368
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "8eabdd48371c35ba420261e8128184e38a458e665cd2847e483c0adab1587e13": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (3354a9fd711948db2caaea723168d5ee67bdcd89cdad7dae283f3ec19c5d9849)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (3354a9fd711948db2caaea723168d5ee67bdcd89cdad7dae283f3ec19c5d9849)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (3354a9fd711948db2caaea723168d5ee67bdcd89cdad7dae283f3ec19c5d9849)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (3354a9fd711948db2caaea723168d5ee67bdcd89cdad7dae283f3ec19c5d9849)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (3354a9fd711948db2caaea723168d5ee67bdcd89cdad7dae283f3ec19c5d9849)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -26.575159,
+            112.020453,
+            -167.316111
+          ],
+          "axis": [
+            -0.201828,
+            -0.932734,
+            -0.298785
+          ],
+          "lateral": [
+            0.782943,
+            -0.336933,
+            0.52295
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -111.137902,
+            84.709901,
+            -221.783186
+          ],
+          "axis": [
+            0.683317,
+            -0.672473,
+            0.284355
+          ],
+          "lateral": [
+            -0.721817,
+            -0.680779,
+            0.124577
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -111.137902,
+            84.709901,
+            -221.783186
+          ],
+          "axis": [
+            0.683317,
+            -0.672473,
+            0.284355
+          ],
+          "lateral": [
+            -0.115264,
+            0.285221,
+            0.951506
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -111.137902,
+            84.709901,
+            -221.783186
+          ],
+          "axis": [
+            0.683317,
+            -0.672473,
+            0.284355
+          ],
+          "lateral": [
+            0.32989,
+            0.631806,
+            0.701423
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -111.503688,
+            85.440411,
+            -219.910566
+          ],
+          "axis": [
+            0.646739,
+            -0.599422,
+            0.471617
+          ],
+          "lateral": [
+            -0.721817,
+            -0.680779,
+            0.124577
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "b20e9239010201904f361030f7f8fb83d4a508769b82ff784c36e3ec5b1773de": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (df6206c1fe1c3a5464187fc9005738a9db243846b4d69c3e3647f889b7cff981)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (df6206c1fe1c3a5464187fc9005738a9db243846b4d69c3e3647f889b7cff981)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (df6206c1fe1c3a5464187fc9005738a9db243846b4d69c3e3647f889b7cff981)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (df6206c1fe1c3a5464187fc9005738a9db243846b4d69c3e3647f889b7cff981)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (df6206c1fe1c3a5464187fc9005738a9db243846b4d69c3e3647f889b7cff981)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -28.843938,
+            244.279562,
+            551.589531
+          ],
+          "axis": [
+            -0.236388,
+            -0.851669,
+            -0.467741
+          ],
+          "lateral": [
+            0.699274,
+            -0.483345,
+            0.526682
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -117.913527,
+            220.925434,
+            455.428684
+          ],
+          "axis": [
+            0.610127,
+            -0.665203,
+            0.430407
+          ],
+          "lateral": [
+            -0.787288,
+            -0.570038,
+            0.23502
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -117.913527,
+            220.925434,
+            455.428684
+          ],
+          "axis": [
+            0.610127,
+            -0.665203,
+            0.430407
+          ],
+          "lateral": [
+            -0.089573,
+            0.481841,
+            0.871669
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -117.913527,
+            220.925434,
+            455.428684
+          ],
+          "axis": [
+            0.610127,
+            -0.665203,
+            0.430407
+          ],
+          "lateral": [
+            0.384351,
+            0.72353,
+            0.573392
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -118.170212,
+            221.892507,
+            456.914441
+          ],
+          "axis": [
+            0.584458,
+            -0.568496,
+            0.578983
+          ],
+          "lateral": [
+            -0.787288,
+            -0.570038,
+            0.23502
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "2cb5db6cdf85d21e78853411d5805eb0ab8409f0eee0ac69b705071fdc1a9a33": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (758d48f595cfc4597985a8f4cc779609cda814e47d058f1a12f94b785b2a66be)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (758d48f595cfc4597985a8f4cc779609cda814e47d058f1a12f94b785b2a66be)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (758d48f595cfc4597985a8f4cc779609cda814e47d058f1a12f94b785b2a66be)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (758d48f595cfc4597985a8f4cc779609cda814e47d058f1a12f94b785b2a66be)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (758d48f595cfc4597985a8f4cc779609cda814e47d058f1a12f94b785b2a66be)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -26.575159,
+            112.020453,
+            -167.316111
+          ],
+          "axis": [
+            -0.201828,
+            -0.932734,
+            -0.298785
+          ],
+          "lateral": [
+            0.782943,
+            -0.336933,
+            0.52295
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -111.137902,
+            84.709901,
+            -221.783186
+          ],
+          "axis": [
+            0.683317,
+            -0.672473,
+            0.284355
+          ],
+          "lateral": [
+            -0.721817,
+            -0.680779,
+            0.124577
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -111.137902,
+            84.709901,
+            -221.783186
+          ],
+          "axis": [
+            0.683317,
+            -0.672473,
+            0.284355
+          ],
+          "lateral": [
+            -0.115264,
+            0.285221,
+            0.951506
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -111.137902,
+            84.709901,
+            -221.783186
+          ],
+          "axis": [
+            0.683317,
+            -0.672473,
+            0.284355
+          ],
+          "lateral": [
+            0.32989,
+            0.631806,
+            0.701423
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -111.503688,
+            85.440411,
+            -219.910566
+          ],
+          "axis": [
+            0.646739,
+            -0.599422,
+            0.471617
+          ],
+          "lateral": [
+            -0.721817,
+            -0.680779,
+            0.124577
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "318df6ca0e7d2bed1224e441b7b341103fb8a1a50e52bc0bc241791163e8a681": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (152dd82d370ad4869aa3c1dd0c28815f53eea447cf0611aec497c3d36bbfbdb0)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (152dd82d370ad4869aa3c1dd0c28815f53eea447cf0611aec497c3d36bbfbdb0)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (152dd82d370ad4869aa3c1dd0c28815f53eea447cf0611aec497c3d36bbfbdb0)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (152dd82d370ad4869aa3c1dd0c28815f53eea447cf0611aec497c3d36bbfbdb0)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (152dd82d370ad4869aa3c1dd0c28815f53eea447cf0611aec497c3d36bbfbdb0)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -29.244465,
+            303.781166,
+            614.735594
+          ],
+          "axis": [
+            -0.249238,
+            -0.954591,
+            -0.163208
+          ],
+          "lateral": [
+            0.795733,
+            -0.297916,
+            0.527309
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -106.7474,
+            292.923496,
+            519.30682
+          ],
+          "axis": [
+            0.374811,
+            -0.754501,
+            0.538743
+          ],
+          "lateral": [
+            -0.842267,
+            -0.519962,
+            -0.142221
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -106.7474,
+            292.923496,
+            519.30682
+          ],
+          "axis": [
+            0.374811,
+            -0.754501,
+            0.538743
+          ],
+          "lateral": [
+            -0.357521,
+            0.418528,
+            0.834873
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -106.7474,
+            292.923496,
+            519.30682
+          ],
+          "axis": [
+            0.374811,
+            -0.754501,
+            0.538743
+          ],
+          "lateral": [
+            0.195173,
+            0.632298,
+            0.749738
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -107.313911,
+            293.543714,
+            520.394309
+          ],
+          "axis": [
+            0.31816,
+            -0.692479,
+            0.647492
+          ],
+          "lateral": [
+            -0.842267,
+            -0.519962,
+            -0.142221
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "a03395a5e68099869cf102bef101b0d9e44f42daeed63567dc79edcdf18bb9cd": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (6a0a36882e7db61cb732f6cdff38b5714dd71d313115c3db884e292f2761e313)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (6a0a36882e7db61cb732f6cdff38b5714dd71d313115c3db884e292f2761e313)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (6a0a36882e7db61cb732f6cdff38b5714dd71d313115c3db884e292f2761e313)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (6a0a36882e7db61cb732f6cdff38b5714dd71d313115c3db884e292f2761e313)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (6a0a36882e7db61cb732f6cdff38b5714dd71d313115c3db884e292f2761e313)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -35.852001,
+            119.785462,
+            -163.736268
+          ],
+          "axis": [
+            -0.139174,
+            -0.856033,
+            -0.497833
+          ],
+          "lateral": [
+            0.724061,
+            -0.43092,
+            0.538556
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -107.707283,
+            96.928676,
+            -273.404746
+          ],
+          "axis": [
+            0.540396,
+            -0.68744,
+            0.485179
+          ],
+          "lateral": [
+            -0.813534,
+            -0.574077,
+            0.092722
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -107.707283,
+            96.928676,
+            -273.404746
+          ],
+          "axis": [
+            0.540396,
+            -0.68744,
+            0.485179
+          ],
+          "lateral": [
+            -0.208429,
+            0.449287,
+            0.868734
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -107.707283,
+            96.928676,
+            -273.404746
+          ],
+          "axis": [
+            0.540396,
+            -0.68744,
+            0.485179
+          ],
+          "lateral": [
+            0.297052,
+            0.695366,
+            0.65439
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -108.111678,
+            97.712581,
+            -272.099407
+          ],
+          "axis": [
+            0.499956,
+            -0.609049,
+            0.615713
+          ],
+          "lateral": [
+            -0.813534,
+            -0.574077,
+            0.092722
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "8466a72790702d9d77201a27960066faf986a1b65926c35c755be466b0ad63fd": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (3c3b2acb9c4e891ebbd78388af3eb66b82011d61f8dc5cc4760a9938a945c72c)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (3c3b2acb9c4e891ebbd78388af3eb66b82011d61f8dc5cc4760a9938a945c72c)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (3c3b2acb9c4e891ebbd78388af3eb66b82011d61f8dc5cc4760a9938a945c72c)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (3c3b2acb9c4e891ebbd78388af3eb66b82011d61f8dc5cc4760a9938a945c72c)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (3c3b2acb9c4e891ebbd78388af3eb66b82011d61f8dc5cc4760a9938a945c72c)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -32.598697,
+            290.139283,
+            505.59339
+          ],
+          "axis": [
+            -0.231613,
+            -0.88382,
+            -0.406469
+          ],
+          "lateral": [
+            0.852569,
+            -0.385638,
+            0.352717
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -148.647141,
+            232.150687,
+            426.042856
+          ],
+          "axis": [
+            0.768979,
+            -0.602886,
+            0.212602
+          ],
+          "lateral": [
+            -0.639238,
+            -0.728701,
+            0.245701
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -148.647141,
+            232.150687,
+            426.042856
+          ],
+          "axis": [
+            0.768979,
+            -0.602886,
+            0.212602
+          ],
+          "lateral": [
+            -0.007214,
+            0.324363,
+            0.945905
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -148.647141,
+            232.150687,
+            426.042856
+          ],
+          "axis": [
+            0.768979,
+            -0.602886,
+            0.212602
+          ],
+          "lateral": [
+            0.365873,
+            0.68777,
+            0.626984
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -148.788137,
+            232.843177,
+            427.729817
+          ],
+          "axis": [
+            0.754879,
+            -0.533637,
+            0.381299
+          ],
+          "lateral": [
+            -0.639238,
+            -0.728701,
+            0.245701
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "ae2c06163ddf1876124cebc5de2752810bcb4b02fc3b75f12a917b66b60088d6": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (01f687e69ff6538e8d19380b471da98fbe5c6f7e28aa784d8ac67798d147aa00)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (01f687e69ff6538e8d19380b471da98fbe5c6f7e28aa784d8ac67798d147aa00)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (01f687e69ff6538e8d19380b471da98fbe5c6f7e28aa784d8ac67798d147aa00)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (01f687e69ff6538e8d19380b471da98fbe5c6f7e28aa784d8ac67798d147aa00)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (01f687e69ff6538e8d19380b471da98fbe5c6f7e28aa784d8ac67798d147aa00)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -32.093413,
+            288.459904,
+            151.228698
+          ],
+          "axis": [
+            -0.182982,
+            -0.983116,
+            -0.001023
+          ],
+          "lateral": [
+            0.908054,
+            -0.16941,
+            0.383065
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -118.941344,
+            257.225765,
+            117.009685
+          ],
+          "axis": [
+            0.626935,
+            -0.711156,
+            0.318135
+          ],
+          "lateral": [
+            -0.779027,
+            -0.576635,
+            0.246189
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -118.941344,
+            257.225765,
+            117.009685
+          ],
+          "axis": [
+            0.626935,
+            -0.711156,
+            0.318135
+          ],
+          "lateral": [
+            -0.008893,
+            0.401792,
+            0.915688
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -118.941344,
+            257.225765,
+            117.009685
+          ],
+          "axis": [
+            0.626935,
+            -0.711156,
+            0.318135
+          ],
+          "lateral": [
+            0.445267,
+            0.662163,
+            0.602725
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -119.061416,
+            258.077079,
+            118.623723
+          ],
+          "axis": [
+            0.614927,
+            -0.626025,
+            0.479539
+          ],
+          "lateral": [
+            -0.779027,
+            -0.576635,
+            0.246189
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "d907f69e96519f7f6e9bab5fa8a0bc06a7a4d238b697b50fa98e822420ad1ebf": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (9bc3b23f3cb4e22aa669e808778cb173f530b33b9f6a9ba8a2b1edc6bcc6fc1e)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (9bc3b23f3cb4e22aa669e808778cb173f530b33b9f6a9ba8a2b1edc6bcc6fc1e)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (9bc3b23f3cb4e22aa669e808778cb173f530b33b9f6a9ba8a2b1edc6bcc6fc1e)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (9bc3b23f3cb4e22aa669e808778cb173f530b33b9f6a9ba8a2b1edc6bcc6fc1e)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (9bc3b23f3cb4e22aa669e808778cb173f530b33b9f6a9ba8a2b1edc6bcc6fc1e)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -36.504334,
+            266.070633,
+            632.428441
+          ],
+          "axis": [
+            0.01081,
+            -0.983484,
+            -0.180672
+          ],
+          "lateral": [
+            0.580383,
+            -0.140962,
+            0.802051
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -77.265408,
+            262.595964,
+            557.492122
+          ],
+          "axis": [
+            0.376901,
+            -0.775216,
+            0.506938
+          ],
+          "lateral": [
+            -0.909626,
+            -0.413016,
+            0.044704
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -77.265408,
+            262.595964,
+            557.492122
+          ],
+          "axis": [
+            0.376901,
+            -0.775216,
+            0.506938
+          ],
+          "lateral": [
+            -0.189202,
+            0.471326,
+            0.861426
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -77.265408,
+            262.595964,
+            557.492122
+          ],
+          "axis": [
+            0.376901,
+            -0.775216,
+            0.506938
+          ],
+          "lateral": [
+            0.374358,
+            0.628098,
+            0.682165
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -77.608567,
+            263.499085,
+            558.853468
+          ],
+          "axis": [
+            0.342585,
+            -0.684903,
+            0.643073
+          ],
+          "lateral": [
+            -0.909626,
+            -0.413016,
+            0.044704
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "79b1db7bbd3a0b40a8efc44bd532a052bab1b69aa0f3d8c475459e470ec53f97": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (1127012e63771728fbe8650b0a8bb7e8a2c270802b6df7e4b41bc3d696f5472b)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (1127012e63771728fbe8650b0a8bb7e8a2c270802b6df7e4b41bc3d696f5472b)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (1127012e63771728fbe8650b0a8bb7e8a2c270802b6df7e4b41bc3d696f5472b)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (1127012e63771728fbe8650b0a8bb7e8a2c270802b6df7e4b41bc3d696f5472b)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (1127012e63771728fbe8650b0a8bb7e8a2c270802b6df7e4b41bc3d696f5472b)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -22.811515,
+            258.778006,
+            543.051514
+          ],
+          "axis": [
+            -0.190533,
+            -0.965598,
+            -0.176965
+          ],
+          "lateral": [
+            0.811746,
+            -0.256345,
+            0.524743
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -110.636943,
+            243.754596,
+            489.072707
+          ],
+          "axis": [
+            0.619506,
+            -0.710359,
+            0.334069
+          ],
+          "lateral": [
+            -0.783829,
+            -0.582926,
+            0.214029
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -110.636943,
+            243.754596,
+            489.072707
+          ],
+          "axis": [
+            0.619506,
+            -0.710359,
+            0.334069
+          ],
+          "lateral": [
+            -0.048522,
+            0.390105,
+            0.919491
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -110.636943,
+            243.754596,
+            489.072707
+          ],
+          "axis": [
+            0.619506,
+            -0.710359,
+            0.334069
+          ],
+          "lateral": [
+            0.418209,
+            0.658814,
+            0.625353
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -110.809018,
+            244.560446,
+            490.637328
+          ],
+          "axis": [
+            0.602299,
+            -0.629774,
+            0.490532
+          ],
+          "lateral": [
+            -0.783829,
+            -0.582926,
+            0.214029
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "7c222906b6c212cb88edcb28861907a2b00181f1d628ce4f09a39997fc05c05b": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (cf83daa2e0e63dbaf31aafb40fe22a79c1c23d3f8ba0c2778291940365c094e9)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (cf83daa2e0e63dbaf31aafb40fe22a79c1c23d3f8ba0c2778291940365c094e9)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (cf83daa2e0e63dbaf31aafb40fe22a79c1c23d3f8ba0c2778291940365c094e9)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (cf83daa2e0e63dbaf31aafb40fe22a79c1c23d3f8ba0c2778291940365c094e9)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (cf83daa2e0e63dbaf31aafb40fe22a79c1c23d3f8ba0c2778291940365c094e9)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -32.119506,
+            282.435462,
+            534.703861
+          ],
+          "axis": [
+            -0.177955,
+            -0.977984,
+            -0.108991
+          ],
+          "lateral": [
+            0.86651,
+            -0.208228,
+            0.453654
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -106.428755,
+            277.44808,
+            478.595038
+          ],
+          "axis": [
+            0.471411,
+            -0.806126,
+            0.357678
+          ],
+          "lateral": [
+            -0.880498,
+            -0.453176,
+            0.139119
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -106.428755,
+            277.44808,
+            478.595038
+          ],
+          "axis": [
+            0.471411,
+            -0.806126,
+            0.357678
+          ],
+          "lateral": [
+            -0.047836,
+            0.381601,
+            0.923089
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -106.428755,
+            277.44808,
+            478.595038
+          ],
+          "axis": [
+            0.471411,
+            -0.806126,
+            0.357678
+          ],
+          "lateral": [
+            0.466691,
+            0.572154,
+            0.674418
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -106.576449,
+            278.189118,
+            480.074174
+          ],
+          "axis": [
+            0.456641,
+            -0.732022,
+            0.505592
+          ],
+          "lateral": [
+            -0.880498,
+            -0.453176,
+            0.139119
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "1933581705e7d0404d8ca66385e61441e4a2a9514562ece042c41fd0c9d9eaa0": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (a43348c0fb50930bc280201da60588aee41530df29e212882c43cb2e5de2b27e)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (a43348c0fb50930bc280201da60588aee41530df29e212882c43cb2e5de2b27e)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (a43348c0fb50930bc280201da60588aee41530df29e212882c43cb2e5de2b27e)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (a43348c0fb50930bc280201da60588aee41530df29e212882c43cb2e5de2b27e)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (a43348c0fb50930bc280201da60588aee41530df29e212882c43cb2e5de2b27e)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -14.736257,
+            263.029053,
+            39.315945
+          ],
+          "axis": [
+            -0.209119,
+            -0.727859,
+            -0.653062
+          ],
+          "lateral": [
+            0.574041,
+            -0.632025,
+            0.520597
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -92.776224,
+            274.483718,
+            -76.74985
+          ],
+          "axis": [
+            0.439093,
+            -0.850874,
+            0.288462
+          ],
+          "lateral": [
+            -0.896625,
+            -0.394597,
+            0.200891
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -92.776224,
+            274.483718,
+            -76.74985
+          ],
+          "axis": [
+            0.439093,
+            -0.850874,
+            0.288462
+          ],
+          "lateral": [
+            0.052906,
+            0.344999,
+            0.937111
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -92.776224,
+            274.483718,
+            -76.74985
+          ],
+          "axis": [
+            0.439093,
+            -0.850874,
+            0.288462
+          ],
+          "lateral": [
+            0.565275,
+            0.511194,
+            0.647414
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -92.743459,
+            275.207635,
+            -75.181668
+          ],
+          "axis": [
+            0.442369,
+            -0.778483,
+            0.44528
+          ],
+          "lateral": [
+            -0.896625,
+            -0.394597,
+            0.200891
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "29edcd200695dadb149c423008c5c2cc920823b7d1c361fa229f8f1fd5f7082c": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (b48c53c95dfa82935aefd74c2a35fd30451a387042570be851165a9c6adc8dba)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (b48c53c95dfa82935aefd74c2a35fd30451a387042570be851165a9c6adc8dba)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (b48c53c95dfa82935aefd74c2a35fd30451a387042570be851165a9c6adc8dba)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (b48c53c95dfa82935aefd74c2a35fd30451a387042570be851165a9c6adc8dba)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (b48c53c95dfa82935aefd74c2a35fd30451a387042570be851165a9c6adc8dba)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -17.295047,
+            300.185849,
+            490.207853
+          ],
+          "axis": [
+            -0.281152,
+            -0.95224,
+            -0.119131
+          ],
+          "lateral": [
+            0.819885,
+            -0.302858,
+            0.485865
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -118.211327,
+            267.872146,
+            439.611963
+          ],
+          "axis": [
+            0.554666,
+            -0.772644,
+            0.308815
+          ],
+          "lateral": [
+            -0.827236,
+            -0.552016,
+            0.104684
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -118.211327,
+            267.872146,
+            439.611963
+          ],
+          "axis": [
+            0.554666,
+            -0.772644,
+            0.308815
+          ],
+          "lateral": [
+            -0.097491,
+            0.308236,
+            0.946301
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -118.211327,
+            267.872146,
+            439.611963
+          ],
+          "axis": [
+            0.554666,
+            -0.772644,
+            0.308815
+          ],
+          "lateral": [
+            0.403125,
+            0.574206,
+            0.712585
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -118.458965,
+            268.552648,
+            441.243466
+          ],
+          "axis": [
+            0.529902,
+            -0.704594,
+            0.471965
+          ],
+          "lateral": [
+            -0.827236,
+            -0.552016,
+            0.104684
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "9941f37b70a5f0a602131f4bdf3b19a9f1694995c5cf5f6d4a33dbb7cdedc2b6": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (83566cf2da5b3b3713e29330455571562c29003052d1f3fecaa80747e8f72846)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (83566cf2da5b3b3713e29330455571562c29003052d1f3fecaa80747e8f72846)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (83566cf2da5b3b3713e29330455571562c29003052d1f3fecaa80747e8f72846)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (83566cf2da5b3b3713e29330455571562c29003052d1f3fecaa80747e8f72846)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (83566cf2da5b3b3713e29330455571562c29003052d1f3fecaa80747e8f72846)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -43.443728,
+            288.684748,
+            595.279703
+          ],
+          "axis": [
+            -0.176416,
+            -0.902422,
+            -0.393081
+          ],
+          "lateral": [
+            0.75808,
+            -0.379287,
+            0.530524
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -118.410039,
+            285.554895,
+            514.116317
+          ],
+          "axis": [
+            0.444398,
+            -0.855775,
+            0.264878
+          ],
+          "lateral": [
+            -0.89543,
+            -0.41551,
+            0.159863
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -118.410039,
+            285.554895,
+            514.116317
+          ],
+          "axis": [
+            0.444398,
+            -0.855775,
+            0.264878
+          ],
+          "lateral": [
+            0.009539,
+            0.300182,
+            0.953834
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -118.410039,
+            285.554895,
+            514.116317
+          ],
+          "axis": [
+            0.444398,
+            -0.855775,
+            0.264878
+          ],
+          "lateral": [
+            0.527311,
+            0.488917,
+            0.694913
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -118.423019,
+            286.143531,
+            515.573575
+          ],
+          "axis": [
+            0.4431,
+            -0.796911,
+            0.410603
+          ],
+          "lateral": [
+            -0.89543,
+            -0.41551,
+            0.159863
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "bfe211f6aefabfc222113d6f693a29955e17ed94c6077226e574b440f97a6144": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (40a7579b66a585f3ead169231416d694354de770bdba990e95c5ebc2b8a7b13c)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (40a7579b66a585f3ead169231416d694354de770bdba990e95c5ebc2b8a7b13c)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (40a7579b66a585f3ead169231416d694354de770bdba990e95c5ebc2b8a7b13c)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (40a7579b66a585f3ead169231416d694354de770bdba990e95c5ebc2b8a7b13c)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (40a7579b66a585f3ead169231416d694354de770bdba990e95c5ebc2b8a7b13c)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -36.34126,
+            284.165882,
+            549.335375
+          ],
+          "axis": [
+            -0.1207,
+            -0.946407,
+            -0.299576
+          ],
+          "lateral": [
+            0.671064,
+            -0.300172,
+            0.677916
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -105.529947,
+            267.090037,
+            479.382719
+          ],
+          "axis": [
+            0.540806,
+            -0.746894,
+            0.386882
+          ],
+          "lateral": [
+            -0.810532,
+            -0.58569,
+            0.002308
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -105.529947,
+            267.090037,
+            479.382719
+          ],
+          "axis": [
+            0.540806,
+            -0.746894,
+            0.386882
+          ],
+          "lateral": [
+            -0.225811,
+            0.314148,
+            0.922128
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -105.529947,
+            267.090037,
+            479.382719
+          ],
+          "axis": [
+            0.540806,
+            -0.746894,
+            0.386882
+          ],
+          "lateral": [
+            0.288357,
+            0.596697,
+            0.748868
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -106.054445,
+            267.822499,
+            481.061028
+          ],
+          "axis": [
+            0.488357,
+            -0.673648,
+            0.554713
+          ],
+          "lateral": [
+            -0.810532,
+            -0.58569,
+            0.002308
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "63c7a16a9e3e65af86fb7d85dbcbb46b91affcfa5de86708dbaf97ee033f6d7d": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (5bbd8455f3320ef039bb202717671f27ce58ce436e868e9a1f984975a32cb54f)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (5bbd8455f3320ef039bb202717671f27ce58ce436e868e9a1f984975a32cb54f)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (5bbd8455f3320ef039bb202717671f27ce58ce436e868e9a1f984975a32cb54f)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (5bbd8455f3320ef039bb202717671f27ce58ce436e868e9a1f984975a32cb54f)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (5bbd8455f3320ef039bb202717671f27ce58ce436e868e9a1f984975a32cb54f)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -30.48643,
+            293.031765,
+            1728.107823
+          ],
+          "axis": [
+            -0.128449,
+            -0.822576,
+            -0.553957
+          ],
+          "lateral": [
+            0.772313,
+            -0.43338,
+            0.46445
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -119.107682,
+            277.541303,
+            1636.287631
+          ],
+          "axis": [
+            0.675219,
+            -0.685443,
+            0.272483
+          ],
+          "lateral": [
+            -0.69055,
+            -0.717266,
+            -0.093115
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -119.107682,
+            277.541303,
+            1636.287631
+          ],
+          "axis": [
+            0.675219,
+            -0.685443,
+            0.272483
+          ],
+          "lateral": [
+            -0.25912,
+            0.125444,
+            0.957664
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -119.107682,
+            277.541303,
+            1636.287631
+          ],
+          "axis": [
+            0.675219,
+            -0.685443,
+            0.272483
+          ],
+          "lateral": [
+            0.190314,
+            0.518794,
+            0.833447
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -119.665425,
+            277.866223,
+            1637.921049
+          ],
+          "axis": [
+            0.619445,
+            -0.652951,
+            0.435825
+          ],
+          "lateral": [
+            -0.69055,
+            -0.717266,
+            -0.093115
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "69b098dc647109c2c6174e3a1829d6ba3bb2a193413a18e82d478d3c023609a0": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (65da2efefc7487e7fbcbb7815f080b957d629c3658c2472b28c174eaaaad0749)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (65da2efefc7487e7fbcbb7815f080b957d629c3658c2472b28c174eaaaad0749)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (65da2efefc7487e7fbcbb7815f080b957d629c3658c2472b28c174eaaaad0749)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (65da2efefc7487e7fbcbb7815f080b957d629c3658c2472b28c174eaaaad0749)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (65da2efefc7487e7fbcbb7815f080b957d629c3658c2472b28c174eaaaad0749)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -37.74909,
+            201.484141,
+            -84.289319
+          ],
+          "axis": [
+            -0.057572,
+            -0.950527,
+            -0.305261
+          ],
+          "lateral": [
+            0.733785,
+            -0.247619,
+            0.632648
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -95.59612,
+            183.091687,
+            -151.145019
+          ],
+          "axis": [
+            0.531585,
+            -0.764038,
+            0.365599
+          ],
+          "lateral": [
+            -0.816236,
+            -0.577378,
+            -0.019803
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -95.59612,
+            183.091687,
+            -151.145019
+          ],
+          "axis": [
+            0.531585,
+            -0.764038,
+            0.365599
+          ],
+          "lateral": [
+            -0.22558,
+            0.28834,
+            0.930577
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -95.59612,
+            183.091687,
+            -151.145019
+          ],
+          "axis": [
+            0.531585,
+            -0.764038,
+            0.365599
+          ],
+          "lateral": [
+            0.290158,
+            0.569787,
+            0.768863
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -96.072467,
+            183.711323,
+            -149.577187
+          ],
+          "axis": [
+            0.483951,
+            -0.702075,
+            0.522382
+          ],
+          "lateral": [
+            -0.816236,
+            -0.577378,
+            -0.019803
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "b8f3d67ff8803639e640eeaddbd71d74dd55e3cbdf45b563cfc01317b5fe62f4": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (ea12739f627a7c1ec135ca4f61937babb9dffe1518a1f5081fdbb6348f6f152c)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (ea12739f627a7c1ec135ca4f61937babb9dffe1518a1f5081fdbb6348f6f152c)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (ea12739f627a7c1ec135ca4f61937babb9dffe1518a1f5081fdbb6348f6f152c)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (ea12739f627a7c1ec135ca4f61937babb9dffe1518a1f5081fdbb6348f6f152c)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (ea12739f627a7c1ec135ca4f61937babb9dffe1518a1f5081fdbb6348f6f152c)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -39.892577,
+            295.125654,
+            463.072722
+          ],
+          "axis": [
+            -0.120145,
+            -0.943976,
+            -0.307367
+          ],
+          "lateral": [
+            0.835236,
+            -0.263465,
+            0.482667
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -126.294285,
+            276.965339,
+            403.392157
+          ],
+          "axis": [
+            0.632759,
+            -0.740938,
+            0.225006
+          ],
+          "lateral": [
+            -0.770391,
+            -0.631703,
+            0.086305
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -126.294285,
+            276.965339,
+            403.392157
+          ],
+          "axis": [
+            0.632759,
+            -0.740938,
+            0.225006
+          ],
+          "lateral": [
+            -0.079558,
+            0.226831,
+            0.970679
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -126.294285,
+            276.965339,
+            403.392157
+          ],
+          "axis": [
+            0.632759,
+            -0.740938,
+            0.225006
+          ],
+          "lateral": [
+            0.383187,
+            0.552114,
+            0.740498
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -126.526635,
+            277.474579,
+            405.045453
+          ],
+          "axis": [
+            0.609524,
+            -0.690014,
+            0.390336
+          ],
+          "lateral": [
+            -0.770391,
+            -0.631703,
+            0.086305
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "8d4253515e5833435bb12cb248af465e1ca08188e319152f92263a18a4566994": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (426d6038584c909960676d2411e72295a41c64d5e9d24e5446081ef21e3e84f9)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (426d6038584c909960676d2411e72295a41c64d5e9d24e5446081ef21e3e84f9)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (426d6038584c909960676d2411e72295a41c64d5e9d24e5446081ef21e3e84f9)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (426d6038584c909960676d2411e72295a41c64d5e9d24e5446081ef21e3e84f9)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (426d6038584c909960676d2411e72295a41c64d5e9d24e5446081ef21e3e84f9)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -42.101107,
+            300.120919,
+            -105.303469
+          ],
+          "axis": [
+            -0.152555,
+            -0.982881,
+            -0.103308
+          ],
+          "lateral": [
+            0.888595,
+            -0.182167,
+            0.420968
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -127.23145,
+            250.89792,
+            -136.348292
+          ],
+          "axis": [
+            0.715701,
+            -0.662867,
+            0.219954
+          ],
+          "lateral": [
+            -0.676613,
+            -0.58002,
+            0.45362
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -127.23145,
+            250.89792,
+            -136.348292
+          ],
+          "axis": [
+            0.715701,
+            -0.662867,
+            0.219954
+          ],
+          "lateral": [
+            0.171389,
+            0.472002,
+            0.864777
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -127.23145,
+            250.89792,
+            -136.348292
+          ],
+          "axis": [
+            0.715701,
+            -0.662867,
+            0.219954
+          ],
+          "lateral": [
+            0.535677,
+            0.723086,
+            0.436115
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -127.031775,
+            251.938795,
+            -134.719547
+          ],
+          "axis": [
+            0.735668,
+            -0.55878,
+            0.382829
+          ],
+          "lateral": [
+            -0.676613,
+            -0.58002,
+            0.45362
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "ecfe3bf0affe561ce9d9e8bef0387430d54c3b19946f8c0570a323daf61694ab": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (f5041fee89f112e9eb3bb85874b5cd9ec310dff1ce6ac772cda3e09eb6ce28ee)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (f5041fee89f112e9eb3bb85874b5cd9ec310dff1ce6ac772cda3e09eb6ce28ee)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (f5041fee89f112e9eb3bb85874b5cd9ec310dff1ce6ac772cda3e09eb6ce28ee)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (f5041fee89f112e9eb3bb85874b5cd9ec310dff1ce6ac772cda3e09eb6ce28ee)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (f5041fee89f112e9eb3bb85874b5cd9ec310dff1ce6ac772cda3e09eb6ce28ee)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -40.411262,
+            289.364734,
+            -205.517302
+          ],
+          "axis": [
+            0.051112,
+            -0.917592,
+            -0.394225
+          ],
+          "lateral": [
+            0.662466,
+            -0.264243,
+            0.700939
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -93.222419,
+            269.441652,
+            -278.137099
+          ],
+          "axis": [
+            0.591558,
+            -0.727644,
+            0.347265
+          ],
+          "lateral": [
+            -0.772051,
+            -0.635356,
+            -0.016126
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -93.222419,
+            269.441652,
+            -278.137099
+          ],
+          "axis": [
+            0.591558,
+            -0.727644,
+            0.347265
+          ],
+          "lateral": [
+            -0.23298,
+            0.258065,
+            0.937615
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -93.222419,
+            269.441652,
+            -278.137099
+          ],
+          "axis": [
+            0.591558,
+            -0.727644,
+            0.347265
+          ],
+          "lateral": [
+            0.259438,
+            0.579593,
+            0.772505
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -93.76906,
+            270.062456,
+            -276.42545
+          ],
+          "axis": [
+            0.536894,
+            -0.665564,
+            0.51843
+          ],
+          "lateral": [
+            -0.772051,
+            -0.635356,
+            -0.016126
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "a303ccfa2c31382ed1721bdbe1b0b059ccd7f89a7d5781c4b5bce07a2c03e283": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (077f0f3065fc7bbc26dd30b6c3ebcc151251cbe33ae7d4f56c54e44667c51007)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (077f0f3065fc7bbc26dd30b6c3ebcc151251cbe33ae7d4f56c54e44667c51007)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (077f0f3065fc7bbc26dd30b6c3ebcc151251cbe33ae7d4f56c54e44667c51007)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (077f0f3065fc7bbc26dd30b6c3ebcc151251cbe33ae7d4f56c54e44667c51007)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (077f0f3065fc7bbc26dd30b6c3ebcc151251cbe33ae7d4f56c54e44667c51007)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -24.726511,
+            288.361593,
+            425.670411
+          ],
+          "axis": [
+            -0.251831,
+            -0.89342,
+            -0.371998
+          ],
+          "lateral": [
+            0.637971,
+            -0.442297,
+            0.63037
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -86.248177,
+            277.959616,
+            348.019516
+          ],
+          "axis": [
+            0.415835,
+            -0.787412,
+            0.455043
+          ],
+          "lateral": [
+            -0.882451,
+            -0.470346,
+            -0.007476
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -86.248177,
+            277.959616,
+            348.019516
+          ],
+          "axis": [
+            0.415835,
+            -0.787412,
+            0.455043
+          ],
+          "lateral": [
+            -0.221776,
+            0.39745,
+            0.89042
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -86.248177,
+            277.959616,
+            348.019516
+          ],
+          "axis": [
+            0.415835,
+            -0.787412,
+            0.455043
+          ],
+          "lateral": [
+            0.426264,
+            0.610743,
+            0.667302
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -86.660426,
+            278.711045,
+            349.404914
+          ],
+          "axis": [
+            0.37461,
+            -0.712269,
+            0.593583
+          ],
+          "lateral": [
+            -0.882451,
+            -0.470346,
+            -0.007476
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    },
+    "b1445a8788c1f0d8c564c1d7c31e0c19b737c4625c619bee9b93a0bfb77870be": {
+      "source": {
+        "PLAX": "PoseSampler.nominal('PLAX') on the prepared model (740463f0df2d125d66c164b02e12d7cacfc701517ac68a39e4d6b19e156c1155)",
+        "A4C": "PoseSampler.nominal('A4C') on the prepared model (740463f0df2d125d66c164b02e12d7cacfc701517ac68a39e4d6b19e156c1155)",
+        "A2C": "PoseSampler.nominal('A2C') on the prepared model (740463f0df2d125d66c164b02e12d7cacfc701517ac68a39e4d6b19e156c1155)",
+        "A3C": "PoseSampler.nominal('A3C') on the prepared model (740463f0df2d125d66c164b02e12d7cacfc701517ac68a39e4d6b19e156c1155)",
+        "A5C": "PoseSampler.nominal('A5C') on the prepared model (740463f0df2d125d66c164b02e12d7cacfc701517ac68a39e4d6b19e156c1155)"
+      },
+      "shift": null,
+      "poses": {
+        "PLAX": {
+          "origin": [
+            -26.59396,
+            289.765978,
+            414.683885
+          ],
+          "axis": [
+            -0.197923,
+            -0.963574,
+            -0.179865
+          ],
+          "lateral": [
+            0.66357,
+            -0.266766,
+            0.698935
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 160.0
+        },
+        "A4C": {
+          "origin": [
+            -91.753425,
+            275.432316,
+            344.638017
+          ],
+          "axis": [
+            0.431382,
+            -0.756757,
+            0.49115
+          ],
+          "lateral": [
+            -0.877582,
+            -0.478224,
+            0.033949
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A2C": {
+          "origin": [
+            -91.753425,
+            275.432316,
+            344.638017
+          ],
+          "axis": [
+            0.431382,
+            -0.756757,
+            0.49115
+          ],
+          "lateral": [
+            -0.212244,
+            0.444001,
+            0.870526
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A3C": {
+          "origin": [
+            -91.753425,
+            275.432316,
+            344.638017
+          ],
+          "axis": [
+            0.431382,
+            -0.756757,
+            0.49115
+          ],
+          "lateral": [
+            0.427069,
+            0.650842,
+            0.627708
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        },
+        "A5C": {
+          "origin": [
+            -92.168513,
+            276.293352,
+            346.037006
+          ],
+          "axis": [
+            0.389873,
+            -0.670653,
+            0.631049
+          ],
+          "lateral": [
+            -0.877582,
+            -0.478224,
+            0.033949
+          ],
+          "sector_deg": 90.0,
+          "depth_mm": 200.0
+        }
+      }
+    }
+  }
+}

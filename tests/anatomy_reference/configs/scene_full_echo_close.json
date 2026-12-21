@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "provenance": "Explicit current-native ultrasound skin-contact scene, paired with us_phased_array_tdi_30fps_close.json. Only thorax parameters differ from scene_full_default; reference-body placement is adjusted to the explicit probe20 mm closer to dynamic1.604 s apex. Other layers and global CT/MR/default scenes remain unchanged; illustrative, not patient calibrated.",
+  "layers": [
+    {
+      "layer": "pericardium",
+      "spec": "scene_pericardium_default.json"
+    },
+    {
+      "layer": "great_vessels",
+      "spec": "scene_vessels_default.json"
+    },
+    {
+      "layer": "coronary_arteries",
+      "spec": "scene_coronaries_default.json"
+    },
+    {
+      "layer": "thorax",
+      "spec": "scene_thorax_apical_close.json"
+    },
+    {
+      "layer": "texture",
+      "spec": "scene_texture_default.json"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "provenance": "ILLUSTRATIVE, ADDED anatomy that is not part of the source heart model and never fed back to the solver. A parametric adult thorax placed relative to the heart through the apical probe direction (anterior chest-wall normal). Sizes are round typical adult values from anatomy textbooks, not measured on this subject and not patient specific; the anteroposterior axis is the apical axis, so the (real, roughly 45 degree) tilt of the long axis is absorbed into the declared depths. Lungs and liver are clipped to the thoracic cavity and never enter the heart exclusion envelope.",
+  "placement": {
+    "provenance": "Apex to inner chest wall 12 mm (pericardium plus pericardial fat is under 5 mm over the apex; the apex touches the wall at the cardiac notch). Anteroposterior outer depth 270 mm and half width 180 mm are an ASSUMED large adult chest that absorbs the long-axis tilt; the midline lies 45 mm to the right of the heart centroid (typical offset of the LV-dominated centroid); 400 mm half length and 60 mm rounded corners are assumed.",
+    "chest_wall_gap_m": 0.012,
+    "midline_offset_m": -0.045,
+    "ap_depth_m": 0.27,
+    "half_width_m": 0.18,
+    "half_length_m": 0.4,
+    "corner_radius_m": 0.06
+  },
+  "wall": {
+    "provenance": "Skin about 2 mm (typical 1.5-3 mm); subcutaneous fat 12 mm (adults roughly 5-25 mm over the precordium); chest-wall muscle (pectoralis and intercostal layer) 14 mm (roughly 10-20 mm). Assumed round values.",
+    "skin_m": 0.002,
+    "fat_m": 0.012,
+    "muscle_m": 0.014
+  },
+  "ribs": {
+    "provenance": "Seven straight rib capsules of radius 6 mm (rib thickness 5-8 mm, width 10-15 mm approximated by a round section) at 25 mm pitch (typical intercostal pitch 20-30 mm, leaving 13 mm gaps), lying in the muscle layer; they run along the left direction from 30 mm right of the midline to 150 mm left of it. One bone role covers the cortical shell and the cancellous core. Assumed, not measured; real ribs slope and curve.",
+    "count": 7,
+    "pitch_m": 0.025,
+    "radius_m": 0.006,
+    "centre_c_m": 0.0,
+    "x_start_m": -0.03,
+    "x_end_m": 0.15,
+    "axis_depth_m": 0.0075
+  },
+  "sternum": {
+    "provenance": "Sternal plate 30 mm wide, 190 mm long (manubrium plus body, adult roughly 170-200 mm) and 12 mm thick, on the midline in the muscle layer. Assumed, no xiphoid or cartilage.",
+    "half_width_m": 0.015,
+    "half_length_m": 0.095,
+    "half_thickness_m": 0.006,
+    "centre_c_m": 0.0,
+    "axis_depth_m": 0.007
+  },
+  "spine": {
+    "provenance": "Vertebral column as one cylinder of radius 22 mm (thoracic vertebral body about 30-45 mm wide) on the midline 75 mm in front of the back surface; no discs, processes, ribs articulation or spinal canal. Assumed.",
+    "radius_m": 0.022,
+    "offset_from_back_m": 0.075
+  },
+  "lungs": {
+    "provenance": "Two ellipsoids with semi axes 65 mm (left-right), 160 mm (cranio-caudal), 85 mm (anteroposterior), centred 82 mm either side of the midline and 110 mm behind the inner chest wall, so they lie lateral and posterior to the heart; the heart plus the exclusion margin is carved out (cardiac notch). 4 mm pleural gap to the wall. Assumed, no fissures or hila.",
+    "centre_offset_m": 0.082,
+    "semi_axes_m": [0.065, 0.16, 0.085],
+    "centre_c_m": 0.02,
+    "centre_depth_m": 0.11,
+    "pleural_gap_m": 0.004
+  },
+  "liver": {
+    "provenance": "Liver dome as one ellipsoid with semi axes 75, 70, 90 mm (left-right, cranio-caudal, anteroposterior) on the patient's right, caudal to the right lung; the lung has priority where they overlap and the heart exclusion margin applies. Assumed, no diaphragm.",
+    "centre_offset_m": 0.07,
+    "semi_axes_m": [0.075, 0.07, 0.09],
+    "centre_c_m": -0.14,
+    "centre_depth_m": 0.12
+  },
+  "exclusion": {
+    "provenance": "Lung and liver stay at least 15 mm from the rasterised heart (every mesh part except the surround) of the reference configuration: about 4-10 mm pericardial fat, fluid and fibrous layer plus an assumed 5-8 mm allowance for cardiac excursion. Evaluated on a 2 mm lattice with conservative half-voxel-diagonal slack.",
+    "margin_m": 0.015,
+    "field_spacing_m": 0.002
+  },
+  "respiration": {
+    "provenance": "Optional rigid respiratory pose of the body (not the heart), as in an earlier prototype: 0.25 Hz (15 breaths/min), a few millimetres of translation and 0.015 rad rotation about the left axis; ILLUSTRATIVE, disabled by default.",
+    "enabled": false,
+    "frequency_hz": 0.25,
+    "phase_rad": 0.0,
+    "translation_m": [0.001, 0.004, 0.003],
+    "rotation_rad": 0.015,
+    "pivot_m": [0.0, 0.0, -0.1]
+  },
+  "ultrasound": {
+    "provenance": "Scatterers are drawn in a sphere of 180 mm around the heart at 5 % of the protocol density (the renderer scales amplitude by the full protocol density, so backscatter power per volume is 5 % of the role's), capped at 3 million points; none within 10 mm of the heart. Interfaces use 16 segments per body. Illustrative budget choices, not physics.",
+    "region_radius_m": 0.18,
+    "density_fraction": 0.05,
+    "max_points": 3000000,
+    "heart_clearance_m": 0.01,
+    "surface_segments": 16
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "name": "beat-video-v1",
+  "source": {
+    "simulation_run": {
+      "artifact": "cardiac/current-heart/simulation"
+    }
+  },
+  "roles": {
+    "config": "roles_karlsruhe_default.json"
+  },
+  "scenes": {
+    "body": {
+      "config": "scene_full_default.json"
+    }
+  },
+  "execution": {
+    "cache_budget_bytes": 2147483648,
+    "device_memory_limit_bytes": 20000000000,
+    "workspace_reserve_bytes": 1073741824
+  },
+  "jobs": [
+    {
+      "id": "ct",
+      "modality": "ct",
+      "scene": "body",
+      "seed": 7,
+      "acquisition": {
+        "config": "ct_acquisition_video_v1.json"
+      },
+      "materials": {
+        "config": "ct_materials_default.json"
+      },
+      "raster": {
+        "spacing_m": 0.001,
+        "bounds_m": [
+          -0.0715,
+          -0.1225,
+          -0.061,
+          0.0955,
+          0.0445,
+          0.0385
+        ]
+      },
+      "reconstruction": {
+        "weights": "parker"
+      },
+      "timing": {
+        "phase_schedule": {
+          "start_s": 0.8,
+          "end_s": 1.6,
+          "step_s": 0.05,
+          "placement": {
+            "kind": "video-v1",
+            "acquisition_end_s": 1.6,
+            "end_guard_s": 0.0005,
+            "round_digits": 6,
+            "source_padding_s": 0.002
+          }
+        }
+      }
+    },
+    {
+      "id": "mr",
+      "modality": "mr",
+      "scene": "body",
+      "seed": 7,
+      "protocol": {
+        "config": "mr_cine_default.json"
+      },
+      "materials": {
+        "config": "mr_materials_default.json"
+      },
+      "raster": {
+        "spacing_m": 0.0015,
+        "background_role": "air"
+      },
+      "timing": {
+        "start_s": 0.004,
+        "phases": 20
+      },
+      "view": "a4c"
+    },
+    {
+      "id": "us",
+      "modality": "us",
+      "scene": "body",
+      "seed": 7,
+      "protocol": {
+        "config": "us_phased_array_focused.json"
+      },
+      "materials": {
+        "config": "acoustic_materials_default.json"
+      },
+      "timing": {
+        "start_s": 0.8,
+        "frames": 40,
+        "frame_interval_s": 0.02
+      },
+      "modes": [
+        {
+          "kind": "bmode"
+        }
+      ],
+      "view": "apical"
+    }
+  ],
+  "output": {
+    "directory": {
+      "artifact": "imaging/current-three-modalities-v1"
+    },
+    "playback_speed": 1
+  },
+  "views": {
+    "a4c": {
+      "kind": "a4c",
+      "fraction": 0.5
+    },
+    "apical": {
+      "kind": "apical"
+    }
+  }
+}

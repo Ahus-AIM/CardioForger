@@ -1,0 +1,246 @@
+{
+  "views": {
+    "A2C": {
+      "origin": [
+        73.1471596575051,
+        -80.92792986162358,
+        -55.998299411843846
+      ],
+      "u": [
+        -0.47681711960593687,
+        0.26578726520961343,
+        -0.8378559327850418
+      ],
+      "v": [
+        -0.5371898994671751,
+        0.6663623125060026,
+        0.5170960069291763
+      ],
+      "normal": [
+        -0.6957531504500314,
+        -0.6966479728844742,
+        0.17495472418545568
+      ],
+      "rotation_deg": 112.59641486581307
+    },
+    "A3C": {
+      "origin": [
+        73.1471596575051,
+        -80.92792986162358,
+        -55.998299411843846
+      ],
+      "u": [
+        0.26869746630173175,
+        0.7163225783136479,
+        -0.6439593429721457
+      ],
+      "v": [
+        -0.5371898994671751,
+        0.6663623125060026,
+        0.5170960069291763
+      ],
+      "normal": [
+        -0.7995177818619646,
+        -0.2069860678155427,
+        -0.5638511188397018
+      ],
+      "rotation_deg": 59.596414865813074
+    },
+    "A4C": {
+      "origin": [
+        73.1471596575051,
+        -80.92792986162358,
+        -55.998299411843846
+      ],
+      "u": [
+        0.8018265338203308,
+        0.5936835273417993,
+        0.06792701248158313
+      ],
+      "v": [
+        -0.5371898994671751,
+        0.6663623125060026,
+        0.5170960069291763
+      ],
+      "normal": [
+        -0.2617273802492211,
+        0.45111100389444236,
+        -0.8532277776732472
+      ],
+      "rotation_deg": 6.25
+    },
+    "PLAX": {
+      "origin": [
+        40.83242859220875,
+        -43.41742130693454,
+        -16.897478227297597
+      ],
+      "u": [
+        -0.6082656101736456,
+        0.6448774456580006,
+        0.4627591463836182
+      ],
+      "v": [
+        0.27306688069858404,
+        0.7174440938358797,
+        -0.6408653921733943
+      ],
+      "normal": [
+        0.7452834535568517,
+        0.2634521821918083,
+        0.6124912420212606
+      ]
+    },
+    "SAX": {
+      "origin": [
+        41.813681222332,
+        -42.060018961532755,
+        -25.83686748972426
+      ],
+      "u": [
+        0.8018265338203308,
+        0.5936835273417993,
+        0.06792701248158313
+      ],
+      "v": [
+        -0.2617273802492211,
+        0.45111100389444236,
+        -0.8532277776732472
+      ],
+      "normal": [
+        -0.5371898994671751,
+        0.6663623125060026,
+        0.5170960069291763
+      ]
+    }
+  },
+  "common_panel_span_mm": 190.0,
+  "short_axis": "Fixed mid-LV plane at 55% of reference apex-to-MV distance; normal is the LV long axis.",
+  "display_orientation": {
+    "A3C": "Left-right mirrored by reversing the display x-axis; original slice plane and geometry retained."
+  },
+  "scope": "Anatomy-derived approximate echo planes; no sonographer/probe calibration. True mesh motion without smoothing.",
+  "overlapping_material_display": "Surrounding tissue rendered first, heart tissue above it. This resolves arbitrary triangle paint-order patchwork; underlying overlap is not repaired. Original surrounding contact surface161 drawn cyan.",
+  "schema": "cardiac-anatomy-planes-1",
+  "coordinate_units": "mm",
+  "regions": {
+    "30": [
+      "Right ventricular wall",
+      "#277fb9"
+    ],
+    "31": [
+      "Left ventricular wall",
+      "#d84b43"
+    ],
+    "32": [
+      "Right atrial wall",
+      "#8b60bd"
+    ],
+    "33": [
+      "Left atrial wall",
+      "#eea53c"
+    ],
+    "34": [
+      "Pulmonary valve region",
+      "#66c2a5"
+    ],
+    "35": [
+      "Aortic valve region",
+      "#009e73"
+    ],
+    "36": [
+      "Tricuspid valve region",
+      "#e78ac3"
+    ],
+    "37": [
+      "Mitral valve region",
+      "#a6d854"
+    ],
+    "38": [
+      "PV / CS closure patches",
+      "#a88f75"
+    ],
+    "39": [
+      "Truncated vessels",
+      "#d3c47d"
+    ],
+    "40": [
+      "Aortic root and pulmonary trunk wall",
+      "#9ab4ca"
+    ],
+    "41": [
+      "Aorto-atrial apposition band",
+      "#c4936a"
+    ],
+    "42": [
+      "Aorto-mitral curtain (fibrous)",
+      "#e8e0b8"
+    ],
+    "60": [
+      "Surrounding tissue: basal",
+      "#919aa6"
+    ],
+    "61": [
+      "Surrounding tissue: apical",
+      "#c2c8d0"
+    ]
+  },
+  "limits_mm": {
+    "A2C": [
+      [
+        -100.18720780524643,
+        -23.201115698882802
+      ],
+      [
+        89.81279219475357,
+        166.7988843011172
+      ]
+    ],
+    "A3C": [
+      [
+        -116.62775596000122,
+        -19.856761333395923
+      ],
+      [
+        73.37224403999878,
+        170.14323866660408
+      ]
+    ],
+    "A4C": [
+      [
+        -123.91361234393494,
+        -20.016270965529685
+      ],
+      [
+        66.08638765606506,
+        169.98372903447031
+      ]
+    ],
+    "PLAX": [
+      [
+        -80.46406300943022,
+        -109.83768943055964
+      ],
+      [
+        109.53593699056978,
+        80.16231056944036
+      ]
+    ],
+    "SAX": [
+      [
+        -119.13147634691377,
+        -104.41597392583148
+      ],
+      [
+        70.86852365308623,
+        85.58402607416852
+      ]
+    ]
+  },
+  "provenance": {
+    "legacy_fixed_views_sha256": "c91b7c7428b2d0ef2c82c75fe0de42a59caef5099b5f26dde4bb13095aea921a",
+    "reference_frame_sha256": "0769f1961d879df52e87581e94cfce9f19b4de6b936d9399ddff3fa18651fd59",
+    "source": "Karlsruhe native cardiac model; coarse-blood-flow/preview. Exact original planes and limits.",
+    "calibration": "Approximate anatomy-derived views; no sonographer/probe calibration."
+  }
+}

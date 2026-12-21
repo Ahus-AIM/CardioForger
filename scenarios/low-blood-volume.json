@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "low-blood-volume",
+  "title": "Reduced blood volume",
+  "description": "Total initial closed-loop volume scales by 0.9; systemic venous compartment balances chamber and other reservoir volumes.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/blood-volume-down"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "Total initial closed-loop volume scales by 0.9; systemic venous compartment balances chamber and other reservoir volumes."
+  }
+}

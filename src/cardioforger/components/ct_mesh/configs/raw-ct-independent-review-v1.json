@@ -1,0 +1,52 @@
+{
+  "schema": "raw-ct-independent-review-v1",
+  "id": "raw-ct-independent-review-v1",
+  "status_policy": "A pass requires all applicable evidence. Record a withheld result for an adverse finding and an unknown result for missing evidence. Review recorded deviations using the applicable stock acceptance limits and the documented measurement uncertainty.",
+  "stock_prerequisites": {
+    "minimum_native_beats": 5,
+    "native_updates_per_beat": 800,
+    "replay_advanced_frames": 399,
+    "nonconverged_substeps": 0,
+    "leaflet_clock": "matched-native-clocks",
+    "leaflet_containment": "centroid-screen-passed",
+    "aortic_storage": "Replay aortic lumen volume mismatch must meet the stock recorded lumen volume tolerance."
+  },
+  "checks": {
+    "native_anatomy": {
+      "criteria_id": "native-anatomy-v1",
+      "measurement_scope": "Blinded acquired static CT and generated mesh at the corresponding modeled phase, on tissue and measured vessel segments supported by the scan.",
+      "pass_requirements": [
+        "Review co-registered paired planes and confirm corresponding visible chamber walls, myocardium and apex, source-supported named vessel ostia and continuous lumens, and the opening rims and cross-sections used by the generated model.",
+        "Withhold for visible wrong-side, wrong-structure, unsupported or incorrectly connected anatomy where the acquisition resolves it. Keep mandatory structures without sufficient support unknown."
+      ],
+      "report_requirements": [
+        "Record scan coverage, resolved phase and structure-by-structure observations with saved paired planes or annotations.",
+        "Distinguish visible anatomy from inferred extents, generated coronary courses, fat, functional leaflet geometry, tissue properties and pericardial forces wherever the static scan cannot validate them."
+      ]
+    },
+    "late_beat_comparison": {
+      "criteria_id": "late-beat-comparison-v1",
+      "measurement_scope": "Phase-matched last two complete accepted native cycles of the same generated run, using modeled pressures, coarse flow, aortic lumen volume, valve events and transients.",
+      "pass_requirements": [
+        "Require complete accepted clocks and measured chamber pressures, modeled valve flows and aortic lumen volume for both cycles.",
+        "Review both phase-matched cycles and documented quantitative differences. Withhold when the trajectories show unresolved drift, missing cycle events, or transients that prevent a repeatable late-beat interpretation."
+      ],
+      "report_requirements": [
+        "Attach the bound stage measurements and record phase alignment, changed peaks, timing of opening and closure, and any nonrepeatable transients.",
+        "Single static CTA does not measure this patient's time-varying pressures, flow, backflow or wall motion."
+      ]
+    },
+    "physical_replay": {
+      "criteria_id": "physical-replay-v1",
+      "measurement_scope": "Independent integration of saved final-beat replay fields and native moving surfaces at recorded extrema and endpoints, within archive precision and crop support.",
+      "pass_requirements": [
+        "Require the stock replay, native clock and leaflet-domain checks to pass.",
+        "At measured poses, compare signed cap flux to the model's prescribed relative port targets, compare boundary motion flux to storage, review wall and leaflet leakage, and verify native-tissue containment. Withhold when resolved discrepancies or native containment contradict the replay."
+      ],
+      "report_requirements": [
+        "Attach independent measurements and state sampled poses, support in the cropped archive, quadrature and archive precision, the resolved discrepancies and why the reported results support the verdict.",
+        "The saved poses do not establish full-beat impermeability, two-way fluid coupling or measured patient flow."
+      ]
+    }
+  }
+}

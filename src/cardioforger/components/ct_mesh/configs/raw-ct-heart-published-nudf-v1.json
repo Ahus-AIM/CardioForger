@@ -1,0 +1,133 @@
+{
+  "assets": {
+    "coronary_atlas": {
+      "path": "raw-ct-heart-v1/coronary_atlas",
+      "sha256": "25ba805428b2069b14061e5d0fed0234e9b3a3fe549586062eefd6aab66e646f"
+    },
+    "geometry_template_mesh": {
+      "path": "raw-ct-heart-v1/geometry_template_mesh",
+      "sha256": "48a6ff258714cf5bf01b952f0144722de0beb8c59e71e730cace5fbc84bb227a"
+    },
+    "geometry_template_target_json": {
+      "path": "raw-ct-heart-v1/geometry_template_target_json",
+      "sha256": "21ed02fd2b95bfa6608d55bf30457cbc0e5002ae3511330a7bd53f51f2768d51"
+    },
+    "geometry_template_target_npz": {
+      "path": "raw-ct-heart-v1/geometry_template_target_npz",
+      "sha256": "e68db7d9c31a22652938300c4c3ecb417de08d9fc0260f7d4ff83ad3a2ba845a"
+    },
+    "joint_remesh_runtime": {
+      "path": "raw-ct-heart-v1/joint_remesh_runtime",
+      "trees": {
+        "mmgpy": "a288a10c8ea0c97def1dfa6cfc46b4b465c4448dd0f383aad47347cf3a6c3119",
+        "mmgpy-0.18.0.dist-info": "cc6fba2484b226e8ce29d578bd862be5ebc5193459f6a04a65241272b79eff8b",
+        "pymeshlab": "533758cd75590673c859a55f8872cc03d194acef7fa89999a28eff1c24920360",
+        "pymeshlab-2025.7.post1.dist-info": "7c602a77ed4a79e07b3af30694873db5c46038fffe8f84b7c1de2c63d2103648"
+      }
+    },
+    "nudf_checkpoint": {
+      "path": "raw-ct-heart-published-nudf-v1/nudf_checkpoint",
+      "sha256": "37655ba85f6014b65be7bf740e41dcf9777a004af66e9974263c1413041b2c6d"
+    },
+    "nudf_code": {
+      "files": {
+        "LICENSE": "d0de1e932aeedabdbe06c59438ab4d717ba750f42a7bed427029c8ea23999ce6",
+        "cardiacctexplorer/bin/CardiacCTExplorer.py": "638a28e0a13df48b855b9c23ad7a6e65e1994ccae4c07dfc97085d8f012f9171",
+        "cardiacctexplorer/cardiac_utils.py": "71819b38aa3b5b0eb3d252c675f110c1a16f60a5f07df388993027fd15606570",
+        "cardiacctexplorer/fileconverter_utils.py": "32c33821c1c4b1f47e1a54a386786f5a8c23068be7d004aa1aa9b90068c193ad",
+        "cardiacctexplorer/general_utils.py": "d801226b141fcc8abb4683a962e0bf69834382ba98ccce8d9effcc6cbb63aa52",
+        "cardiacctexplorer/io_utils.py": "f901d7583b5d5646eda7f2ca0815e2e9a91c4d8575cf5900e22e5d0df74b6ac7",
+        "cardiacctexplorer/local_model.py": "4b8cb2318756002975572d7933444f9d9734fa536d06dd73d4376353e4a3b830",
+        "cardiacctexplorer/measurement_utils.py": "985659d534f7af2a2ebb014f58b75965d151b9665ce70d6f94b871e2cf469f7b",
+        "cardiacctexplorer/nudf_laa_utils.py": "2a1b5327665c099e403620a7ae3f2a7428227f56441f40ea9a1ed069f453adf3",
+        "cardiacctexplorer/nudf_predictor.py": "5073b389cbab447f9bec430e9fded58a7a3e8fba5f48ac0ae118936ed0965ece",
+        "cardiacctexplorer/python_api.py": "985a80e40c2395aeda6927a39b96e4d890875ca4fa1da0464a81fdf27b32e4d0",
+        "cardiacctexplorer/segmentation_utils.py": "2bc60c2957ac22b76fe437cf965d830b5cb731a135bdcc6dec433b7d9c8a36c1",
+        "cardiacctexplorer/surface_utils.py": "a8ba027ac4337904d6e5c6494bd32c1a02025d0b1010c8680772c6403510fff9",
+        "cardiacctexplorer/totalsegmentator_utils.py": "304c93f54bdbaa0f583c7d42befccb91b42170e2cf5b7f7f308a13b19c534803",
+        "cardiacctexplorer/visualization_utils.py": "a19b72a72a19debb6695e6863277e9553756bcc552907760fc1c65d211f6e45d"
+      },
+      "path": "raw-ct-heart-published-nudf-v1/nudf_code"
+    },
+    "nudf_runtime": {
+      "files": {
+        "edt-3.1.2.dist-info/INSTALLER": "e6184ce10e266134fdcfa401e8f1a95005bcd4f18d16b62b757323e2833fe9a9",
+        "edt-3.1.2.dist-info/METADATA": "92a0ec11d310962bf459c7c6cfe4f91ac626b1a7cfd1ffcd96571036b2d7904a",
+        "edt-3.1.2.dist-info/RECORD": "c6efd729e0e47b045c9e7209dceccd44a092ed4c9a3f218d1b645c3288d75687",
+        "edt-3.1.2.dist-info/REQUESTED": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edt-3.1.2.dist-info/WHEEL": "2c1cfe36b0be1a6642ea21b08567e7c88c24d616b665eefabe06b8f66613efbe",
+        "edt-3.1.2.dist-info/pbr.json": "125d0b925ed42a6512eb1a8fce71a1e162962cc5378185ba9df24526ea0b7006",
+        "edt-3.1.2.dist-info/top_level.txt": "a2bfda18a0c799cd068d5dd81e8111f85cdc33493b9fb02abfd21a704c5218eb",
+        "edt.cpython-313-x86_64-linux-gnu.so": "49595e6905e4165de403704539ddf761c752d651210caa8bf1f9d99d6b7f6749"
+      },
+      "path": "raw-ct-heart-published-nudf-v1/nudf_runtime"
+    },
+    "totalsegmentator_home": {
+      "files": {
+        "nnunet/results/Dataset293_TotalSegmentator_part3_cardiac_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/dataset.json": "ac8ee8e6d0040938a0e621b025fddd9fb82d15842b427ef1e590e84c6bb390c5",
+        "nnunet/results/Dataset293_TotalSegmentator_part3_cardiac_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": "189010ac67fec3f1704df7547306d0067eabaaf620e0a46a1bdd183afa0800e4",
+        "nnunet/results/Dataset293_TotalSegmentator_part3_cardiac_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/plans.json": "a048b27bfe30ca72a7a76f16cc5145ecc15f28911c6897793b93e6bea4b0e4a3",
+        "nnunet/results/Dataset297_TotalSegmentator_total_3mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/dataset.json": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+        "nnunet/results/Dataset297_TotalSegmentator_total_3mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac",
+        "nnunet/results/Dataset297_TotalSegmentator_total_3mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/plans.json": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1",
+        "nnunet/results/Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/dataset.json": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+        "nnunet/results/Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": "3489323a4b759506ab46b489eb78b72142f2143aea6e6d828604d754bd7a9270",
+        "nnunet/results/Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/plans.json": "bfd9ab6cfc0e094ced3aff7d7ad23e00e4d50376110b9fdfce0fbca5564c8ca8",
+        "nnunet/results/Dataset301_heart_highres_1559subj/nnUNetTrainer__nnUNetPlans__3d_fullres/dataset.json": "6e6eaf92203e91aac5f04077bd6fad2cb7d6de98a2f87c1c27bd8e86bab07280",
+        "nnunet/results/Dataset301_heart_highres_1559subj/nnUNetTrainer__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth": "ca616ae0e9e2f4d7e8b01bc8fca00e430c4392d6a449ccdc2f9dfc4bc03f62eb",
+        "nnunet/results/Dataset301_heart_highres_1559subj/nnUNetTrainer__nnUNetPlans__3d_fullres/plans.json": "3359f3da44ee822bb49eb72b1248c531774ac6227a35d90055ab4533a18efb32"
+      },
+      "path": "raw-ct-heart-v1/totalsegmentator_home"
+    },
+    "totalsegmentator_site": {
+      "files": {
+        "nnunetv2-2.8.1.dist-info/METADATA": "d5d831f021ab149ebba743cb7a479f1d71659910ac85253ff451f73f9377374e",
+        "totalsegmentator-2.18.0.dist-info/METADATA": "bfb1763ffe27d4bdb41d687b82e515c6eae5d72ad34e45e44297708c3a2cc3e8",
+        "totalsegmentator/map_to_binary.py": "ee19259dacd4d52d424849b8bac44a5a5d41c895426bf7c048c69203a1a3777d",
+        "totalsegmentator/nnunet.py": "f1b40e66bbc43661dfac4f76f769dc82e7acbab957c9761694d8d607ed752cf5",
+        "totalsegmentator/python_api.py": "2b79d390065c9d4ead18205e2373326f63c14a23f25799f592a7fcba66a18874",
+        "totalsegmentator/registry.py": "db13227dab61e556fbb4f10c73b502f4862a1b45e0099322480754dd20c406a1"
+      },
+      "path": "raw-ct-heart-v1/totalsegmentator_site"
+    }
+  },
+  "stages": {
+    "assembly": {
+      "assets": [
+        "coronary_atlas",
+        "joint_remesh_runtime"
+      ]
+    },
+    "frontend": {
+      "assets": [
+        "totalsegmentator_site",
+        "totalsegmentator_home",
+        "nudf_code",
+        "nudf_runtime",
+        "nudf_checkpoint"
+      ],
+      "config": {
+        "published_nudf_laa": true,
+        "pv_refinement": true
+      }
+    },
+    "geometry": {
+      "assets": [
+        "geometry_template_mesh",
+        "geometry_template_target_npz",
+        "geometry_template_target_json",
+        "joint_remesh_runtime"
+      ]
+    },
+    "qualification": {
+      "assets": [
+        "joint_remesh_runtime"
+      ],
+      "config": {
+        "review_protocol_sha256": "138b0e48c3754a9167d1973af5a39b37de6b0ebfcde3765188df7e53c5690194",
+        "simulation_target": "quality"
+      }
+    }
+  },
+  "version": "raw-ct-heart-published-nudf-v1"
+}

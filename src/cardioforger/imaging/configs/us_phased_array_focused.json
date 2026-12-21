@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "array": {
+    "elements": 64,
+    "pitch_m": 0.0003,
+    "center_frequency_hz": 2500000.0,
+    "fractional_bandwidth": 0.6,
+    "sampling_rate_hz": 20000000.0,
+    "elevation_focus_m": 0.08,
+    "elevation_waist_m": 0.002
+  },
+  "transmit": {
+    "scheme": "focused",
+    "transmits": 48,
+    "virtual_source_depth_m": 0.008,
+    "transmit_span_deg": 90.0,
+    "focus_depth_m": 0.09,
+    "f_number": 0.0,
+    "apodization": "hanning",
+    "focus_model": "gaussian_wavefront"
+  },
+  "medium": {
+    "speed_of_sound_m_s": 1540.0,
+    "attenuation_db_cm_mhz": 0.5,
+    "attenuation_model": "power_law"
+  },
+  "sector_angle_deg": 90.0,
+  "depth_m": 0.2,
+  "receive_f_number": 1.5,
+  "image": {
+    "samples_axial": 512,
+    "lines": 160,
+    "near_m": 0.005,
+    "pixels_per_mm": 2.0
+  },
+  "display": {
+    "dynamic_range_db": 60.0,
+    "tgc_db_per_cm": 0.0,
+    "exposure_percentile": 99.5,
+    "depth_gain": "phantom"
+  },
+  "frame_interval_s": 0.04,
+  "start_time_s": 20.8,
+  "frames": 20,
+  "scatterers_per_mm3": 4.0,
+  "blood_scatterers_per_mm3": 4.0,
+  "surfaces": {
+    "enabled": true,
+    "density_per_mm2": 4.0,
+    "lobe_power": 2.0,
+    "interface_gain": 100.0,
+    "outside_role": "pericardial_surface"
+  },
+  "probe": null,
+  "provenance": "ILLUSTRATIVE focused-transmit cardiac phased array (64 elements, 0.3 mm pitch, 2.5 MHz, 60 % bandwidth, 90 degree sector, 0.20 m depth): 48 steered beams at 1.9 degree spacing, each focused at 0.09 m with a Hann transmit aperture over the whole array, 160 receive lines interpolated between neighbouring beams (hat weights), Hann dynamic receive aperture (f-number 1.5), power-law attenuation with centre-frequency downshift (exponent 1). One focus per beam and no multiline reception; 48 beams take 9.4 ms of the 40 ms frame interval. Beam count checked on a uniform phantom: line-to-line brightness ripple of the hat-weighted interpolation above the one-beam-per-line floor, at the 8-11 cm focal zone, 1.35 dB with 24 beams, 0.33 dB with 48, 0.21 dB with 64 (speckle itself 5.6 dB); the lateral speckle elongation is set by the beam width of the 19.2 mm aperture, not by the beam count. Not calibrated to a specific transducer or system. Interface surfaces as in the default protocol (illustrative). Display depth gain calibrated on a uniform speckle phantom with this protocol (display.depth_gain phantom, flat mean speckle brightness over depth; tgc_db_per_cm 0 adds no extra slope) and 4 blood scatterers per mm^3 (fully developed blood speckle). Transmit arrival by the Gaussian-beam wavefront (transmit.focus_model gaussian_wavefront): continuous through the focal plane, where the virtual-source model jumps off axis and shows a ring band at the focal depth. Temporal decorrelation switched: census re-seeding of flow-advected blood once per frame (blood.reseed_threshold 0.75), Smagorinsky sub-grid blood velocity (blood.subgrid_constant 0.1, Deardorff shear-flow value) and electronic channel noise at -85 dB relative to the phantom tissue level at 5 cm (receive.noise_db; after the phantom depth gain the displayed noise stays under the display floor to about 10 cm, about 9 dB below blood at 12-15 cm in tissue harmonic mode and reaches the floor near 13.5 cm in fundamental mode); illustrative, not calibrated. Requested depth extension: radial penetration 0.15 to 0.20 m (+5 cm); 512 axial samples, sector angle, pixel density and other acquisition settings retained. Axial sample spacing increases; no claim of calibration at the added depths.",
+  "receive": {
+    "beamformer": "delay_and_sum",
+    "apodization": "hanning",
+    "dynamic_aperture": true,
+    "noise_db": -85.0
+  },
+  "blood": {
+    "reseed_threshold": 0.75,
+    "subgrid_constant": 0.1
+  }
+}

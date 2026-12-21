@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "provenance": "Canonical fitted anatomical model. Provide source.anatomy or --anatomy. Native/procedural cardiac features retain their established material/acquisition contracts.",
+  "layers": [
+    {
+      "layer": "anatomy",
+      "spec": {
+        "schema": 1,
+        "model": "@prepared",
+        "position": "ct_mr",
+        "provenance": "One shared fitted model; no independent anatomy by modality or probe."
+      }
+    },
+    {
+      "layer": "coronary_arteries",
+      "spec": "scene_coronaries_default.json"
+    },
+    {
+      "layer": "texture",
+      "spec": "scene_texture_default.json"
+    }
+  ]
+}

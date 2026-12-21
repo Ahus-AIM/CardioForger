@@ -1,0 +1,239 @@
+{
+  "created": "2024-01-18T16:03:00.029484+00:00",
+  "modified": "2024-01-18T16:03:00.642191+00:00",
+  "id": 10526554,
+  "conceptrecid": "5573920",
+  "doi": "10.5281/zenodo.10526554",
+  "conceptdoi": "10.5281/zenodo.5573920",
+  "doi_url": "https://doi.org/10.5281/zenodo.10526554",
+  "metadata": {
+    "title": "Four-Chamber Human Heart Model for the Simulation of Cardiac Electrophysiology and Cardiac Mechanics",
+    "doi": "10.5281/zenodo.10526554",
+    "publication_date": "2024-01-18",
+    "description": "<p><strong>Changes in version 1.1 compared to version 1.0:</strong></p>\n<ul>\n<li>Ventricular fiber orientation changed to 66&deg; on the endocardial and &minus;41&deg; on the epicardial surface</li>\n<li>Electrophysiology mesh was resampled</li>\n<li>Updated material tags in EP mesh</li>\n<li>Further details can be found in the <a href=\"https://github.com/KIT-IBT/CardioMechanics/tree/main\">CardioMechanics GitHub repository</a> new reference paper:</li>\n</ul>\n<blockquote>\n<p>Gerach, T.; Loewe, A. Differential effects of mechano-electric feedback mechanisms on whole-heart activation, repolarization, and tension. <em>The Journal of Physiology</em> <strong>2024. </strong>https://doi.org/10.1113/JP285022&nbsp;</p>\n</blockquote>\n<p>This repository contains a four-chamber model of the human heart which is ready to use for simulations of cardiac electrophysiology and cardiac mechanics problems. When using this dataset, please also cite the accompanying paper</p>\n<blockquote>\n<p>Gerach, T.; Schuler, S.; Fr&ouml;hlich, J.; Lindner, L.; Kovacheva, E.; Moss, R.; W&uuml;lfers, E.M.; Seemann, G.; Wieners, C.; Loewe, A. Electro-Mechanical Whole-Heart Digital Twins: A Fully Coupled Multi-Physics Approach.&nbsp;<em>Mathematics</em>&nbsp;<strong>2021</strong>,&nbsp;<em>9</em>, 1247. https://doi.org/10.3390/math9111247</p>\n</blockquote>\n<p>The cardiac anatomy was manually segmented from magnetic resonance imaging (MRI) data&nbsp;of a 33 year old male volunteer. The volunteer provided informed consent and the study was approved by the IRB of Heidelberg University Hospital (Fritz et al., 2014).<br>The MRI data were acquired using a 1.5 T MR tomography system and consist of a static whole heart image stack taken during diastasis as well as time-resolved images in several long and short axis slices.&nbsp;Based on the segmentation, we first labeled the atria and the ventricles.&nbsp;The geometry was extended by a representation of the mitral valve, the tricuspid valve, the aortic valve and the pulmonary valve.&nbsp;Additionally, we closed the endo- and epicardial surfaces of the atria and added truncated pulmonary veins, vena cavae as well as the ascending aorta and pulmonary artery.&nbsp;Furthermore, we added a concentric layer of tissue around the entire heart which phenomenologically represents the influence of the pericardium and the surrounding tissue.</p>\n<p>Two tetrahedral meshes were created using Gmsh (Geuzaine et al., 2009): (1) the mechanical reference domain (<strong>M.vtu</strong>) with 128,976 elements (on average 3.17 mm edge length) and (2) the electrophysiological reference domain (<strong>EP.vtu</strong>) as a subset of M with 50,058,295 elements (on average 0.4 mm edge length).<br>We used rule-based methods to assign the myofiber orientation on EP: Wachter et al. (2015) was used for the atria and Bayer et al. (2012) for the ventricles.&nbsp;The fiber angle in the ventricles was chosen as +60&deg; and -60&deg; on the endocardial and epicardial surface, respectively.&nbsp;The sheet angle was set to -65&deg; on the endocardium and 25&deg; on the epicardium. Github repositories to these fiber generation tools are given in the sidebar.&nbsp;All geometry files are given in millimeter&nbsp;(mm).</p>\n<ul>\n<li><strong>Data:</strong><br>We provide time resolved data evaluated from cine MRI data, which can be used for model calibration.\n<ul>\n<li>Wall thickening (<strong>17AHA_WT.txt</strong>) / fractional wall thickening (<strong>17AHA_fractionalWT.txt</strong>)&nbsp;in the 17 AHA segments of the left ventricle</li>\n<li>Atrioventricular plane displacement (<strong>AVPD.txt</strong>) and velocity (<strong>AVPV.txt</strong>) as well as the displacement of all tracked points used for AVPD calculation (<strong>AVPD_trackedPoints.txt</strong>)</li>\n<li>Left and right ventricular volume (<strong>Volume_LV_RV.txt</strong>). RV volume is only available for end-diastole and end systole.</li>\n</ul>\n</li>\n<li><strong>Surfaces:</strong><br>This directory contains *.stl files with triangulated surfaces on which boundary conditions can be applied.\n<ul>\n<li><strong>cavityXX.stl</strong>: blood volume of the LV, RV, LA, RA</li>\n<li><strong>epicard.stl</strong>: the whole epicardium</li>\n<li><strong>outerPeri.stl</strong> and <strong>outerTrunks.stl</strong>: surfaces for Dirichlet boundary conditions</li>\n<li><strong>master.stl&nbsp;</strong>and&nbsp;<strong>slave.stl</strong>: surfaces used for the frictionless contact problem described in Fritz et al. (2014)</li>\n</ul>\n</li>\n<li><strong>TetGen:</strong><br>Contains the geometry <strong>M.vtu</strong> in the TetGen file format. T4 mesh with 4 node tetrahedrons and 3 node triangles.\n<ul>\n<li>.bases: fiber, sheet, and normal orientation at quadrature points of all elements</li>\n<li>.node: vertex coordinates</li>\n<li>.ele: list of tetrahedra</li>\n<li>.sur: list of triangles</li>\n</ul>\n</li>\n<li><strong>EP.vtu:</strong><br>Contains the cell arrays Fiber and Material.</li>\n<li><strong>M.vtu:</strong><br>Contains the cell arrays Fiber, Sheet, Sheetnormal, Material, and Label.</li>\n<li><strong>LabelIDs.txt:</strong><br>List of Label and Material identification numbers and corresponding anatomical structures.</li>\n</ul>\n<p>&nbsp;</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Tobias Gerach",
+        "affiliation": "Karlsruhe Institute of Technology",
+        "orcid": "0000-0002-5101-2840"
+      },
+      {
+        "name": "Steffen Schuler",
+        "affiliation": "Karlsruhe Institute of Technology",
+        "orcid": "0000-0001-6515-3807"
+      },
+      {
+        "name": "Andreas Wachter",
+        "affiliation": "Karlsruhe Institute of Technology"
+      },
+      {
+        "name": "Axel Loewe",
+        "affiliation": "Karlsruhe Institute of Technology",
+        "orcid": "0000-0002-2487-4744"
+      }
+    ],
+    "keywords": [
+      "Four-Chamber Heart",
+      "Electrophysiology",
+      "Mechanics",
+      "Finite Elements"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.4738369",
+        "relation": "cites",
+        "resource_type": "software",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.5281/zenodo.4606575",
+        "relation": "cites",
+        "resource_type": "software",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.3390/math9111247",
+        "relation": "isDescribedBy",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "10.1113/JP285022",
+        "relation": "isDescribedBy",
+        "resource_type": "publication-article",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/KIT-IBT/CardioMechanics/tree/main",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      }
+    ],
+    "dates": [
+      {
+        "type": "available"
+      }
+    ],
+    "version": "1.1",
+    "references": [
+      "Fritz, T. et al., (2014) Simulation of the contraction of the ventricles in a human heart model including atria and pericardium: Finite element analysis of a frictionless contact problem. Biomechanics and Modeling in Mechanobiology 13(3):627\u2013641",
+      "Geuzaine, C. et al. (2009). Gmsh: A 3-d finite element mesh generator with built-in pre- and post-processing facilities. Int J Numer Methods Eng, 79:1309\u20131331.",
+      "Bayer, JD. et al., (2012) A novel rule-based algorithm for assigning myocardial fiber orientation to computational heart models. Annals of Biomedical Engineering 40(10):2243\u20132254",
+      "Wachter, A. et al., (2015) Mesh structure-independent modeling of patient-specific atrial fiber orientation. Current Directions in Biomedical Engineering 1(1):409\u2013412",
+      "Gerach, T., et al., (2021) Electro-mechanical whole-heart digital twins: a fully coupled multi-physics approach. Mathematics, 9(11), 1247",
+      "Gerach, T., & Loewe, A. (2024). Differential effects of mechano\u2010electric feedback mechanisms on whole\u2010heart activation, repolarization, and tension. The Journal of Physiology."
+    ],
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "license": {
+      "id": "cc-by-nc-4.0"
+    },
+    "grants": [
+      {
+        "code": "258734477",
+        "internal_id": "018mejw64::258734477",
+        "funder": {
+          "name": "Deutsche Forschungsgemeinschaft"
+        },
+        "title": "SFB 1173 - Wave Phenomena",
+        "url": "https://waves.kit.edu"
+      },
+      {
+        "code": "LO 2093/6-1",
+        "internal_id": "018mejw64::LO 2093/6-1",
+        "funder": {
+          "name": "Deutsche Forschungsgemeinschaft"
+        },
+        "title": "SPP2311",
+        "url": "https://spp2311.de"
+      }
+    ],
+    "relations": {
+      "version": [
+        {
+          "index": 1,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "5573920"
+          }
+        }
+      ]
+    }
+  },
+  "title": "Four-Chamber Human Heart Model for the Simulation of Cardiac Electrophysiology and Cardiac Mechanics",
+  "links": {
+    "self": "https://zenodo.org/api/records/10526554",
+    "self_html": "https://zenodo.org/records/10526554",
+    "preview_html": "https://zenodo.org/records/10526554?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.10526554",
+    "self_doi": "https://doi.org/10.5281/zenodo.10526554",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.10526554",
+    "reserve_doi": "https://zenodo.org/api/records/10526554/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/5573920",
+    "parent_html": "https://zenodo.org/records/5573920",
+    "parent_doi": "https://doi.org/10.5281/zenodo.5573920",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.5573920",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:10526554/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:10526554/sequence/default",
+    "files": "https://zenodo.org/api/records/10526554/files",
+    "media_files": "https://zenodo.org/api/records/10526554/media-files",
+    "latest": "https://zenodo.org/api/records/10526554/versions/latest",
+    "latest_html": "https://zenodo.org/records/10526554/latest",
+    "versions": "https://zenodo.org/api/records/10526554/versions",
+    "draft": "https://zenodo.org/api/records/10526554/draft",
+    "access_links": "https://zenodo.org/api/records/10526554/access/links",
+    "access_grants": "https://zenodo.org/api/records/10526554/access/grants",
+    "access_users": "https://zenodo.org/api/records/10526554/access/users",
+    "access_request": "https://zenodo.org/api/records/10526554/access/request",
+    "access": "https://zenodo.org/api/records/10526554/access",
+    "communities": "https://zenodo.org/api/records/10526554/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/10526554/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/10526554/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/10526554/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/10526554/quota-increase",
+    "requests": "https://zenodo.org/api/records/10526554/requests"
+  },
+  "updated": "2024-01-18T16:03:00.642191+00:00",
+  "recid": "10526554",
+  "revision": 4,
+  "files": [
+    {
+      "id": "b9f87ffe-61fc-4d23-a1cd-233f9fba2c86",
+      "key": "Surfaces.zip",
+      "size": 1468779,
+      "checksum": "md5:c9fa25053693429ffe9f6d315f300a08",
+      "links": {
+        "self": "https://zenodo.org/api/records/10526554/files/Surfaces.zip/content"
+      }
+    },
+    {
+      "id": "6dbc6d29-4691-44ef-9171-e089ae71d15a",
+      "key": "Data.zip",
+      "size": 7596,
+      "checksum": "md5:d36dd94650477432e2f1ee19c50b189a",
+      "links": {
+        "self": "https://zenodo.org/api/records/10526554/files/Data.zip/content"
+      }
+    },
+    {
+      "id": "17500a4b-5001-4e76-bb10-5e2bc94e3a5f",
+      "key": "M.vtu",
+      "size": 8722885,
+      "checksum": "md5:d2c9a077ef355b985d6dcb3740eb493a",
+      "links": {
+        "self": "https://zenodo.org/api/records/10526554/files/M.vtu/content"
+      }
+    },
+    {
+      "id": "fa671810-c9ae-4c1e-9f02-cd13362f4999",
+      "key": "TetGen.zip",
+      "size": 6618978,
+      "checksum": "md5:19275432fa12eacbca43a2d8053be98e",
+      "links": {
+        "self": "https://zenodo.org/api/records/10526554/files/TetGen.zip/content"
+      }
+    },
+    {
+      "id": "2bea79e5-bd41-4307-ab12-babbf8e8189c",
+      "key": "LabelIDs.txt",
+      "size": 1265,
+      "checksum": "md5:9cf108dcd68fc97e76f51eaf86212a9a",
+      "links": {
+        "self": "https://zenodo.org/api/records/10526554/files/LabelIDs.txt/content"
+      }
+    },
+    {
+      "id": "2d4001ed-9fce-460c-a3b4-9b794d4e3955",
+      "key": "EP.vtu",
+      "size": 640033225,
+      "checksum": "md5:a4dc2372ebd49e7f3198eb1ae64b3284",
+      "links": {
+        "self": "https://zenodo.org/api/records/10526554/files/EP.vtu/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "148821"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 1923,
+    "unique_downloads": 1569,
+    "views": 1913,
+    "unique_views": 1756,
+    "version_downloads": 1344,
+    "version_unique_downloads": 1082,
+    "version_unique_views": 959,
+    "version_views": 1057
+  },
+  "state": "done",
+  "submitted": true
+}

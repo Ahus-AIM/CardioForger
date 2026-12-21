@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "coupled-conduction-shell-flow-v1",
+  "description": "Full coupled simulation through the existing simulate CLI: prepared His-Purkinje EP, both v2 shell valves and coarse flow. Solver settings follow the published two-beat from-rest study; this profile does not assert periodic or resolved-FSI validity.",
+  "seed_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped"
+  },
+  "run_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped",
+    "shell-valves": "both",
+    "shell-valve-preset": "v2",
+    "shell-mitral-modulus-factor": 0.1,
+    "export-every": 4,
+    "checkpoint-every": 100
+  },
+  "run_flags": [
+    "allow-newmark-policy-change",
+    "allow-activation-sequence-change"
+  ]
+}

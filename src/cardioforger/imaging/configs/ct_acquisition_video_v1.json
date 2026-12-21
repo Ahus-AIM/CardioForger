@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "source_to_isocenter_m": 0.6,
+  "source_to_detector_m": 1.1,
+  "isocenter_m": [
+    0.012,
+    -0.039,
+    -0.011
+  ],
+  "detector_rows": 192,
+  "detector_cols": 640,
+  "detector_pitch_m": [
+    0.001,
+    0.001
+  ],
+  "projections": 200,
+  "rotation_time_s": 0.28,
+  "start_time_s": 0.0,
+  "kvp": 120,
+  "photons_per_ray": 100000.0,
+  "noise": true,
+  "start_angle_rad": 0.0,
+  "scan": "short",
+  "sources": 1,
+  "spectrum": "poly",
+  "spectrum_bins": 10,
+  "filtration_mm_al": 6.0,
+  "water_correction": true,
+  "detector": {
+    "blur_sigma_px": 0.4,
+    "electronic_noise_counts": 5.0
+  },
+  "provenance": "ASSUMED generic cone-beam geometry as ct_acquisition_default.json, short scan (180 degrees plus the 13.3 degree fan, about 0.15 s of the 0.28 s rotation) for Parker-weighted prospective cardiac gating; polychromatic 120 kVp Kramers spectrum with 6 mm Al filtration and water linearisation; detector blur 0.4 px and electronic noise 5 counts are assumed values, not a scanner measurement. Set start_time_s with --prospective-phase."
+}

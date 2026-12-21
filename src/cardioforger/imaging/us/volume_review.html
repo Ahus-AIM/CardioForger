@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D LV echo</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#080808;color:#eee}
+body{margin:20px auto;padding:0 18px;max-width:1500px}
+h1{font-size:23px;margin:0 0 8px}p{color:#bbb;margin:8px 0}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin:18px 0}
+label{display:flex;align-items:center;gap:8px}select,button{font:inherit;padding:6px}
+a{color:#aaccff}input[type=range]{flex:1;min-width:160px}
+.viewport{overflow:hidden;background:#000;border:1px solid #222}
+.viewport>video,.viewport>img{display:block;width:200%;max-width:none;height:auto}
+.viewport.paired>video,.viewport.paired>img{width:100%}
+[hidden]{display:none!important}.note{font-size:14px}
+</style>
+<h1>3D LV echo</h1>
+<p id="summary"></p>
+<p id="artifact" class="note"></p>
+<div class="controls">
+<label>Volume orientation <select id="orientation" aria-label="Volume orientation"></select></label>
+<label><input type="checkbox" id="reference">Tissue reference</label>
+<a id="still" target="_blank" rel="noopener">Open still</a>
+<a id="archive">Images and acquisition details</a>
+</div>
+<div class="viewport" id="viewport">
+<video id="cine" loop muted playsinline preload="auto"></video>
+<img id="image" alt="3D echo with three apical views and nine transverse slices" hidden>
+</div>
+<div class="controls" id="playback">
+<button id="play" type="button">Play</button>
+<input id="seek" aria-label="Playback position" type="range" min="0" max="1" step="0.001" value="0">
+<label>Speed <select id="speed"><option value="0.5">0.5×</option>
+<option value="1" selected>1×</option><option value="2">2×</option></select></label>
+</div>
+<p id="status" role="status"></p>
+<p class="note">The two orientations use the same acquired volumes. <span id="alignment"></span>
+Slice depths appear in each panel.
+Masked regions lie outside the acquired sector. Tissue colors are model diagnostics.</p>
+<script>
+const data=__DATA__;
+const select=document.querySelector('#orientation'), video=document.querySelector('#cine');
+const image=document.querySelector('#image'), seek=document.querySelector('#seek');
+const play=document.querySelector('#play'), speed=document.querySelector('#speed');
+document.querySelector('#summary').textContent=data.summary;
+document.querySelector('#artifact').textContent=data.artifact_note||'';
+document.querySelector('#alignment').textContent=data.alignment_note;
+document.querySelector('#archive').href=data.archive;
+for(const [key,item] of Object.entries(data.variants)){
+ const option=new Option(item.label,key); select.add(option);
+}
+select.value=data.selected;
+const movieCache=new Map();let switchToken=0;
+async function localMovie(url){
+ if(location.protocol==='file:')return url;
+ if(!movieCache.has(url))movieCache.set(url,fetch(url).then(response=>{
+  if(!response.ok)throw new Error('Movie could not be loaded');
+  return response.blob();
+ }).then(blob=>URL.createObjectURL(blob)));
+ return movieCache.get(url);
+}
+async function show(){
+ const token=++switchToken;
+ const item=data.variants[select.value],time=video.currentTime||0,playing=!video.paused;
+ document.querySelector('#still').href=item.clean;
+ image.src=item.still;video.poster=item.still;
+ video.hidden=!item.movie;image.hidden=!!item.movie;
+ document.querySelector('#playback').hidden=!item.movie;
+ if(item.movie){
+  video.pause();play.disabled=true;play.textContent='Loading…';
+  let url;
+  try{url=await localMovie(item.movie);}catch(error){
+   document.querySelector('#status').textContent=error.message;return;
+  }
+  if(token!==switchToken)return;
+  video.onloadedmetadata=()=>{
+   video.currentTime=Math.min(time,Math.max(0,video.duration-0.001));
+   video.playbackRate=Number(speed.value);play.disabled=false;play.textContent='Play';
+   if(playing)video.play().catch(()=>{play.textContent='Play';});
+  };
+  video.src=url;video.load();
+ }
+}
+select.addEventListener('change',show);
+document.querySelector('#reference').addEventListener('change',event=>{
+ document.querySelector('#viewport').classList.toggle('paired',event.target.checked);
+});
+play.addEventListener('click',()=>{
+ if(video.paused)video.play().catch(()=>{play.textContent='Play';}); else video.pause();
+});
+video.addEventListener('play',()=>{play.textContent='Pause';});
+video.addEventListener('pause',()=>{play.textContent='Play';});
+video.addEventListener('timeupdate',()=>{seek.value=video.duration?video.currentTime/video.duration:0;});
+seek.addEventListener('input',()=>{if(video.duration)video.currentTime=Number(seek.value)*video.duration;});
+speed.addEventListener('change',()=>{video.playbackRate=Number(speed.value);});
+show();
+</script>
+</html>

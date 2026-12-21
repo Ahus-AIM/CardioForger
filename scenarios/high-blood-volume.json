@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "high-blood-volume",
+  "title": "Raised blood volume",
+  "description": "Total initial closed-loop volume scales by 1.1; systemic venous compartment balances chamber and other reservoir volumes.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/blood-volume-up"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "Total initial closed-loop volume scales by 1.1; systemic venous compartment balances chamber and other reservoir volumes."
+  }
+}

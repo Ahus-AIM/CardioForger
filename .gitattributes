@@ -1,0 +1,3 @@
+bootstrap/package/payload.tar.xz.part* -text -diff -merge
+# Upstream legal notices are kept verbatim, including terminal blank lines.
+bootstrap/licenses/*.txt whitespace=-blank-at-eof

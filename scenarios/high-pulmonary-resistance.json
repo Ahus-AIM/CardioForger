@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "high-pulmonary-resistance",
+  "title": "Raised pulmonary resistance",
+  "description": "At fixed pressure gradient pulmonary peripheral flow scales by 1/1.5; no vascular remodelling.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/pulmonary-resistance-up"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "At fixed pressure gradient pulmonary peripheral flow scales by 1/1.5; no vascular remodelling."
+  }
+}

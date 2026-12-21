@@ -1,0 +1,15 @@
+.venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+
+build/
+dist/
+*.egg-info/
+
+# Unpacked data versions, run outputs and rendered media
+/data
+/runs
+/artifacts

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "array": {
+    "elements": 96,
+    "pitch_m": 0.0003,
+    "center_frequency_hz": 2500000.0,
+    "fractional_bandwidth": 0.6,
+    "sampling_rate_hz": 20000000.0,
+    "elevation_focus_m": 0.08,
+    "elevation_waist_m": 0.002
+  },
+  "transmit": {
+    "scheme": "focused",
+    "transmits": 48,
+    "virtual_source_depth_m": 0.008,
+    "transmit_span_deg": 60.0,
+    "listen_guard_s": 2e-05,
+    "focus_depth_m": 0.09,
+    "apodization": "hanning",
+    "focus_model": "gaussian_wavefront"
+  },
+  "medium": {
+    "speed_of_sound_m_s": 1540.0,
+    "attenuation_db_cm_mhz": 0.5,
+    "attenuation_model": "power_law"
+  },
+  "sector_angle_deg": 60.0,
+  "depth_m": 0.15,
+  "receive_f_number": 1.5,
+  "image": {
+    "samples_axial": 512,
+    "lines": 160,
+    "near_m": 0.001,
+    "pixels_per_mm": 2.0
+  },
+  "display": {
+    "dynamic_range_db": 60.0,
+    "tgc_db_per_cm": 0.0,
+    "exposure_percentile": 99.5,
+    "depth_gain": "phantom"
+  },
+  "frame_interval_s": 0.03333333333333333,
+  "start_time_s": 0.0,
+  "frames": 24,
+  "scatterers_per_mm3": 4.0,
+  "blood_scatterers_per_mm3": 4.0,
+  "probe": null,
+  "provenance": "Combined experimental ultrasound preset. Each physical effect has its own control. Uses quarter-strength Yociss/Fei myocardial material prior, full pulse support, signed interfaces, physical-element transmission, receive-path shadowing, pressure-boundary sources, persistent myocardial scattering regions, pericardial outer face/ownership, thorax coverage, weak delay-screen and causal echo-train priors, and moving-lumen blood replenishment. Myocardial speed-delay paths are off by default at the user's request after the appearance/cost comparison; myocardial_delay=1 restores the exact native-path correction. B-mode holds source geometry at each frame start during acquisition; per_transmit remains the explicit slower reference. Model parameters are illustrative, not scanner calibration. Explicit old protocol files remain reference presets. Finite-height aperture quadrature is not enabled: its native implementation remains unqualified. Blood velocities require matching spatial flow fields; wall-following replenishment supplies coverage, not resolved flow.",
+  "surfaces": {
+    "enabled": true,
+    "density_per_mm2": 4.0,
+    "lobe_power": 2.0,
+    "interface_gain": 100.0,
+    "outside_role": "pericardial_surface",
+    "reflection_polarity": "signed_chief_ray"
+  },
+  "receive": {
+    "noise_db": -85.0,
+    "low_frequency_rolloff_hz": 1000000.0
+  },
+  "blood": {
+    "reseed_threshold": 0.75,
+    "subgrid_constant": 0.1
+  },
+  "numerical": {
+    "spectrum_support": "full"
+  },
+  "acquisition": {
+    "motion_sampling": "linear_saved_state"
+  },
+  "scattering": {
+    "scene_fibre_anisotropy": true,
+    "myocardial_backscatter_power": 3.9
+  },
+  "realism": {
+    "physical_transmit": 1.0,
+    "myocardial_delay": 0.0,
+    "receive_shadow": 1.0,
+    "pressure_boundary": 1.0,
+    "myocardial_compartments": 1.0,
+    "pericardial_ownership": true,
+    "pericardial_outer_layer": 1.0,
+    "thorax_coverage": 1.0,
+    "wall_blood_refill": 0.75,
+    "fibre_strength": 1.0,
+    "myocardial_strength": 1.0,
+    "temporal_mode": "frame_snapshot",
+    "path_backend": "boundary"
+  },
+  "aberration": {
+    "delay_rms_s": 2e-08,
+    "correlation_m": 0.003,
+    "screen_depth_m": 0.0005,
+    "seed": 7
+  },
+  "reverberation": {
+    "strength": 0.15,
+    "delay_s": 2e-06,
+    "decay": 0.5,
+    "echoes": 4,
+    "harmonic_ratio": 1.0
+  }
+}

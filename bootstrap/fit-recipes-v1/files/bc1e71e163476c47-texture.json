@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "provenance": "ASSUMED illustrative myocardial texture, not measured in this subject. Fine component: fibre-aligned amplitude heterogeneity (0.6 mm across, 3 mm along the fibres; sigma 3 dB) standing for myocyte bundles, laminar sheets and perimysial collagen, the source of the anisotropic, often pre-Rayleigh myocardial backscatter (Mottley and Miller, JASA 1988; Shankar, IEEE UFFC 2000). Regional component (10 mm): sigma 2 dB ultrasound, 3 HU CT, 2 % PD and T1 and 3 % T2 MR, within the few-dB regional integrated-backscatter spread and the few-percent regional native T1/T2 spread of normal myocardium (order of magnitude only). Cyclic: about 5 dB lower backscatter at end systole than at end diastole for an ejection fraction near 0.55 (Wickline et al., J Clin Invest 1985: 4-6 dB peak to peak), linear in the relative LV cavity volume, clamped to +-3 dB. Experimental persistent surrounding-tissue heterogeneity; not segmented fascial septa or an identified RV attachment.",
+  "seed": 20261023,
+  "strength": 1.0,
+  "grain": 1.0,
+  "roles": {
+    "myocardium": [
+      {
+        "kind": "fibre",
+        "correlation_m": 0.0006,
+        "fibre_ratio": 5.0,
+        "ultrasound_db": 3.0
+      },
+      {
+        "kind": "isotropic",
+        "correlation_m": 0.01,
+        "ultrasound_db": 2.0,
+        "ct_hu": 3.0,
+        "mr_pd": 0.02,
+        "mr_t1": 0.02,
+        "mr_t2": 0.03
+      }
+    ],
+    "fat": [
+      {
+        "kind": "isotropic",
+        "correlation_m": 0.0025,
+        "mr_pd": 0.1,
+        "mr_t1": 0.04,
+        "mr_t2": 0.06
+      },
+      {
+        "kind": "isotropic",
+        "correlation_m": 0.009,
+        "mr_pd": 0.06
+      }
+    ],
+    "muscle": [
+      {
+        "kind": "isotropic",
+        "correlation_m": 0.0025,
+        "mr_pd": 0.1,
+        "mr_t1": 0.04,
+        "mr_t2": 0.06
+      },
+      {
+        "kind": "isotropic",
+        "correlation_m": 0.009,
+        "mr_pd": 0.06
+      }
+    ],
+    "connective": [
+      {
+        "kind": "isotropic",
+        "correlation_m": 0.0025,
+        "mr_pd": 0.1,
+        "mr_t1": 0.04,
+        "mr_t2": 0.06
+      },
+      {
+        "kind": "isotropic",
+        "correlation_m": 0.009,
+        "mr_pd": 0.06
+      }
+    ],
+    "soft_tissue": [
+      {
+        "kind": "isotropic",
+        "correlation_m": 0.0025,
+        "mr_pd": 0.1,
+        "mr_t1": 0.04,
+        "mr_t2": 0.06
+      },
+      {
+        "kind": "isotropic",
+        "correlation_m": 0.009,
+        "mr_pd": 0.06
+      }
+    ]
+  },
+  "cyclic": {
+    "role": "myocardium",
+    "chamber": "LV",
+    "db_per_relative_volume": 9.0,
+    "max_db": 3.0
+  }
+}

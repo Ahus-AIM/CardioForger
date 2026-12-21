@@ -1,0 +1,29 @@
+{
+ "format": "chest-labels-v1",
+ "payload": "labels.nii.gz",
+ "payload_sha256": "5e49c0c725c9167de9f78e291c217e0c2098950789b4b970b5c8718ef2784f41",
+ "table_sha256": "85353f9b0bdd1a75c4f3af9785b48e94bca217a97b846e3ef6f55c5b8517ae7d",
+ "decoded_sha256": "35375915c51f9fe4db9ff160d2784c38b643f1e470c768f55e7c0e069544dd82",
+ "grid": {
+  "shape": [
+   320,
+   320,
+   320
+  ],
+  "spacing_mm": 0.9953125,
+  "origin_mm": [
+   -161.297265625,
+   11.702734375,
+   263.99765625
+  ],
+  "frame": "CADS s0011 CT frame, RAS mm (chest-fit NIfTIs); origin = voxel 0 centre"
+ },
+ "heart_case_fingerprint": "72a4020a794da62a877d586511436f7bac128b1c0c57fd06f859ad43e02b8056",
+ "provenance": {
+  "source": "lung_vessels/nifti_export.py (connect.py great vessels, lung vessel package)",
+  "connect": "WORK/connect/vessel_paths.json",
+  "lung_vessel_package_decoded_sha256": "89a0d3dee586f3f6a522da00fa0d00259bae708eb9be2066ddb5f9e3758a2f8d",
+  "chest_fit_labels": "FIT_DIR/nifti/anatomy_labels_1mm.nii.gz"
+ },
+ "attribution": "Derived from CADS (subset 0037_totalsegmentator, CC BY 4.0) and TotalSegmentator; the heart-facing anatomy follows the repository heart model (Zenodo 10526554, CC BY-NC 4.0)."
+}

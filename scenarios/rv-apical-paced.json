@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "rv-apical-paced",
+  "title": "RV apical pacing, sinus arrest",
+  "description": "Ventricular pacing from the right ventricular apex at 70 bpm (period 0.857 s, first stimulus at 0.05 s) with the sinus node silent, as a VVI-paced patient in sinus arrest: the RV apical free-wall endocardium (6 mm disc) is the only driver.",
+  "clinical_intent": "Wide LBBB-like paced QRS with superior axis, no P waves, septal-first dyssynchronous contraction and loss of atrial contribution. Reduced mechanism experiment: a fixed-rate stimulus without sensing or inhibition; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "stimulation": {
+      "sinus": {"enabled": false},
+      "ventricular_foci": [
+        {
+          "name": "rv_apical_lead",
+          "chamber": "RV",
+          "wall": "free",
+          "height": 0.1,
+          "angle_deg": 90,
+          "radius_mm": 6.0,
+          "period_s": 0.857,
+          "offset_s": 0.05
+        }
+      ]
+    }
+  },
+  "notes": ["The atria are not activated at all, so there is no atrial kick; a tracked or dual-chamber mode is not modelled."],
+  "expected_signature": {"status": "experimental", "ventricular_rate_bpm_approx": 70, "p_waves": "absent"}
+}

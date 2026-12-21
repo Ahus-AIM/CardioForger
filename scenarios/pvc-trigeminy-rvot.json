@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "pvc-trigeminy-rvot",
+  "title": "Ventricular trigeminy from the RV outflow tract",
+  "description": "Ventricular trigeminy: the RVOT focus of pvc-bigeminy-rvot fires every second sinus cycle (period 1.6 s, first at 0.55 s), so two sinus beats are followed by one premature ventricular complex.",
+  "clinical_intent": "Sinus, sinus, PVC pattern at 75 bpm sinus rate. Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "stimulation": {
+      "ventricular_foci": [
+        {
+          "name": "rvot_focus",
+          "chamber": "RV",
+          "wall": "free",
+          "height": 0.9,
+          "angle_deg": 60,
+          "radius_mm": 6.0,
+          "period_s": 1.6,
+          "offset_s": 0.55
+        }
+      ]
+    }
+  },
+  "notes": ["Run 2.4 s (--steps 2400) to see the pattern repeat once; 1.6 s shows sinus, PVC, sinus."],
+  "expected_signature": {"status": "experimental", "rhythm": "sinus, PVC, sinus, sinus, PVC"}
+}

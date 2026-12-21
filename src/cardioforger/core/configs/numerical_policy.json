@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "groups": {
+    "electrical": {
+      "iterations": {
+        "default": 32,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "electrical",
+        "status": "configurable",
+        "destination": "electrical_iterations"
+      },
+      "purkinje_iterations": {
+        "default": 20,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "electrical",
+        "status": "configurable",
+        "destination": "purkinje_iterations"
+      },
+      "relative": {
+        "default": 1e-10,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "electrical/electrophysiology.py",
+        "status": "runtime"
+      },
+      "purkinje_relative": {
+        "default": 1e-12,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "electrical/purkinje.py",
+        "status": "runtime"
+      },
+      "acceptance_relative": {
+        "default": 2e-10,
+        "kind": "final_acceptance",
+        "unit": "dimensionless",
+        "owner": "coupling/AcceptanceTolerances",
+        "status": "configurable",
+        "destination": "electrical_tolerance"
+      },
+      "fp32_recursive_relative": {
+        "default": 1e-07,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "electrical/ep_linear_fp32.py",
+        "status": "runtime"
+      },
+      "fp32_true_relative": {
+        "default": 1e-06,
+        "kind": "final_acceptance",
+        "unit": "dimensionless",
+        "owner": "electrical/ep_linear_fp32.py",
+        "status": "runtime"
+      },
+      "fp32_audit_interval": {
+        "default": 10,
+        "kind": "acceptance_cadence",
+        "unit": "native solves",
+        "owner": "electrical/ep_linear_fp32.py: AUDIT_INTERVAL; checkpoint identity electrical/diffusion_policy.py",
+        "status": "inventory_only"
+      },
+      "fp32_initial_guess_order": {
+        "default": 2,
+        "kind": "initial_guess",
+        "unit": "extrapolation order",
+        "owner": "electrical/ep_linear_fp32.py: INITIAL_GUESS_ORDER; checkpoint identity electrical/diffusion_policy.py",
+        "status": "inventory_only"
+      }
+    },
+    "mechanics": {
+      "linear_iterations": {
+        "default": 240,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "mechanics",
+        "status": "configurable",
+        "destination": "linear_iterations"
+      },
+      "newton_iterations": {
+        "default": 4,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "mechanics",
+        "status": "configurable",
+        "destination": "newton_iterations"
+      },
+      "linear_relative": {
+        "default": 1e-10,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "mechanics/fem.py: squared threshold rtol\u00b2*||rhs||\u00b2+1e-40",
+        "status": "runtime"
+      },
+      "linear_squared_absolute": {
+        "default": 1e-40,
+        "kind": "iteration_stopping",
+        "unit": "squared force residual",
+        "owner": "mechanics/fem.py: additive threshold",
+        "status": "inventory_only"
+      },
+      "skip_relative": {
+        "default": 1e-08,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "solvers/linear_skip.py",
+        "status": "runtime"
+      },
+      "acceptance_relative": {
+        "default": 1e-07,
+        "kind": "final_acceptance",
+        "unit": "dimensionless",
+        "owner": "coupling/AcceptanceTolerances",
+        "status": "configurable",
+        "destination": "mechanical_tolerance"
+      },
+      "forcing_min": {
+        "default": 0.001,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "solvers/LinearSolveOptions (inexact Newton only)",
+        "status": "configurable",
+        "destination": "forcing_min"
+      },
+      "forcing_max": {
+        "default": 0.1,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "solvers/LinearSolveOptions (inexact Newton only)",
+        "status": "configurable",
+        "destination": "forcing_max"
+      },
+      "forcing_gamma": {
+        "default": 0.9,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "solvers/LinearSolveOptions (inexact Newton only)",
+        "status": "configurable",
+        "destination": "forcing_gamma"
+      },
+      "forcing_power": {
+        "default": 1.5,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "solvers/LinearSolveOptions (inexact Newton only)",
+        "status": "configurable",
+        "destination": "forcing_power"
+      },
+      "sufficient_decrease": {
+        "default": 0.0001,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "solvers/NewtonSolveOptions (backtracking only)",
+        "status": "runtime"
+      },
+      "newton_acceptance_factor": {
+        "default": 0.1,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "solvers/linear_skip.py",
+        "status": "runtime"
+      }
+    },
+    "coupling": {
+      "iterations": {
+        "default": 8,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "coupling",
+        "status": "configurable",
+        "destination": "coupling_iterations"
+      },
+      "coarse_iterations": {
+        "default": 10,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "coupling",
+        "status": "configurable",
+        "destination": "coarse_flow_iterations"
+      },
+      "joint_iterations": {
+        "default": 16,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "coupling",
+        "status": "configurable",
+        "destination": "coarse_joint_iterations"
+      },
+      "cavity_volume_ml": {
+        "default": 1e-07,
+        "kind": "final_acceptance",
+        "unit": "ml",
+        "owner": "coupling/AcceptanceTolerances",
+        "status": "configurable",
+        "destination": "cavity_volume_tolerance_ml"
+      },
+      "joint_linear_relative": {
+        "default": 0.0001,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "coupling/CoarseCouplingAcceleration",
+        "status": "configurable",
+        "destination": "coarse_joint_linear_tolerance"
+      },
+      "pressure_stopping": {
+        "default": "fixed",
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "coupling/PressureStoppingOptions",
+        "status": "configurable",
+        "destination": "pressure_stopping",
+        "choices": [
+          "fixed",
+          "host_guarded"
+        ]
+      },
+      "interface_volume_acceptance_fraction": {
+        "default": 0.1,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "coupling/coarse_coupling.py",
+        "status": "runtime"
+      },
+      "interface_volume_ceiling_ml": {
+        "default": 1e-05,
+        "kind": "iteration_stopping",
+        "unit": "ml",
+        "owner": "coupling/coarse_coupling.py",
+        "status": "runtime"
+      },
+      "momentum_tolerance_mmhg": {
+        "default": 0.1,
+        "kind": "iteration_stopping",
+        "unit": "mmHg",
+        "owner": "coupling/coarse_coupling.py",
+        "status": "runtime"
+      },
+      "joint_mechanical_relative": {
+        "default": 1e-05,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "status": "runtime",
+        "owner": "coupling/CoarseCouplingAcceleration"
+      },
+      "joint_interface_fraction": {
+        "default": 0.5,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "status": "runtime",
+        "owner": "coupling/CoarseCouplingAcceleration"
+      },
+      "joint_secant_relative": {
+        "default": 0.0001,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "status": "runtime",
+        "owner": "coupling/CoarseCouplingAcceleration"
+      },
+      "pressure_max_increment_mmhg": {
+        "default": 10.0,
+        "kind": "iteration_stopping",
+        "unit": "mmHg",
+        "status": "configurable",
+        "owner": "coupling/PressureGlobalizationOptions",
+        "destination": "pressure_max_increment_mmhg"
+      },
+      "pressure_max_condition": {
+        "default": 1000000.0,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "status": "configurable",
+        "owner": "coupling/PressureGlobalizationOptions",
+        "destination": "pressure_max_condition"
+      },
+      "pressure_shrink_factor": {
+        "default": 0.5,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "status": "runtime",
+        "owner": "coupling/PressureGlobalizationOptions"
+      },
+      "pressure_sufficient_decrease": {
+        "default": 0.0001,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "status": "runtime",
+        "owner": "coupling/PressureGlobalizationOptions"
+      },
+      "retry_newton_minimum": {
+        "default": 6,
+        "kind": "budget",
+        "unit": "iterations",
+        "status": "inventory_only",
+        "owner": "coupling/RetryController"
+      },
+      "retry_linear_minimum": {
+        "default": 240,
+        "kind": "budget",
+        "unit": "iterations",
+        "status": "inventory_only",
+        "owner": "coupling/RetryController"
+      },
+      "retry_electrical_minimum": {
+        "default": 32,
+        "kind": "budget",
+        "unit": "iterations",
+        "status": "inventory_only",
+        "owner": "coupling/RetryController"
+      },
+      "retry_pressure_minimum": {
+        "default": 8,
+        "kind": "budget",
+        "unit": "iterations",
+        "status": "inventory_only",
+        "owner": "coupling/RetryController"
+      },
+      "pressure_only_retries": {
+        "default": 1,
+        "kind": "budget",
+        "unit": "retries",
+        "status": "inventory_only",
+        "owner": "coupling/RetryController"
+      },
+      "conservative_retries": {
+        "default": 1,
+        "kind": "budget",
+        "unit": "retries",
+        "status": "inventory_only",
+        "owner": "coupling/RetryController"
+      },
+      "half_step_retry": {
+        "default": "once",
+        "kind": "retry_rule",
+        "unit": "rule",
+        "status": "inventory_only",
+        "owner": "coupling/CoupledHeart.step: a step rejected after its attempts is retried once as two half steps",
+        "choices": [
+          "once"
+        ]
+      }
+    },
+    "passive_valves": {
+      "newton_iterations": {
+        "default": 8,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "valves/PassiveValveOptions",
+        "status": "runtime"
+      },
+      "relative_tolerance": {
+        "default": 1e-06,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "valves/passive_valves",
+        "status": "runtime"
+      },
+      "absolute_tolerance_nm": {
+        "default": 1e-10,
+        "kind": "iteration_stopping",
+        "unit": "N m",
+        "owner": "valves/passive_valves",
+        "status": "runtime"
+      }
+    },
+    "dynamic_valves": {
+      "newton_iterations": {
+        "default": 12,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "valves/DynamicOptions",
+        "status": "inventory_only"
+      },
+      "relative_tolerance": {
+        "default": 1e-06,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "valves/dynamic_valves",
+        "status": "inventory_only"
+      },
+      "absolute_tolerance_nm": {
+        "default": 1e-10,
+        "kind": "iteration_stopping",
+        "unit": "N m",
+        "owner": "valves/dynamic_valves",
+        "status": "inventory_only"
+      },
+      "work_tolerance_j": {
+        "default": 1e-10,
+        "kind": "final_acceptance",
+        "unit": "J",
+        "owner": "valves/DynamicOptions",
+        "status": "inventory_only"
+      }
+    },
+    "flow": {
+      "iterations": {
+        "default": 512,
+        "kind": "budget",
+        "unit": "iterations",
+        "owner": "flow/connected_flow_replay.py",
+        "status": "configurable",
+        "destination": "boundary_iterations",
+        "command_defaults": {
+          "vortical-replay": 100
+        }
+      },
+      "relative": {
+        "default": 0.0001,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "flow/VorticalFlow",
+        "status": "configurable",
+        "destination": "boundary_rtol",
+        "command_defaults": {
+          "connected-flow-replay": 0.01
+        }
+      },
+      "absolute_m_s": {
+        "default": 1e-06,
+        "kind": "iteration_stopping",
+        "unit": "m/s",
+        "owner": "flow/VorticalFlow",
+        "status": "configurable",
+        "destination": "boundary_atol"
+      },
+      "target_relative": {
+        "default": 0.0001,
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "flow/VorticalFlow (relative mode only)",
+        "status": "configurable",
+        "destination": "boundary_relative_tolerance"
+      },
+      "tolerance_mode": {
+        "default": "relative",
+        "kind": "iteration_stopping",
+        "unit": "dimensionless",
+        "owner": "flow/connected_flow_replay.py",
+        "status": "configurable",
+        "destination": "boundary_tolerance_mode",
+        "choices": [
+          "absolute",
+          "relative"
+        ],
+        "command_defaults": {
+          "vortical-replay": "absolute"
+        }
+      },
+      "regularization": {
+        "default": 0.0001,
+        "kind": "operator_parameter",
+        "unit": "dimensionless",
+        "owner": "flow/connected_flow_replay.py; not a stopping tolerance",
+        "status": "configurable",
+        "destination": "boundary_regularization",
+        "command_defaults": {
+          "vortical-replay": 1e-05
+        }
+      },
+      "cfl": {
+        "default": 0.35,
+        "kind": "budget",
+        "unit": "dimensionless",
+        "owner": "flow/VorticalFlow",
+        "status": "configurable",
+        "destination": "cfl"
+      },
+      "max_actual_cfl": {
+        "default": 0.45,
+        "kind": "budget",
+        "unit": "dimensionless",
+        "owner": "flow/VorticalFlow",
+        "status": "configurable",
+        "destination": "max_actual_cfl",
+        "command_defaults": {
+          "vortical-replay": null
+        }
+      },
+      "max_cfl_retries": {
+        "default": 12,
+        "kind": "budget",
+        "unit": "retries",
+        "owner": "flow/VorticalFlow",
+        "status": "runtime"
+      },
+      "max_timestep_ms": {
+        "default": 0.25,
+        "kind": "budget",
+        "unit": "ms",
+        "owner": "flow/VorticalFlow",
+        "status": "configurable",
+        "destination": "max_dt_ms"
+      },
+      "max_substeps": {
+        "default": 10000,
+        "kind": "budget",
+        "unit": "steps",
+        "status": "runtime",
+        "owner": "flow/VorticalFlow.advance"
+      },
+      "zero_guess_restart_attempts": {
+        "default": 1,
+        "kind": "budget",
+        "unit": "restarts",
+        "status": "inventory_only",
+        "owner": "flow/VorticalFlow"
+      },
+      "end_time_roundoff_relative": {
+        "default": 1e-14,
+        "kind": "clock_guard",
+        "unit": "dimensionless",
+        "status": "inventory_only",
+        "owner": "flow/VorticalFlow._advance_interval"
+      }
+    },
+    "admissibility": {
+      "ionic_gate_roundoff": {
+        "default": 1e-09,
+        "kind": "physical_guard",
+        "unit": "dimensionless",
+        "owner": "electrical/ionic_health.py",
+        "status": "inventory_only"
+      },
+      "land_roundoff": {
+        "default": 1e-10,
+        "kind": "physical_guard",
+        "unit": "dimensionless",
+        "owner": "electrical/ionic_health.py",
+        "status": "inventory_only"
+      },
+      "positive_jacobian": {
+        "default": 0.0,
+        "kind": "physical_guard",
+        "unit": "dimensionless",
+        "owner": "coupling/coupled.py; strict J>0 (not configurable)",
+        "status": "inventory_only"
+      },
+      "circulation_roundoff": {
+        "default": 1e-10,
+        "kind": "physical_guard",
+        "unit": "dimensionless",
+        "owner": "coupling/pressure_stopping.py",
+        "status": "inventory_only"
+      },
+      "valve_projected_jacobian": {
+        "default": 0.02,
+        "kind": "physical_guard",
+        "unit": "dimensionless",
+        "owner": "valves/PassiveValveOptions",
+        "status": "inventory_only"
+      }
+    },
+    "shell_recipe": {
+      "reference_dt_s": {
+        "default": 2e-06,
+        "kind": "fixed_step",
+        "unit": "s",
+        "status": "inventory_only",
+        "owner": "cardioforger/components/leaflet_shell.py: BenchOptions.dt_s; prepared external recipe authoritative"
+      },
+      "steps_per_replay": {
+        "default": 50,
+        "kind": "budget",
+        "unit": "steps",
+        "status": "inventory_only",
+        "owner": "cardioforger/components/shell_bench.py: CLI default; captured recipe authoritative"
+      }
+    }
+  }
+}

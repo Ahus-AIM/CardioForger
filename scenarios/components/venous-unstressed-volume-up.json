@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "venous-unstressed-volume-up",
+  "description": "At fixed total blood volume initial systemic venous pressure falls by 0.1*baseline unstressed volume / venous compliance.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "settings": {
+      "Plugins.Circulation.Circs.Circ_1.CircParameters.SysVenVolumeUnstr": {
+        "multiply": 1.1,
+        "unit": "ml"
+      }
+    }
+  },
+  "notes": [
+    "Illustrative positive factor, not patient fitted. Applied to the actual selected source settings, including fresh seed; no checkpoint volume transplant."
+  ],
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9682304/",
+    "src/cardioforger/coupling/circulation.py"
+  ]
+}

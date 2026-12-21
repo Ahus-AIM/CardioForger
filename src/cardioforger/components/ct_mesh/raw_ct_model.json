@@ -1,0 +1,57 @@
+{
+  "version": "2.18.0",
+  "tasks": {
+    "heartchambers_highres": {
+      "roi_subset": null,
+      "weights": [
+        {
+          "path": "nnunet/results/Dataset297_TotalSegmentator_total_3mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth",
+          "bytes": 164939235,
+          "sha256": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac"
+        },
+        {
+          "path": "nnunet/results/Dataset301_heart_highres_1559subj/nnUNetTrainer__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth",
+          "bytes": 247195835,
+          "sha256": "ca616ae0e9e2f4d7e8b01bc8fca00e430c4392d6a449ccdc2f9dfc4bc03f62eb"
+        }
+      ],
+      "class_map": {
+        "1": "heart_myocardium",
+        "2": "heart_atrium_left",
+        "3": "heart_ventricle_left",
+        "4": "heart_atrium_right",
+        "5": "heart_ventricle_right",
+        "6": "aorta",
+        "7": "pulmonary_artery"
+      }
+    },
+    "total": {
+      "roi_subset": [
+        "heart",
+        "aorta",
+        "pulmonary_vein",
+        "atrial_appendage_left",
+        "superior_vena_cava",
+        "inferior_vena_cava"
+      ],
+      "weights": [
+        {
+          "path": "nnunet/results/Dataset298_TotalSegmentator_total_6mm_1559subj/nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth",
+          "bytes": 164951587,
+          "sha256": "3489323a4b759506ab46b489eb78b72142f2143aea6e6d828604d754bd7a9270"
+        },
+        {
+          "path": "nnunet/results/Dataset293_TotalSegmentator_part3_cardiac_1559subj/nnUNetTrainerNoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth",
+          "bytes": 251268859,
+          "sha256": "189010ac67fec3f1704df7547306d0067eabaaf620e0a46a1bdd183afa0800e4"
+        }
+      ],
+      "class_map": {
+        "53": "pulmonary_vein",
+        "61": "atrial_appendage_left",
+        "62": "superior_vena_cava",
+        "63": "inferior_vena_cava"
+      }
+    }
+  }
+}

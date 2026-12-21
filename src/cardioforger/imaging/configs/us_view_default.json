@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "name": "us-view-default-v6-focus12-lung-clutter",
+  "selected": "us-view-default-v13-pericardial-surface",
+  "protocol_base": "us_realism_default.json",
+  "materials_base": "acoustic_materials_realism.json",
+  "protocol_overrides": {
+    "array": {
+      "center_frequency_hz": 2000000.0,
+      "elevation_focus_m": 0.12
+    },
+    "transmit": {
+      "transmits": 72,
+      "imaging": "tissue_harmonic",
+      "focus_depth_m": 0.12
+    },
+    "image": {
+      "samples_axial": 512,
+      "lines": 240
+    },
+    "display": {
+      "dynamic_range_db": 70.0,
+      "gain_db": 6.0,
+      "tgc_db_per_cm": -1.5,
+      "exposure_reference": 0.007192164419113501
+    },
+    "acquisition": {
+      "image_formation": "coherent_psf"
+    },
+    "blood_scatterers_per_mm3": 1.0,
+    "receive": {
+      "coupling_strength": 1.0,
+      "coupling_seed": 7,
+      "lung_clutter_strength": 0.3
+    },
+    "scattering": {
+      "chest_muscle_texture": 1.0
+    },
+    "realism": {
+      "thorax_coverage": 0.0
+    }
+  },
+  "material_overrides": {
+    "myocardium": {
+      "attenuation_db_cm_at_1mhz": 0.5,
+      "diffuse_rms_relative": 0.25,
+      "backscatter_anisotropy_db": 21.3
+    },
+    "valve": {
+      "diffuse_rms_relative": 0.4
+    }
+  },
+  "depth_cm": {
+    "A4C": 22.0,
+    "PLAX": 16.0,
+    "A2C": 22.0,
+    "A3C": 22.0,
+    "A5C": 22.0
+  },
+  "acoustic_policy": {
+    "lung": "native",
+    "bone": "water"
+  },
+  "provenance": "Consolidated selected harmonic appearance: native original tissue/fibre strength, lower myocardial attenuation, phantom exposure shared across views, speed delays off. Fast coherent-PSF formation retains fresh canonical source geometry and material paths. Quarter blood density and PSF formation are explicit approximations; brighter deep myocardium versus native remains a recorded limitation. Full surface density and fine anatomy retained. View depths are field-of-view choices; all scanner and material settings are otherwise shared. Requested apical nominal probe indentation10mm. Probe-local gel/epidermis/dermis receiver clutter is added after propagation, independent of shared anatomy; an appearance approximation, not a layered wave solver. Modest source-domain chest-muscle striation prior in US only; no anatomical fibre tensor or myocardial scattering change. Requested suppression of artificial bright chest-wall points: disable sparse-thorax density amplitude compensation (thorax_coverage=0). Existing diffuse tissue sources, fine cardiac anatomy, chest texture and coupling remain; this does not change material-path attenuation. Historical acquisition preset stays frozen. Requested far-field saturation reduction: extra display TGC -1.5 dB/cm (gain remains +6 dB; fixed exposure and materials retained). Requested elevation focus12cm (transmit focus also12cm). Experimental scene-conditioned coherent-IQ lung-interface delayed-return prior enabled at0.3; geometry-gated, before envelope/log, fixed sequence kernel. This approximates unresolved multipath and is pending visual qualification; lung material and accepted display remain. Collagenous valve role (leaflets, and the chordae now) backscatter 0.4 versus 0.2: thin fibrous strands are bright in echo (owner, 15 Dec 2026); an uncalibrated prior.",
+  "candidates": {
+    "us-view-default-v7-noise-floor": {
+      "protocol_overrides": {
+        "display": {
+          "dynamic_range_db": 85.0,
+          "gain_db": 1.0
+        },
+        "receive": {
+          "noise_floor_db": -46.0,
+          "chest_wall_haze_strength": 0.01,
+          "chest_wall_haze_decay_m": 0.08
+        }
+      },
+      "provenance": "Display window chosen from the window grids: black level 10 dB lower and white level 5 dB higher than v6 (white -1 dB, black -86 dB re the shared exposure reference = gain +1 dB, range 85 dB; TGC -1.5 dB/cm and the exposure reference unchanged), because clipping at either end is unrealistic against scanner pixel histograms: exactly-zero pixels PLAX 3.2 -> 0.7 %, A4C 0.4 -> 0.07 % of the sector, saturated A4C 1.4 -> 0.5 %, LV pool mean grey PLAX 10 -> 20 %, A4C 21 -> 29 %, myocardium 38 -> 43 % and 47 -> 50 %. Levels selected from the level grids: noise floor -46 dB (displayed floor of no-signal pixels about 4 / 6.5 / 25 % grey at 5 / 10 / 15 cm in A4C, LV-pool mean unchanged within 1 point, PLAX CNR myocardium/LV within 5 % of the committed 2.18) and chest-wall haze strength 0.01 (about 10 % grey at 5 cm fading to 7-8 % at 10 cm; -45 dB class veil in the cavity), lung tail continued to full depth (operator v2). Calibration notes from the -62 dB / 0.005 candidate: Receiver noise as a band-limited complex Gaussian term on the polar IQ grid before depth gain/TGC and log compression (receive.noise_floor_db -62 dB re the phantom tissue level at 5 cm; replaces the channel noise_db -85 term, which stayed below the 70 dB display cutoff). Level set on the depth-gain phantom so that the displayed floor of no-signal regions at full A4C depth is about 5 % grey with the committed display (gain +6 dB, range 70 dB, TGC -1.5 dB/cm, shared exposure 0.00719); phantom SNR 62 dB at 5 cm and 28 dB at 15 cm. Chest-wall reverberation haze: second instance of the lung delayed-return operator seeded by the whole chest-wall band up to the first pericardium/myocardium entry, Gaussian angular spread (8 lines) so it is diffuse rather than radial, strength 0.005, decay 80 mm: about -45 dB re myocardium in the LV cavity at 8-12 cm and about 3 % grey in no-signal pixels at 4-7 cm on the A4C/PLAX captures (a 20 mm decay reached 15-25 % there). Illustrative appearance priors, not calibrated to a scanner."
+    },
+    "us-view-default-v8-lung-ringoff": {
+      "protocol_overrides": {
+        "display": {
+          "dynamic_range_db": 85.0,
+          "gain_db": 1.0
+        },
+        "receive": {
+          "noise_floor_db": -46.0,
+          "chest_wall_haze_strength": 0.01,
+          "chest_wall_haze_decay_m": 0.08,
+          "lung_clutter_decay_m": 0.01,
+          "lung_clutter_strength": 0.2
+        }
+      },
+      "provenance": "Lung ring-off (\"real fade to lower gray levels after only a few cm\"; the owner then chose the weaker rung: \"the weaker version is good ... gray but a bit more incoherent a few cm away\"): the lung delayed-return tail at strength 0.2 (v7: 0.3) with a 10 mm decay (v7: 35 mm; exp(-d/10 mm)/(1+d/20 mm), fixed operator energy), full-depth operator unchanged. Decomposition on model-v7: with the tail off the lung region (10.7-15.9 cm PLAX, 8.5-19.8 cm A4C) still shows 35-39 % grey that is the -46 dB receiver noise after depth gain (noise off: 67-73 % exactly-zero pixels); chest-wall haze contributes nothing there. With 0.3/35 mm the displayed tail fell only 1-2 dB/cm and stayed 10-15 grey points above that floor to full depth; with 0.2/10 mm it starts about 3 grey points lower behind the pleural line and reaches the floor about 2 cm behind it (lung-ringoff-ladder.*, lung-ringoff-weak.*: PLAX 46 -> 38 -> 40 % at 0.5 / 3 / 6 cm, A4C 54 -> 42 -> 38 %; v7 49 -> 48 -> 54 % and 60 -> 53 -> 50 %), so the lung beyond a few cm is noise-dominated, frame-independent grain rather than the fixed per-line kernel. The far-field level the lung fades to is set by noise_floor_db and the display TGC, both unchanged. All other v7 settings retained."
+    },
+    "us-view-default-v9-harmonic-pools": {
+      "protocol_overrides": {
+        "display": {
+          "dynamic_range_db": 85.0,
+          "gain_db": 1.0
+        },
+        "receive": {
+          "noise_floor_db": -46.0,
+          "chest_wall_haze_strength": 0.01,
+          "chest_wall_haze_decay_m": 0.08,
+          "lung_clutter_decay_m": 0.01,
+          "lung_clutter_strength": 0.2,
+          "noise_floor_post_gain_db": -46.0
+        }
+      },
+      "material_overrides": {
+        "blood": {
+          "diffuse_rms_relative": 0.005
+        }
+      },
+      "provenance": "Harmonic-imaging pools and near-field electronic noise (\"add electronic noise, near field\"; then \"go for option 1, realistic blood backscatter\"), on top of v8. (1) receive.noise_floor_post_gain_db -46: the noise entering after the TGC amplifier (ADC / digital stages), a second independent draw of the polar receiver-noise term at sigma / gain(r), flat on the display where the thermal -46 dB floor is 16-28 dB down in the first centimetres; same 5 cm reference, the two add in power. (2) Blood diffuse_rms_relative 0.015 -> 0.005 (-9.5 dB; nominal blood/myocardium backscatter -34 dB instead of -24 dB, the tissue-harmonic range of 25-35 dB). Decomposition on model-v7: with every floor off the A4C LV pool core is 27 % grey at blood 0.015, 12 % at 0.0035 and 1 % with blood backscatter removed, so the apical pools were blood speckle; the PLAX pools were already floor-limited (1-13 %). With the floors on, the pools sit on thermal noise + chest-wall haze + ADC floor: LV pool PLAX 19 -> 20 %, A4C 29 -> 25 %, pool/myocardium contrast 20 -> 19 dB and 18 -> 21 dB, near-field blood-owned grey PLAX 23 -> 23 %, A4C 28 -> 26 % now carried by frame-independent noise grain instead of blood speckle; exactly-zero pixels <= 0.01 %, saturated unchanged. Ladder results not selected: post-gain floor alone at -40 / -34 / -26 / -20 dB (+3 / +7 / +15 / +22 grey points in every pool at every depth; -20 removes wall/pool contrast); the reverberation prior's strength has no effect on the fast coherent-PSF path (not applied there). What the pools fade to is now set by noise_floor_db, chest_wall_haze_strength, the ADC floor and the window - level choices, unchanged here except the ADC floor. All other v8 settings retained."
+    },
+    "us-view-default-v12-face-air-preference": {
+      "protocol_overrides": {
+        "display": {
+          "dynamic_range_db": 85.0,
+          "gain_db": 1.0
+        },
+        "receive": {
+          "noise_floor_db": -46.0,
+          "chest_wall_haze_strength": 0.01,
+          "chest_wall_haze_decay_m": 0.08,
+          "lung_clutter_decay_m": 0.01,
+          "lung_clutter_strength": 0.2,
+          "noise_floor_post_gain_db": -46.0
+        }
+      },
+      "material_overrides": {
+        "blood": {
+          "diffuse_rms_relative": 0.005
+        }
+      },
+      "pose_selection": {
+        "face_air_bin_mm": 1.5
+      },
+      "provenance": "Owner-approved pose preference (the acquisition, materials and display are exactly v9's). Among nominal windows no more obstructed (sampled lung/bone lines) than the existing ranking's choice, the window with the least air between the active aperture footprint and the skin is preferred: the worst element air path (14.4 mm lateral half-aperture and 14.7 mm elevation half-extent of the protocol's array and lens, element grid 1.5 mm, read along the beam on the label volume; the face is pressed into the skin as the central-ray contact model does) is quantised to 1.5 mm bins, the element-grid step and about 1.5 label voxels, lower bin first, and the existing ranking decides inside a bin so sub-resolution differences never reorder windows. The four apical views share one window and are judged by the worst of the four. There is no tolerance gate: a window with air is still selected when nothing is better, and the plan then records and prints the named warning air_under_probe_face with the numbers. Earlier versions (v9 and before) carry no pose_selection and keep the former ranking; a recorded generation.json pose is reused exactly through --pose-manifest/--pose-id and is never re-selected."
+    },
+    "us-view-default-v13-pericardial-surface": {
+      "protocol_overrides": {
+        "display": {
+          "dynamic_range_db": 85.0,
+          "gain_db": 1.0
+        },
+        "receive": {
+          "noise_floor_db": -46.0,
+          "chest_wall_haze_strength": 0.01,
+          "chest_wall_haze_decay_m": 0.08,
+          "lung_clutter_decay_m": 0.01,
+          "lung_clutter_strength": 0.2,
+          "noise_floor_post_gain_db": -46.0
+        },
+        "realism": {
+          "pericardial_outer_layer": 0.1,
+          "pericardial_inner_layers": 0.8
+        }
+      },
+      "material_overrides": {
+        "blood": {
+          "diffuse_rms_relative": 0.005
+        }
+      },
+      "pose_selection": {
+        "face_air_bin_mm": 1.5
+      },
+      "provenance": "Owner-approved pericardial surface level, on the layered (v2) default anatomy; acquisition, materials, display, exposure reference and pose rule are exactly v12's. Owner, looking at the standard cines: \"make the pericardial surface a bit less visible in US as a default\"; then, replacing a first target of about 4 dB: \"Lower it 10 instead\"; then, after seeing the decomposition and that the lung behind the heart darkens: \"Make it a bit less visible regardless\". Implemented with the pericardial layers' own reflection controls: realism.pericardial_outer_layer 1.0 -> 0.1 (the outer face of the sac toward the lung, a linear amplitude factor) and the new realism.pericardial_inner_layers 1.0 -> 0.8 (the fat/fluid and fluid/sac steps of the layered scene; the epicardium/fat step is not scaled). Measured on the A4C and PLAX frames at t = 0.204 s: the line drops by 10.7 dB (A4C) and 9.4 dB (PLAX) in the mean, myocardium, leaflets and blood move by 0.3 dB or less, and the lung behind the heart darkens by 2-9 dB on average (up to 12 dB within 10 mm of the line), an accepted side effect. Earlier versions keep their values; a recorded generation.json pins its protocol."
+    },
+    "us-volume-v1-finite-aperture": {
+      "protocol_overrides": {
+        "display": {
+          "dynamic_range_db": 85.0,
+          "gain_db": 1.0,
+          "exposure_reference": 0.047084181851681
+        },
+        "receive": {
+          "noise_floor_db": -46.0,
+          "chest_wall_haze_strength": 0.01,
+          "chest_wall_haze_decay_m": 0.08,
+          "lung_clutter_decay_m": 0.01,
+          "lung_clutter_strength": 0.2,
+          "noise_floor_post_gain_db": -46.0
+        },
+        "array": {
+          "elements": 48,
+          "fractional_bandwidth": 0.4,
+          "elevation_waist_m": 0.003
+        }
+      },
+      "material_overrides": {
+        "blood": {
+          "diffuse_rms_relative": 0.005
+        }
+      },
+      "provenance": "Experimental 3D acquisition prior, explicitly selected only: 48 x 0.3 mm lateral elements (14.4 mm nominal aperture; former 28.8 mm), fundamental fractional bandwidth 0.4 (former 0.6), Gaussian elevation waist 3 mm (former 2 mm) at the retained 12 cm focus. One manually prescribed finite-aperture/narrower-band candidate, not optimized or fitted to EchoXFlow autocorrelations. Retains the v9 harmonic mode, every source family, material paths, moving geometry, receiver effects, gain and TGC. The native point-response and uniform-phantom calibrations are acquisition-specific. A steered Gaussian-lens extension remains an approximation, not a calibrated matrix-array channel model. This does not change the selected 2D or 3D default. Shared exposure 0.047084181851680999, transferred from v9 by native uniform-phantom amplitude ratio 6.5465941972283987 at 5 cm for the 14.097263262867832 cm LV acquisition; no patient-image normalization. Initial unchanged-exposure attempt is retained as unmatched and not an appearance comparison."
+    },
+    "us-volume-v2-matrix-focus": {
+      "protocol_overrides": {
+        "display": {
+          "dynamic_range_db": 85.0,
+          "gain_db": 1.0,
+          "exposure_reference": 0.13143922763861818
+        },
+        "receive": {
+          "noise_floor_db": -46.0,
+          "chest_wall_haze_strength": 0.01,
+          "chest_wall_haze_decay_m": 0.08,
+          "lung_clutter_decay_m": 0.01,
+          "lung_clutter_strength": 0.2,
+          "noise_floor_post_gain_db": -46.0
+        },
+        "array": {
+          "elements": 48,
+          "fractional_bandwidth": 0.4,
+          "elevation_waist_m": 0.007990092740177052,
+          "elevation_profile": "gaussian_matrix",
+          "elevation_aperture_m": 0.0144
+        }
+      },
+      "material_overrides": {
+        "blood": {
+          "diffuse_rms_relative": 0.005
+        }
+      },
+      "provenance": "Experimental separable matrix-aperture acquisition, not fitted to EchoXFlow. Retains v1 lateral48-element14.4mm aperture,40% fundamental bandwidth,2/4MHz harmonic mode and all v9 tissue, material, motion and receiver effects. Elevation TX is a focused Gaussian whose12cm focal waist 0.007990092740177052m comes from the second moment of the same14.4mm Hanning aperture. Elevation RX is dynamically focused, D(r)=min(14.4mm,r/receive_f_number), with a Gaussian main lobe from the declared receive-aperture second moment. Both use radial distance, including off-axis points; receiver noise uses the same receive width. Paraxial continuous-aperture approximation: no elevation grating lobes, resolved matrix channels, element directivity or steering foreshortening. Shared exposure 0.13143922763861818 transferred from unchanged v9 at5cm using native uniform-phantom amplitude ratio 18.275336877632068; no real-image normalization. Only harmonic2 and Hanning elevation receive are qualified; other new-profile combinations fail before rendering. Selected2D/3D defaults remain v9."
+    }
+  }
+}

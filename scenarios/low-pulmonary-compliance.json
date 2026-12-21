@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "low-pulmonary-compliance",
+  "title": "Stiff pulmonary arteries",
+  "description": "At fixed stressed arterial volume pulmonary arterial pressure scales by 1/0.7.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/pulmonary-compliance-down"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "At fixed stressed arterial volume pulmonary arterial pressure scales by 1/0.7."
+  }
+}

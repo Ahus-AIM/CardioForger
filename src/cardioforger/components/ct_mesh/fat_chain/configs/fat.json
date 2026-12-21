@@ -1,0 +1,66 @@
+{
+  "case": "{case}",
+  "tubes": {
+    "spacing_mm": 0.2
+  },
+  "reflection": {
+    "rings": [
+      "AO",
+      "PA",
+      "SVC",
+      "IVC",
+      "PV1",
+      "PV2",
+      "PV3",
+      "PV4"
+    ],
+    "aorta_margin_mm": 3.0,
+    "pa_stations_mm": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "grid": {
+    "spacing_mm": 0.6,
+    "closing_mm": 11.0,
+    "crest_mm": 0.6,
+    "end_exclusion_mm": 9.5,
+    "seeds": true,
+    "reflection_clearance_mm": 2.5,
+    "ring_margin_mm": 3.0,
+    "coronary_groups": [
+      "CS"
+    ]
+  },
+  "ids": {
+    "cs_group": "CS",
+    "cs_cap_surface_id": 187,
+    "lumen_surface_ids": [
+      130,
+      131,
+      132,
+      133,
+      175,
+      176,
+      177,
+      178
+    ],
+    "exterior_surface_refs": [
+      1,
+      160,
+      2401
+    ]
+  },
+  "shell": {
+    "floor_mm": 1.0,
+    "max_mm": 9.0,
+    "layers": 1
+  }
+}

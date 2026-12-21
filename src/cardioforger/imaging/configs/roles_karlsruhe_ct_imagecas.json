@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "provenance": "Mirrors the sibling SOURCE_ROLES; 1 mm wall bands follow the sibling AcousticDomainOptions defaults. Chamber of 30-33 is derived per element from cavity contact, not asserted here. Proxy lumens carry no chamber because labels 34-39 are not mapped to named valves/vessels, so their blood is unenhanced in CT. Contrast compartments of the proxy lumens are INFERRED from each block's position relative to the cavity surfaces at 20.84 s of ecg-intersection-cycle (35 aortic, 37 mitral, 39 aortic root segment, 34 pulmonary, 36 tricuspid), not from a label dictionary; 38 (closure) is left unassigned and therefore unenhanced. The four scene:* parts are ADDED ANATOMY (epicardial fat, pericardial fluid, fibrous pericardium, connective layer) painted outside the epicardium by imaging.scene from scene_pericardium_default.json; they are not mesh elements, are not in the source model, and are optional in role assignments. The eleven scene:* thorax parts (ribs, sternum, spine, lungs, liver, skin, subcutaneous fat, chest-wall muscle, mediastinal connective, air) are ADDED anatomy painted into background voxels by imaging.scene.thorax from scene_thorax_default.json; they are optional in role assignments, not mesh elements and not in the source model. Sternum and spine use the bone role (ribs keep rib), the liver the liver role and the air outside the body the air role. The scene:vessel_* parts (great vessels continuing the stubs, from scene_vessels_default.json; lumen compartments aorta, RV for the pulmonary arteries, RA for the venae cavae, LA for the pulmonary veins) and scene:coronary_* parts (epicardial coronary arteries, from scene_coronaries_default.json; the lumen follows the aorta compartment; plaque is calcification with the rib role, unused by default) are likewise ADDED anatomy and optional. scene:trabeculae (trabecular layer inside the LV/RV lumens, from scene_trabeculae_default.json) is ADDED anatomy with the myocardium role, optional. Accepted shell leaflets use an unmeasured connective-tissue imaging prior; physical geometry/thickness come from saved accepted shells and do not follow imaging priors. Root-continuity labels 40 (aortic root/ascending wall) and 41 (apposition band) take the vessel-wall and connective-tissue acoustic classes of the scene vessels and pericardial connective region. Tissue-labels label 42 (aorto-mitral curtain, fibrous skeleton) takes the valve role of the fibrous annulus rings (collagenous surrogate), not a lumen proxy. CT calibration only: pulmonary blood has its own concentration; geometry is unchanged.",
+  "parts": {
+    "30": {
+      "role": "myocardium"
+    },
+    "31": {
+      "role": "myocardium"
+    },
+    "32": {
+      "role": "myocardium"
+    },
+    "33": {
+      "role": "myocardium"
+    },
+    "34": {
+      "role": "valve",
+      "lumen_proxy": true,
+      "wall_band_m": 0.001
+    },
+    "35": {
+      "role": "valve",
+      "lumen_proxy": true,
+      "wall_band_m": 0.001
+    },
+    "36": {
+      "role": "valve",
+      "lumen_proxy": true,
+      "wall_band_m": 0.001
+    },
+    "37": {
+      "role": "valve",
+      "lumen_proxy": true,
+      "wall_band_m": 0.001
+    },
+    "38": {
+      "role": "closure_unknown",
+      "lumen_proxy": true,
+      "wall_band_m": 0.001
+    },
+    "39": {
+      "role": "vessel_unknown",
+      "lumen_proxy": true,
+      "wall_band_m": 0.001
+    },
+    "40": {
+      "role": "vessel_wall"
+    },
+    "41": {
+      "role": "connective"
+    },
+    "42": {
+      "role": "valve"
+    },
+    "60": {
+      "role": "surround_unknown"
+    },
+    "61": {
+      "role": "surround_unknown"
+    },
+    "lumen:LV": {
+      "role": "blood",
+      "chamber": "LV"
+    },
+    "lumen:RA": {
+      "role": "blood",
+      "chamber": "RA"
+    },
+    "lumen:RV": {
+      "role": "blood",
+      "chamber": "RV"
+    },
+    "lumen:LA": {
+      "role": "blood",
+      "chamber": "LA"
+    },
+    "lumen:34": {
+      "role": "blood",
+      "contrast_compartment": "pulmonary"
+    },
+    "lumen:35": {
+      "role": "blood",
+      "contrast_compartment": "aorta"
+    },
+    "lumen:36": {
+      "role": "blood",
+      "contrast_compartment": "RV"
+    },
+    "lumen:37": {
+      "role": "blood",
+      "contrast_compartment": "LV"
+    },
+    "lumen:38": {
+      "role": "blood"
+    },
+    "lumen:39": {
+      "role": "blood",
+      "contrast_compartment": "aorta"
+    },
+    "scene:epicardial_fat": {
+      "role": "fat"
+    },
+    "scene:pericardial_fluid": {
+      "role": "serous_fluid"
+    },
+    "scene:pericardium": {
+      "role": "pericardial_surface"
+    },
+    "scene:connective": {
+      "role": "connective"
+    },
+    "scene:rib": {
+      "role": "rib"
+    },
+    "scene:sternum": {
+      "role": "bone"
+    },
+    "scene:spine": {
+      "role": "bone"
+    },
+    "scene:lung_right": {
+      "role": "lung"
+    },
+    "scene:lung_left": {
+      "role": "lung"
+    },
+    "scene:liver": {
+      "role": "liver"
+    },
+    "scene:skin": {
+      "role": "skin"
+    },
+    "scene:subcutaneous_fat": {
+      "role": "fat"
+    },
+    "scene:chest_muscle": {
+      "role": "muscle"
+    },
+    "scene:mediastinum": {
+      "role": "connective"
+    },
+    "scene:air": {
+      "role": "air"
+    },
+    "scene:vessel_lumen": {
+      "role": "blood",
+      "contrast_compartment": "aorta"
+    },
+    "scene:vessel_lumen_pulmonary_artery": {
+      "role": "blood",
+      "contrast_compartment": "pulmonary"
+    },
+    "scene:vessel_lumen_vena_cava": {
+      "role": "blood",
+      "contrast_compartment": "RA"
+    },
+    "scene:vessel_lumen_pulmonary_vein": {
+      "role": "blood",
+      "contrast_compartment": "LA"
+    },
+    "scene:vessel_wall": {
+      "role": "vessel_wall"
+    },
+    "scene:coronary_lumen": {
+      "role": "blood",
+      "contrast_compartment": "aorta"
+    },
+    "scene:coronary_wall": {
+      "role": "vessel_wall"
+    },
+    "scene:coronary_plaque": {
+      "role": "rib"
+    },
+    "scene:trabeculae": {
+      "role": "myocardium"
+    },
+    "scene:aortic_leaflet": {
+      "role": "connective"
+    },
+    "scene:mitral_leaflet": {
+      "role": "connective"
+    },
+    "scene:tricuspid_leaflet": {
+      "role": "connective"
+    },
+    "scene:pulmonary_leaflet": {
+      "role": "connective"
+    },
+    "scene:papillary_muscle": {
+      "role": "myocardium"
+    },
+    "scene:chordae": {
+      "role": "valve"
+    },
+    "scene:fitted_chest:Adrenal gland L": {
+      "role": "adrenal"
+    },
+    "scene:fitted_chest:Adrenal gland R": {
+      "role": "adrenal"
+    },
+    "scene:fitted_chest:Air": {
+      "role": "air"
+    },
+    "scene:fitted_chest:Aorta": {
+      "role": "vessel_wall"
+    },
+    "scene:fitted_chest:Bone 554-1": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-10": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-11": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-2": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-3": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-4": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-5": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-6": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-7": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-8": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bone 554-9": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Bowel space": {
+      "role": "gut_wall"
+    },
+    "scene:fitted_chest:Carotid artery L": {
+      "role": "vessel_wall"
+    },
+    "scene:fitted_chest:Colon": {
+      "role": "gut_wall"
+    },
+    "scene:fitted_chest:Deep muscle of back L": {
+      "role": "muscle"
+    },
+    "scene:fitted_chest:Deep muscle of back R": {
+      "role": "muscle"
+    },
+    "scene:fitted_chest:Duodenum": {
+      "role": "gut_wall"
+    },
+    "scene:fitted_chest:Esophagus": {
+      "role": "gut_wall"
+    },
+    "scene:fitted_chest:Gallbladder": {
+      "role": "fluid"
+    },
+    "scene:fitted_chest:HOLE": {
+      "role": "soft_tissue"
+    },
+    "scene:fitted_chest:Heart (fitted)": {
+      "role": "soft_tissue"
+    },
+    "scene:fitted_chest:Iliopsoas L": {
+      "role": "muscle"
+    },
+    "scene:fitted_chest:Iliopsoas R": {
+      "role": "muscle"
+    },
+    "scene:fitted_chest:Inferior vena cava": {
+      "role": "vessel_wall"
+    },
+    "scene:fitted_chest:Kidney L": {
+      "role": "kidney_effective"
+    },
+    "scene:fitted_chest:Kidney R": {
+      "role": "kidney_effective"
+    },
+    "scene:fitted_chest:Liver": {
+      "role": "liver"
+    },
+    "scene:fitted_chest:Lower lobe of lung L": {
+      "role": "lung"
+    },
+    "scene:fitted_chest:Lower lobe of lung R": {
+      "role": "lung"
+    },
+    "scene:fitted_chest:Mammary gland L": {
+      "role": "breast"
+    },
+    "scene:fitted_chest:Mammary gland R": {
+      "role": "breast"
+    },
+    "scene:fitted_chest:Mediastinum": {
+      "role": "connective"
+    },
+    "scene:fitted_chest:Middle lobe of lung R": {
+      "role": "lung"
+    },
+    "scene:fitted_chest:Muscle (other)": {
+      "role": "muscle"
+    },
+    "scene:fitted_chest:Pancreas": {
+      "role": "pancreas"
+    },
+    "scene:fitted_chest:Portal vein and splenic vein": {
+      "role": "vessel_wall"
+    },
+    "scene:fitted_chest:Psoas major L": {
+      "role": "muscle"
+    },
+    "scene:fitted_chest:Psoas major R": {
+      "role": "muscle"
+    },
+    "scene:fitted_chest:Pulmonary artery": {
+      "role": "vessel_wall"
+    },
+    "scene:fitted_chest:Pulmonary vein": {
+      "role": "vessel_wall"
+    },
+    "scene:fitted_chest:Rectus abdominis L": {
+      "role": "muscle"
+    },
+    "scene:fitted_chest:Rectus abdominis R": {
+      "role": "muscle"
+    },
+    "scene:fitted_chest:Rib 1": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 10": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 11": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 12": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 13": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 14": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 15": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 16": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 17": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 18": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 19": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 2": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 20": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 21": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 22": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 23": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 24": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 3": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 4": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 5": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 6": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 7": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 8": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Rib 9": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Small intestine": {
+      "role": "gut_wall"
+    },
+    "scene:fitted_chest:Soft tissue (body)": {
+      "role": "soft_tissue"
+    },
+    "scene:fitted_chest:Soft tissue (other)": {
+      "role": "soft_tissue"
+    },
+    "scene:fitted_chest:Spinal canal": {
+      "role": "csf"
+    },
+    "scene:fitted_chest:Spinal cord": {
+      "role": "cord"
+    },
+    "scene:fitted_chest:Spleen": {
+      "role": "spleen"
+    },
+    "scene:fitted_chest:Sternum": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Stomach": {
+      "role": "gut_wall"
+    },
+    "scene:fitted_chest:Subcutaneous tissue": {
+      "role": "fat"
+    },
+    "scene:fitted_chest:Trachea": {
+      "role": "air"
+    },
+    "scene:fitted_chest:Upper lobe of lung L": {
+      "role": "lung"
+    },
+    "scene:fitted_chest:Upper lobe of lung R": {
+      "role": "lung"
+    },
+    "scene:fitted_chest:Vertebra 1": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 10": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 11": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 12": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 13": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 14": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 15": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 16": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 17": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 18": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 19": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 2": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 20": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 21": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 22": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 23": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 24": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 3": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 4": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 5": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 6": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 7": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 8": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest:Vertebra 9": {
+      "role": "bone_effective"
+    },
+    "scene:fitted_chest_left_blood": {
+      "role": "blood",
+      "contrast_compartment": "aorta"
+    },
+    "scene:fitted_chest_right_blood": {
+      "role": "blood",
+      "contrast_compartment": "pulmonary"
+    }
+  }
+}

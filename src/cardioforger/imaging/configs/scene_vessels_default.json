@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "provenance": "Illustrative added imaging anatomy, never fed back to mechanics or flow. Tubes continue the native truncated vessel stubs. Aorta uses a native-outlet neck, arch above LA and descending axis behind LA to30mm below its inferior surface; posterior gap5mm,left offset5mm,arch clearance20mm are adjustable priors. Lumen radius follows the native outlet to11.5mm ascending and9.5mm descending; wall2mm. No probe/view coordinates enter the fit. Other vessels retain generic paths and dimensions. No patient-specific or clinical anatomical qualification. anatomical_layout overrides fallback path; The generic legacy arch is retired.",
+  "control_step_m": 0.003,
+  "start_overlap_m": 0.004,
+  "paint_step_m": 0.001,
+  "interface_step_m": 0.0025,
+  "ring_points": 12,
+  "face_depth_m": 0.0025,
+  "vessels": {
+    "aorta": {
+      "anchor": "aortic_outlet",
+      "lumen_part": "scene:vessel_lumen",
+      "wall_m": 0.002,
+      "decay_length_m": 0.03,
+      "bend_toward": {
+        "posterior": 0.8,
+        "left": 0.6
+      },
+      "path": [
+        {
+          "kind": "straight",
+          "length_m": 0.025
+        },
+        {
+          "kind": "arc",
+          "radius_m": 0.035,
+          "angle_deg": 180
+        },
+        {
+          "kind": "straight",
+          "length_m": 0.08
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.03,
+          0.0115
+        ],
+        [
+          0.1,
+          0.011
+        ],
+        [
+          0.2,
+          0.0095
+        ]
+      ],
+      "anatomical_layout": {
+        "mode": "posterior_la",
+        "posterior_gap_m": 0.005,
+        "left_offset_m": 0.005,
+        "arch_clearance_m": 0.02,
+        "inferior_margin_m": 0.03
+      }
+    },
+    "pulmonary_trunk": {
+      "anchor": "pulmonary_outlet",
+      "lumen_part": "scene:vessel_lumen_pulmonary_artery",
+      "wall_m": 0.0015,
+      "decay_length_m": 0.03,
+      "bend_toward": {
+        "posterior": 0.8,
+        "left": 0.5
+      },
+      "path": [
+        {
+          "kind": "straight",
+          "length_m": 0.012
+        },
+        {
+          "kind": "arc",
+          "radius_m": 0.035,
+          "angle_deg": 45
+        },
+        {
+          "kind": "straight",
+          "length_m": 0.005
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.025,
+          0.0105
+        ],
+        [
+          0.05,
+          0.0095
+        ]
+      ]
+    },
+    "right_pulmonary_artery": {
+      "parent": "pulmonary_trunk",
+      "lumen_part": "scene:vessel_lumen_pulmonary_artery",
+      "wall_m": 0.0015,
+      "decay_length_m": 0.03,
+      "bend_toward": {
+        "left": -1.0,
+        "posterior": 0.3
+      },
+      "path": [
+        {
+          "kind": "arc",
+          "radius_m": 0.03,
+          "angle_deg": 80
+        },
+        {
+          "kind": "straight",
+          "length_m": 0.05
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.04,
+          0.0075
+        ],
+        [
+          0.09,
+          0.006
+        ]
+      ]
+    },
+    "left_pulmonary_artery": {
+      "parent": "pulmonary_trunk",
+      "lumen_part": "scene:vessel_lumen_pulmonary_artery",
+      "wall_m": 0.0015,
+      "decay_length_m": 0.03,
+      "bend_toward": {
+        "left": 1.0,
+        "posterior": 0.3
+      },
+      "path": [
+        {
+          "kind": "arc",
+          "radius_m": 0.03,
+          "angle_deg": 60
+        },
+        {
+          "kind": "straight",
+          "length_m": 0.045
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.04,
+          0.0075
+        ],
+        [
+          0.09,
+          0.006
+        ]
+      ]
+    },
+    "superior_vena_cava": {
+      "anchor": "superior_vena_cava",
+      "lumen_part": "scene:vessel_lumen_vena_cava",
+      "wall_m": 0.0015,
+      "decay_length_m": 0.025,
+      "path": [
+        {
+          "kind": "straight",
+          "length_m": 0.07
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.02,
+          0.0075
+        ],
+        [
+          0.07,
+          0.0075
+        ]
+      ]
+    },
+    "inferior_vena_cava": {
+      "anchor": "inferior_vena_cava",
+      "lumen_part": "scene:vessel_lumen_vena_cava",
+      "wall_m": 0.0015,
+      "decay_length_m": 0.025,
+      "path": [
+        {
+          "kind": "straight",
+          "length_m": 0.05
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.02,
+          0.01
+        ],
+        [
+          0.05,
+          0.01
+        ]
+      ]
+    },
+    "right_superior_pulmonary_vein": {
+      "anchor": "right_superior_pulmonary_vein",
+      "lumen_part": "scene:vessel_lumen_pulmonary_vein",
+      "wall_m": 0.001,
+      "decay_length_m": 0.025,
+      "path": [
+        {
+          "kind": "straight",
+          "length_m": 0.035
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.015,
+          0.0075
+        ],
+        [
+          0.035,
+          0.0075
+        ]
+      ]
+    },
+    "right_inferior_pulmonary_vein": {
+      "anchor": "right_inferior_pulmonary_vein",
+      "lumen_part": "scene:vessel_lumen_pulmonary_vein",
+      "wall_m": 0.001,
+      "decay_length_m": 0.025,
+      "path": [
+        {
+          "kind": "straight",
+          "length_m": 0.035
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.015,
+          0.0075
+        ],
+        [
+          0.035,
+          0.0075
+        ]
+      ]
+    },
+    "left_superior_pulmonary_vein": {
+      "anchor": "left_superior_pulmonary_vein",
+      "lumen_part": "scene:vessel_lumen_pulmonary_vein",
+      "wall_m": 0.001,
+      "decay_length_m": 0.025,
+      "path": [
+        {
+          "kind": "straight",
+          "length_m": 0.035
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.015,
+          0.0075
+        ],
+        [
+          0.035,
+          0.0075
+        ]
+      ]
+    },
+    "left_inferior_pulmonary_vein": {
+      "anchor": "left_inferior_pulmonary_vein",
+      "lumen_part": "scene:vessel_lumen_pulmonary_vein",
+      "wall_m": 0.001,
+      "decay_length_m": 0.025,
+      "path": [
+        {
+          "kind": "straight",
+          "length_m": 0.035
+        }
+      ],
+      "radius_m": [
+        [
+          0,
+          "native"
+        ],
+        [
+          0.015,
+          0.0075
+        ],
+        [
+          0.035,
+          0.0075
+        ]
+      ]
+    }
+  }
+}

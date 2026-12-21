@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "rv-wall-thick",
+  "title": "Thick RV wall",
+  "description": "RV free wall thickened to 1.5 times its median thickness, geometry only.",
+  "clinical_intent": "Anatomical variation for imaging and signal studies; no change of material, cell or loading. Unqualified: not calibrated to a disease.",
+  "overlays": {
+    "shape": {
+      "rv_wall_factor": 1.5
+    }
+  }
+}

@@ -1,0 +1,438 @@
+{
+ "0": {
+  "name": "0",
+  "part": "Air"
+ },
+ "1": {
+  "name": "Spinal canal",
+  "part": "Spinal canal"
+ },
+ "2": {
+  "name": "Spinal cord",
+  "part": "Spinal cord"
+ },
+ "7": {
+  "name": "Vertebra 5",
+  "part": "Vertebra 5"
+ },
+ "8": {
+  "name": "Vertebra 6",
+  "part": "Vertebra 6"
+ },
+ "9": {
+  "name": "Vertebra 7",
+  "part": "Vertebra 7"
+ },
+ "10": {
+  "name": "Vertebra 8",
+  "part": "Vertebra 8"
+ },
+ "11": {
+  "name": "Vertebra 9",
+  "part": "Vertebra 9"
+ },
+ "12": {
+  "name": "Vertebra 10",
+  "part": "Vertebra 10"
+ },
+ "13": {
+  "name": "Vertebra 11",
+  "part": "Vertebra 11"
+ },
+ "14": {
+  "name": "Vertebra 12",
+  "part": "Vertebra 12"
+ },
+ "15": {
+  "name": "Vertebra 13",
+  "part": "Vertebra 13"
+ },
+ "16": {
+  "name": "Vertebra 14",
+  "part": "Vertebra 14"
+ },
+ "17": {
+  "name": "Vertebra 15",
+  "part": "Vertebra 15"
+ },
+ "18": {
+  "name": "Vertebra 16",
+  "part": "Vertebra 16"
+ },
+ "19": {
+  "name": "Vertebra 17",
+  "part": "Vertebra 17"
+ },
+ "27": {
+  "name": "Rib 1",
+  "part": "Rib 1"
+ },
+ "28": {
+  "name": "Rib 2",
+  "part": "Rib 2"
+ },
+ "29": {
+  "name": "Rib 3",
+  "part": "Rib 3"
+ },
+ "30": {
+  "name": "Rib 4",
+  "part": "Rib 4"
+ },
+ "31": {
+  "name": "Rib 5",
+  "part": "Rib 5"
+ },
+ "32": {
+  "name": "Rib 6",
+  "part": "Rib 6"
+ },
+ "33": {
+  "name": "Rib 7",
+  "part": "Rib 7"
+ },
+ "34": {
+  "name": "Rib 8",
+  "part": "Rib 8"
+ },
+ "35": {
+  "name": "Rib 9",
+  "part": "Rib 9"
+ },
+ "36": {
+  "name": "Rib 10",
+  "part": "Rib 10"
+ },
+ "37": {
+  "name": "Rib 11",
+  "part": "Rib 11"
+ },
+ "38": {
+  "name": "Rib 12",
+  "part": "Rib 12"
+ },
+ "39": {
+  "name": "Rib 13",
+  "part": "Rib 13"
+ },
+ "40": {
+  "name": "Rib 14",
+  "part": "Rib 14"
+ },
+ "41": {
+  "name": "Rib 15",
+  "part": "Rib 15"
+ },
+ "42": {
+  "name": "Rib 16",
+  "part": "Rib 16"
+ },
+ "43": {
+  "name": "Rib 17",
+  "part": "Rib 17"
+ },
+ "44": {
+  "name": "Rib 18",
+  "part": "Rib 18"
+ },
+ "45": {
+  "name": "Rib 19",
+  "part": "Rib 19"
+ },
+ "46": {
+  "name": "Rib 20",
+  "part": "Rib 20"
+ },
+ "47": {
+  "name": "Rib 21",
+  "part": "Rib 21"
+ },
+ "48": {
+  "name": "Rib 22",
+  "part": "Rib 22"
+ },
+ "49": {
+  "name": "Rib 23",
+  "part": "Rib 23"
+ },
+ "50": {
+  "name": "Rib 24",
+  "part": "Rib 24"
+ },
+ "51": {
+  "name": "Sternum",
+  "part": "Sternum"
+ },
+ "52": {
+  "name": "Bone 554-1",
+  "part": "Bone 554-1"
+ },
+ "53": {
+  "name": "Bone 554-2",
+  "part": "Bone 554-2"
+ },
+ "54": {
+  "name": "Bone 554-3",
+  "part": "Bone 554-3"
+ },
+ "55": {
+  "name": "Bone 554-4",
+  "part": "Bone 554-4"
+ },
+ "56": {
+  "name": "Bone 554-5",
+  "part": "Bone 554-5"
+ },
+ "57": {
+  "name": "Bone 554-6",
+  "part": "Bone 554-6"
+ },
+ "63": {
+  "name": "Upper lobe of lung L",
+  "part": "Upper lobe of lung L"
+ },
+ "64": {
+  "name": "Lower lobe of lung L",
+  "part": "Lower lobe of lung L"
+ },
+ "65": {
+  "name": "Upper lobe of lung R",
+  "part": "Upper lobe of lung R"
+ },
+ "66": {
+  "name": "Middle lobe of lung R",
+  "part": "Middle lobe of lung R"
+ },
+ "67": {
+  "name": "Lower lobe of lung R",
+  "part": "Lower lobe of lung R"
+ },
+ "68": {
+  "name": "Trachea",
+  "part": "Trachea"
+ },
+ "69": {
+  "name": "Esophagus",
+  "part": "Esophagus"
+ },
+ "70": {
+  "name": "Liver",
+  "part": "Liver"
+ },
+ "71": {
+  "name": "Spleen",
+  "part": "Spleen"
+ },
+ "72": {
+  "name": "Kidney R",
+  "part": "Kidney R"
+ },
+ "73": {
+  "name": "Kidney L",
+  "part": "Kidney L"
+ },
+ "74": {
+  "name": "Gallbladder",
+  "part": "Gallbladder"
+ },
+ "75": {
+  "name": "Stomach",
+  "part": "Stomach"
+ },
+ "76": {
+  "name": "Pancreas",
+  "part": "Pancreas"
+ },
+ "77": {
+  "name": "Adrenal gland R",
+  "part": "Adrenal gland R"
+ },
+ "78": {
+  "name": "Adrenal gland L",
+  "part": "Adrenal gland L"
+ },
+ "79": {
+  "name": "Portal vein and splenic vein",
+  "part": "Portal vein and splenic vein"
+ },
+ "80": {
+  "name": "Small intestine",
+  "part": "Small intestine"
+ },
+ "81": {
+  "name": "Duodenum",
+  "part": "Duodenum"
+ },
+ "82": {
+  "name": "Colon",
+  "part": "Colon"
+ },
+ "83": {
+  "name": "Bowel space",
+  "part": "Bowel space"
+ },
+ "84": {
+  "name": "Carotid artery L",
+  "part": "Carotid artery L"
+ },
+ "85": {
+  "name": "Aorta wall",
+  "part": "Aorta"
+ },
+ "86": {
+  "name": "IVC wall",
+  "part": "Inferior vena cava"
+ },
+ "87": {
+  "name": "Pulmonary artery wall",
+  "part": "Pulmonary artery"
+ },
+ "88": {
+  "name": "Deep muscle of back L",
+  "part": "Deep muscle of back L"
+ },
+ "89": {
+  "name": "Deep muscle of back R",
+  "part": "Deep muscle of back R"
+ },
+ "90": {
+  "name": "Iliopsoas L",
+  "part": "Iliopsoas L"
+ },
+ "91": {
+  "name": "Iliopsoas R",
+  "part": "Iliopsoas R"
+ },
+ "92": {
+  "name": "Psoas major R",
+  "part": "Psoas major R"
+ },
+ "93": {
+  "name": "Psoas major L",
+  "part": "Psoas major L"
+ },
+ "94": {
+  "name": "Rectus abdominis R",
+  "part": "Rectus abdominis R"
+ },
+ "95": {
+  "name": "Rectus abdominis L",
+  "part": "Rectus abdominis L"
+ },
+ "98": {
+  "name": "Muscle (other)",
+  "part": "Muscle (other)"
+ },
+ "99": {
+  "name": "Subcutaneous tissue",
+  "part": "Subcutaneous tissue"
+ },
+ "100": {
+  "name": "Mediastinum",
+  "part": "Mediastinum"
+ },
+ "101": {
+  "name": "Soft tissue (other)",
+  "part": "Soft tissue (other)"
+ },
+ "102": {
+  "name": "heart envelope fill (no root9 tissue/blood)",
+  "part": "heart"
+ },
+ "103": {
+  "name": "Soft tissue (body)",
+  "part": "Soft tissue (body)"
+ },
+ "105": {
+  "name": "Pulmonary vein wall",
+  "part": "Pulmonary vein"
+ },
+ "106": {
+  "name": "SVC wall",
+  "part": "Inferior vena cava"
+ },
+ "230": {
+  "name": "heart: myocardium, ventricular (30)",
+  "part": "heart"
+ },
+ "231": {
+  "name": "heart: myocardium, ventricular (31)",
+  "part": "heart"
+ },
+ "232": {
+  "name": "heart: myocardium, atrial (32)",
+  "part": "heart"
+ },
+ "233": {
+  "name": "heart: myocardium, atrial (33)",
+  "part": "heart"
+ },
+ "234": {
+  "name": "heart: valve block (34)",
+  "part": "heart"
+ },
+ "235": {
+  "name": "heart: valve block (35)",
+  "part": "heart"
+ },
+ "236": {
+  "name": "heart: valve block (36)",
+  "part": "heart"
+ },
+ "237": {
+  "name": "heart: valve block (37)",
+  "part": "heart"
+ },
+ "240": {
+  "name": "heart: aortic root + ascending aortic / pulmonary stub wall (40)",
+  "part": "heart"
+ },
+ "242": {
+  "name": "heart: aorto-mitral curtain (42)",
+  "part": "heart"
+ },
+ "301": {
+  "name": "blood: RV cavity (130)",
+  "part": "heart"
+ },
+ "302": {
+  "name": "blood: LV cavity (131)",
+  "part": "heart"
+ },
+ "303": {
+  "name": "blood: RA cavity (132)",
+  "part": "heart"
+ },
+ "304": {
+  "name": "blood: LA cavity (133)",
+  "part": "heart"
+ },
+ "305": {
+  "name": "blood: aortic root lumen (173+175+176)",
+  "part": "heart"
+ },
+ "306": {
+  "name": "blood: pulmonary root lumen (174+178+177)",
+  "part": "heart"
+ },
+ "307": {
+  "name": "blood: aorta lumen",
+  "part": "left_blood"
+ },
+ "308": {
+  "name": "blood: pulmonary artery lumen",
+  "part": "right_blood"
+ },
+ "309": {
+  "name": "blood: pulmonary vein lumen",
+  "part": "left_blood"
+ },
+ "310": {
+  "name": "blood: IVC lumen",
+  "part": "right_blood"
+ },
+ "311": {
+  "name": "blood: SVC + right brachiocephalic vein lumen",
+  "part": "right_blood"
+ }
+}

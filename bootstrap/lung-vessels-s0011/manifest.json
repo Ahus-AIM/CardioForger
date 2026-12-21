@@ -1,0 +1,1760 @@
+{
+ "format": "lung-vessel-pack-v2",
+ "quantum_mm": 0.0009765625,
+ "radius_quantum_mm": 0.01,
+ "payload": {
+  "file": "lung-vessels.npz.xz",
+  "bytes": 38136,
+  "sha256": "99a87b7fcbaf8cb6402866f0b5b06a0af7bf09c854518e35f1a38066e948f442"
+ },
+ "decoded_sha256": "89a0d3dee586f3f6a522da00fa0d00259bae708eb9be2066ddb5f9e3758a2f8d",
+ "counts": {
+  "stored_nodes": 795,
+  "mesh_tube_nodes": 157,
+  "extracted_nodes": 638
+ },
+ "ct_grid": {
+  "shape": [
+   311,
+   311,
+   223
+  ],
+  "affine": [
+   [
+    1.5,
+    0.0,
+    0.0,
+    -236.544921875
+   ],
+   [
+    0.0,
+    1.5,
+    0.0,
+    -45.544921875
+   ],
+   [
+    0.0,
+    0.0,
+    1.5,
+    251.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "grow_defaults": {
+  "seed": 1,
+  "min_radius_mm": 0.75,
+  "child_ratio": 0.8,
+  "murray_exponent": 2.5,
+  "spacing_mm": [
+   14.0
+  ],
+  "segment_mm": 1.6,
+  "bend": 0.5,
+  "wobble": 0.22,
+  "margin_mm": 6.0,
+  "class_mix_mm": 20.0,
+  "class_seed": 7,
+  "supplied_length_weight": "calibrated"
+ },
+ "tubes": [
+  {
+   "name": "trunk",
+   "vessel": "Pulmonary artery",
+   "first_node": 0,
+   "nodes": 22,
+   "chest_mesh_layer": "Pulmonary artery lumen (exact)",
+   "radius_mm": 11.48476916173927,
+   "end_radius_mm": 11.48476916173927,
+   "heart_ring": [
+    29139,
+    29140,
+    29141,
+    29142,
+    29143,
+    29144,
+    29145,
+    29146,
+    29147,
+    29148,
+    29149,
+    29150,
+    29151,
+    29152,
+    29153,
+    29154,
+    29155,
+    29156,
+    29157,
+    29158,
+    29159,
+    29160,
+    29161,
+    29162,
+    29163,
+    29164,
+    29165,
+    29166,
+    29167,
+    29168,
+    29169,
+    29170,
+    29171,
+    29172,
+    29173,
+    29174
+   ],
+   "valve": [
+    31364,
+    31365,
+    31366,
+    31367,
+    31368,
+    31369,
+    31370,
+    31371,
+    31372,
+    31373,
+    31374,
+    31375,
+    31376,
+    31377,
+    31378,
+    31379,
+    31380,
+    31381,
+    31382,
+    31383,
+    31384,
+    31385,
+    31386,
+    31387,
+    31388,
+    31389,
+    31390,
+    31391,
+    31392,
+    31393,
+    31394,
+    31395,
+    31396,
+    31397,
+    31398,
+    31399
+   ],
+   "source": "chest mesh tube (vessel_paths.json)"
+  },
+  {
+   "name": "left branch",
+   "vessel": "Pulmonary artery",
+   "first_node": 22,
+   "nodes": 29,
+   "chest_mesh_layer": "Pulmonary artery lumen (exact)",
+   "radius_mm": 8.04976916173927,
+   "end_radius_mm": 8.04976916173927,
+   "heart_ring": null,
+   "valve": null,
+   "source": "chest mesh tube (vessel_paths.json)"
+  },
+  {
+   "name": "right branch",
+   "vessel": "Pulmonary artery",
+   "first_node": 51,
+   "nodes": 57,
+   "chest_mesh_layer": "Pulmonary artery lumen (exact)",
+   "radius_mm": 8.04976916173927,
+   "end_radius_mm": 8.04976916173927,
+   "heart_ring": null,
+   "valve": null,
+   "source": "chest mesh tube (vessel_paths.json)"
+  },
+  {
+   "name": "PV right superior",
+   "vessel": "Pulmonary veins",
+   "first_node": 108,
+   "nodes": 39,
+   "chest_mesh_layer": "Pulmonary vein lumen (exact)",
+   "radius_mm": 8.167806921716437,
+   "end_radius_mm": 8.167806921716437,
+   "heart_ring": [
+    18663,
+    18666,
+    18732,
+    18738,
+    19903,
+    19904,
+    19905,
+    19914,
+    19915,
+    19916,
+    19917,
+    19918,
+    19919,
+    19920,
+    19921,
+    19922,
+    19923,
+    19924,
+    19925,
+    19926,
+    19953,
+    20001,
+    20003,
+    20004,
+    20021,
+    21121,
+    21122,
+    21123,
+    21126,
+    21128,
+    21130,
+    21131,
+    21132,
+    21133,
+    21136,
+    21137,
+    21138,
+    21140,
+    21143,
+    21144,
+    21230,
+    21231,
+    21232,
+    21242,
+    22331,
+    22332,
+    22335,
+    22337,
+    22338,
+    22344,
+    22347,
+    22348,
+    22351,
+    22352,
+    22353,
+    22354,
+    22374,
+    22376,
+    22430,
+    22433,
+    22437,
+    22438,
+    23449,
+    23450,
+    23456,
+    23457,
+    23462,
+    23467,
+    23468,
+    23469,
+    23470,
+    23471,
+    23472,
+    23473,
+    23489,
+    23490,
+    23491,
+    23492,
+    23493,
+    23538,
+    23539,
+    24520,
+    24522,
+    24536,
+    24538,
+    24539,
+    24540,
+    24541,
+    24560,
+    24561,
+    25503
+   ],
+   "valve": null,
+   "source": "CT-guided vein from the heart's LA placeholder (connect.py ports, pv_paths.py --ports): collar = plug centroid in the atrial wall -> stub end (the plug half fixed), then a minimal-cost CT path into a lung vessel; ostium radius = stub outer radius - 1.5 mm wall",
+   "collar_nodes": 13,
+   "collar_mm": 13.238331144257351,
+   "anchor_ref_ct": [
+    22.05458355707219,
+    165.49886719477652,
+    439.23212538993164
+   ],
+   "stub_centerline_2mm": null,
+   "supersedes": {
+    "layers": [
+     "Pulmonary vein lumen (exact)",
+     "Pulmonary vein wall (exact, from epicardium openings)",
+     "Blood pool: LA + pulmonary veins"
+    ],
+    "rule": "every chest-mesh vein triangle near a superseded chest-mesh vein centre line (manifest superseded_chest_tubes; lung_vessels.trim_chest_layers)"
+   },
+   "stub_diagnosis": {
+    "length_mm": 17.59948342160191,
+    "median_hu_beyond_collar": 111.20924377441406,
+    "fraction_air_hu_below_-500": 0.0,
+    "fraction_blood_like_hu_80_200": 1.0,
+    "fraction_in_lung_mask": 0.0,
+    "fraction_on_ct_vessel_mask": 1.0,
+    "ct_inscribed_radius_median_mm": 2.2370445728302,
+    "mesh_lumen_radius_mm": 8.167806921716437
+   },
+   "heart_port": {
+    "cap_ct": [
+     22.05458355707219,
+     165.49886719477652,
+     439.23212538993164
+    ],
+    "end_ct": [
+     39.068608821566656,
+     167.80126952557276,
+     443.10042017103723
+    ],
+    "dir": [
+     0.9667343556010941,
+     0.13082215401676117,
+     0.21979592743941428
+    ],
+    "r_out": 9.667806921716437,
+    "r_lumen": 8.167806921716437,
+    "length_mm": 17.599483421601917
+   },
+   "path": {
+    "length_mm": 42.59160540878395,
+    "target_ct": [
+     22.955078125,
+     140.455078125,
+     429.5
+    ],
+    "target_depth_in_lung_mm": 5.408326913195984,
+    "path_cost": 144.53716701177777,
+    "arrival_alignment_cos": 0.970142500145332,
+    "target_ct_radius_tier_mm": 2.5,
+    "median_hu_beyond_collar": -53.85419464111328,
+    "fraction_air_hu_below_-500": 0.15384615384615385,
+    "fraction_blood_like_hu_80_200": 0.15384615384615385,
+    "fraction_on_ct_vessel_mask": 0.11538461538461539,
+    "fraction_in_lung_mask": 0.17456157505512238,
+    "min_bend_radius_mm": 2.061594833536092,
+    "ct_radius_median_mm": 0.0,
+    "end_radius_mm": 8.167806921716437,
+    "target_ct_radius_mm": 5.25,
+    "relax_iterations": 299,
+    "min_bend_over_radius": 1.507088402385925,
+    "max_relative_radius_step": -0.0
+   }
+  },
+  {
+   "name": "PV right inferior",
+   "vessel": "Pulmonary veins",
+   "first_node": 147,
+   "nodes": 21,
+   "chest_mesh_layer": "Pulmonary vein lumen (exact)",
+   "radius_mm": 8.778425145687821,
+   "end_radius_mm": 8.778425145687821,
+   "heart_ring": [
+    17268,
+    17280,
+    17281,
+    17282,
+    18547,
+    18549,
+    18553,
+    18554,
+    18557,
+    18558,
+    18559,
+    18560,
+    18561,
+    18563,
+    18564,
+    18566,
+    18571,
+    18572,
+    18577,
+    18578,
+    19796,
+    19797,
+    19798,
+    19799,
+    19802,
+    19803,
+    19807,
+    19808,
+    19811,
+    19815,
+    19816,
+    19817,
+    19818,
+    19822,
+    19823,
+    19829,
+    19830,
+    19831,
+    19832,
+    19833,
+    19834,
+    19889,
+    21017,
+    21019,
+    21020,
+    21025,
+    21026,
+    21031,
+    21032,
+    21036,
+    21040,
+    21041,
+    21042,
+    21043,
+    21046,
+    21047,
+    21050,
+    21071,
+    21072,
+    22218,
+    22227,
+    22229,
+    22230,
+    22232,
+    22234,
+    22235,
+    22241,
+    22242,
+    22250,
+    22251,
+    22256,
+    22257,
+    22278,
+    22279,
+    22319,
+    23349,
+    23350,
+    23361,
+    23363,
+    23364,
+    23366,
+    23371,
+    23373,
+    23375,
+    23376,
+    23377,
+    23380,
+    23381,
+    23382,
+    23383,
+    23384,
+    23385,
+    23386,
+    23403,
+    23442,
+    24432,
+    24442,
+    24446,
+    24449,
+    24450,
+    24452,
+    24453,
+    24454,
+    24455,
+    24456,
+    24457,
+    24458,
+    24459
+   ],
+   "valve": null,
+   "source": "CT-guided vein from the heart's LA placeholder (connect.py ports, pv_paths.py --ports): collar = plug centroid in the atrial wall -> stub end (the plug half fixed), then a minimal-cost CT path into a lung vessel; ostium radius = stub outer radius - 1.5 mm wall",
+   "collar_nodes": 10,
+   "collar_mm": 12.725044090853448,
+   "anchor_ref_ct": [
+    14.07942301901537,
+    152.1215326800322,
+    418.20373550338735
+   ],
+   "stub_centerline_2mm": null,
+   "supersedes": {
+    "layers": [
+     "Pulmonary vein lumen (exact)",
+     "Pulmonary vein wall (exact, from epicardium openings)",
+     "Blood pool: LA + pulmonary veins"
+    ],
+    "rule": "every chest-mesh vein triangle near a superseded chest-mesh vein centre line (manifest superseded_chest_tubes; lung_vessels.trim_chest_layers)"
+   },
+   "stub_diagnosis": {
+    "length_mm": 13.10383271626613,
+    "median_hu_beyond_collar": -656.8372192382812,
+    "fraction_air_hu_below_-500": 1.0,
+    "fraction_blood_like_hu_80_200": 0.0,
+    "fraction_in_lung_mask": 1.0,
+    "fraction_on_ct_vessel_mask": 0.0,
+    "ct_inscribed_radius_median_mm": 0.0,
+    "mesh_lumen_radius_mm": 8.778425145687821
+   },
+   "heart_port": {
+    "cap_ct": [
+     14.07942301901537,
+     152.1215326800322,
+     418.20373550338735
+    ],
+    "end_ct": [
+     14.541459923033582,
+     147.47236219705988,
+     405.96109822314946
+    ],
+    "dir": [
+     0.03525967661695442,
+     -0.35479470652896766,
+     -0.9342791185849609
+    ],
+    "r_out": 10.278425145687821,
+    "r_lumen": 8.778425145687821,
+    "length_mm": 13.10383271626612
+   },
+   "path": {
+    "length_mm": 25.81747333816308,
+    "target_ct": [
+     15.455078125,
+     135.955078125,
+     399.5
+    ],
+    "target_depth_in_lung_mm": 10.062305898749054,
+    "path_cost": 56.17677257454387,
+    "arrival_alignment_cos": 0.8728715609439694,
+    "target_ct_radius_tier_mm": 2.5,
+    "median_hu_beyond_collar": -726.88623046875,
+    "fraction_air_hu_below_-500": 0.8181818181818182,
+    "fraction_blood_like_hu_80_200": 0.0,
+    "fraction_on_ct_vessel_mask": 0.0,
+    "fraction_in_lung_mask": 1.0,
+    "min_bend_radius_mm": 13.195670445905451,
+    "ct_radius_median_mm": 0.0,
+    "end_radius_mm": 8.778425145687821,
+    "target_ct_radius_mm": 2.6041018962860107,
+    "relax_iterations": 28,
+    "min_bend_over_radius": 1.5031933663394612,
+    "max_relative_radius_step": -0.0
+   }
+  },
+  {
+   "name": "PV left superior",
+   "vessel": "Pulmonary veins",
+   "first_node": 168,
+   "nodes": 39,
+   "chest_mesh_layer": "Pulmonary vein lumen (exact)",
+   "radius_mm": 7.156732437848836,
+   "end_radius_mm": 7.156732437848836,
+   "heart_ring": [
+    12955,
+    12962,
+    12971,
+    12985,
+    13104,
+    14337,
+    14342,
+    14343,
+    14344,
+    14345,
+    14346,
+    14347,
+    14348,
+    14349,
+    14350,
+    14351,
+    14352,
+    14353,
+    14354,
+    14355,
+    14356,
+    14357,
+    14364,
+    14365,
+    14366,
+    14367,
+    14368,
+    14373,
+    14374,
+    14379,
+    14380,
+    14381,
+    14479,
+    15704,
+    15706,
+    15707,
+    15708,
+    15711,
+    15712,
+    15713,
+    15714,
+    15715,
+    15716,
+    15717,
+    15727,
+    15728,
+    15730,
+    15736,
+    15740,
+    15741,
+    15743,
+    15744,
+    15745,
+    15746,
+    15748,
+    17071,
+    17072,
+    17073,
+    17075,
+    17076,
+    17077,
+    17078,
+    17081,
+    17082,
+    17083,
+    17084,
+    17088,
+    17089,
+    17090,
+    17091,
+    17092,
+    17093,
+    17098,
+    17099,
+    17100,
+    17101,
+    17102,
+    17103,
+    17104,
+    17105,
+    17106,
+    18349,
+    18350,
+    18351,
+    18352,
+    18356,
+    18357,
+    18358,
+    18359,
+    18362,
+    18363,
+    18364,
+    18365,
+    18367,
+    18368,
+    18372,
+    18373
+   ],
+   "valve": null,
+   "source": "CT-guided vein from the heart's LA placeholder (connect.py ports, pv_paths.py --ports): collar = plug centroid in the atrial wall -> stub end (the plug half fixed), then a minimal-cost CT path into a lung vessel; ostium radius = stub outer radius - 1.5 mm wall",
+   "collar_nodes": 13,
+   "collar_mm": 16.939845467029453,
+   "anchor_ref_ct": [
+    -27.36684434093192,
+    156.9815754908248,
+    449.03721775052213
+   ],
+   "stub_centerline_2mm": null,
+   "supersedes": {
+    "layers": [
+     "Pulmonary vein lumen (exact)",
+     "Pulmonary vein wall (exact, from epicardium openings)",
+     "Blood pool: LA + pulmonary veins"
+    ],
+    "rule": "every chest-mesh vein triangle near a superseded chest-mesh vein centre line (manifest superseded_chest_tubes; lung_vessels.trim_chest_layers)"
+   },
+   "stub_diagnosis": {
+    "length_mm": 18.013284776222086,
+    "median_hu_beyond_collar": -882.0183715820312,
+    "fraction_air_hu_below_-500": 1.0,
+    "fraction_blood_like_hu_80_200": 0.0,
+    "fraction_in_lung_mask": 1.0,
+    "fraction_on_ct_vessel_mask": 0.0,
+    "ct_inscribed_radius_median_mm": 0.0,
+    "mesh_lumen_radius_mm": 7.156732437848836
+   },
+   "heart_port": {
+    "cap_ct": [
+     -27.36684434093192,
+     156.9815754908248,
+     449.03721775052213
+    ],
+    "end_ct": [
+     -37.18157863875388,
+     149.42132633854976,
+     462.11361067242365
+    ],
+    "dir": [
+     -0.5448608857157254,
+     -0.4197040820813946,
+     0.725930505421345
+    ],
+    "r_out": 8.656732437848836,
+    "r_lumen": 7.156732437848836,
+    "length_mm": 18.013284776222083
+   },
+   "path": {
+    "length_mm": 52.03499485920164,
+    "target_ct": [
+     -61.044921875,
+     158.455078125,
+     483.5
+    ],
+    "target_depth_in_lung_mm": 8.874119674649425,
+    "path_cost": 214.62870422960458,
+    "arrival_alignment_cos": 0.39999999999999997,
+    "target_ct_radius_tier_mm": 2.5,
+    "median_hu_beyond_collar": 93.77820587158203,
+    "fraction_air_hu_below_-500": 0.11538461538461539,
+    "fraction_blood_like_hu_80_200": 0.5384615384615384,
+    "fraction_on_ct_vessel_mask": 0.5769230769230769,
+    "fraction_in_lung_mask": 0.3200834095478058,
+    "min_bend_radius_mm": 10.777846895596378,
+    "ct_radius_median_mm": 0.4537513256072998,
+    "end_radius_mm": 7.156732437848836,
+    "target_ct_radius_mm": 6.123863697052002,
+    "relax_iterations": 50,
+    "min_bend_over_radius": 1.50597315034401,
+    "max_relative_radius_step": -0.0
+   }
+  },
+  {
+   "name": "PV left inferior",
+   "vessel": "Pulmonary veins",
+   "first_node": 207,
+   "nodes": 48,
+   "chest_mesh_layer": "Pulmonary vein lumen (exact)",
+   "radius_mm": 7.438447891443163,
+   "end_radius_mm": 7.438447891443163,
+   "heart_ring": [
+    11453,
+    11454,
+    11458,
+    11461,
+    11473,
+    12774,
+    12780,
+    12781,
+    12786,
+    12788,
+    12792,
+    12795,
+    12797,
+    12806,
+    12814,
+    12815,
+    12816,
+    12817,
+    12819,
+    12820,
+    14162,
+    14163,
+    14167,
+    14168,
+    14171,
+    14174,
+    14176,
+    14177,
+    14184,
+    14185,
+    14194,
+    14195,
+    14197,
+    14198,
+    14199,
+    14200,
+    14204,
+    14205,
+    14207,
+    15505,
+    15509,
+    15510,
+    15517,
+    15518,
+    15519,
+    15520,
+    15525,
+    15535,
+    15536,
+    15537,
+    15538,
+    15539,
+    15541,
+    15544,
+    15545,
+    15546,
+    15547,
+    15551,
+    15553,
+    16859,
+    16860,
+    16872,
+    16873,
+    16874,
+    16882,
+    16883,
+    16889,
+    16890,
+    16891,
+    16892,
+    16893,
+    16894,
+    16895,
+    16896,
+    16897,
+    16903,
+    16904,
+    16913,
+    16914,
+    16916,
+    16917,
+    18169,
+    18170,
+    18171,
+    18172,
+    18175,
+    18176,
+    18185,
+    18186,
+    18190,
+    18191,
+    18192,
+    19405
+   ],
+   "valve": null,
+   "source": "CT-guided vein from the heart's LA placeholder (connect.py ports, pv_paths.py --ports): collar = plug centroid in the atrial wall -> stub end (the plug half fixed), then a minimal-cost CT path into a lung vessel; ostium radius = stub outer radius - 1.5 mm wall",
+   "collar_nodes": 13,
+   "collar_mm": 15.565062933535835,
+   "anchor_ref_ct": [
+    -21.437191603038826,
+    149.29914680278807,
+    430.67184311507555
+   ],
+   "stub_centerline_2mm": null,
+   "supersedes": {
+    "layers": [
+     "Pulmonary vein lumen (exact)",
+     "Pulmonary vein wall (exact, from epicardium openings)",
+     "Blood pool: LA + pulmonary veins"
+    ],
+    "rule": "every chest-mesh vein triangle near a superseded chest-mesh vein centre line (manifest superseded_chest_tubes; lung_vessels.trim_chest_layers)"
+   },
+   "stub_diagnosis": {
+    "length_mm": 17.153974402920174,
+    "median_hu_beyond_collar": -832.8839721679688,
+    "fraction_air_hu_below_-500": 1.0,
+    "fraction_blood_like_hu_80_200": 0.0,
+    "fraction_in_lung_mask": 1.0,
+    "fraction_on_ct_vessel_mask": 0.0,
+    "ct_inscribed_radius_median_mm": 0.0,
+    "mesh_lumen_radius_mm": 7.438447891443163
+   },
+   "heart_port": {
+    "cap_ct": [
+     -21.437191603038826,
+     149.29914680278807,
+     430.67184311507555
+    ],
+    "end_ct": [
+     -32.91862857761379,
+     138.96228642776404,
+     438.1273619033398
+    ],
+    "dir": [
+     -0.669316433900032,
+     -0.6025927363669352,
+     0.4346234063981753
+    ],
+    "r_out": 8.938447891443163,
+    "r_lumen": 7.438447891443163,
+    "length_mm": 17.153974402920174
+   },
+   "path": {
+    "length_mm": 60.52870936588169,
+    "target_ct": [
+     -64.044921875,
+     131.455078125,
+     416.0
+    ],
+    "target_depth_in_lung_mm": 12.459935794377111,
+    "path_cost": 409.0058819929939,
+    "arrival_alignment_cos": 1.0,
+    "target_ct_radius_tier_mm": 2.5,
+    "median_hu_beyond_collar": -43.7873420715332,
+    "fraction_air_hu_below_-500": 0.2857142857142857,
+    "fraction_blood_like_hu_80_200": 0.34285714285714286,
+    "fraction_on_ct_vessel_mask": 0.45714285714285713,
+    "fraction_in_lung_mask": 0.5969101786613464,
+    "min_bend_radius_mm": 9.684739084676998,
+    "ct_radius_median_mm": 0.28390443325042725,
+    "end_radius_mm": 7.438447891443163,
+    "target_ct_radius_mm": 7.438447952270508,
+    "relax_iterations": 101,
+    "min_bend_over_radius": 1.5069154197730579,
+    "max_relative_radius_step": -0.0
+   }
+  }
+ ],
+ "superseded_chest_tubes": [
+  {
+   "name": "PV left 1",
+   "radius_mm": 7.3715494255957275,
+   "centerline_2mm": [
+    [
+     -23.679,
+     148.43,
+     430.84
+    ],
+    [
+     -24.584,
+     146.652,
+     430.82
+    ],
+    [
+     -25.945,
+     145.197,
+     430.814
+    ],
+    [
+     -27.705,
+     144.265,
+     430.823
+    ],
+    [
+     -29.659,
+     143.863,
+     430.842
+    ],
+    [
+     -31.657,
+     143.841,
+     430.866
+    ],
+    [
+     -33.646,
+     144.046,
+     430.889
+    ],
+    [
+     -35.619,
+     144.37,
+     430.911
+    ],
+    [
+     -37.584,
+     144.741,
+     430.932
+    ],
+    [
+     -39.549,
+     145.116,
+     430.952
+    ],
+    [
+     -41.518,
+     145.465,
+     430.968
+    ],
+    [
+     -43.495,
+     145.769,
+     430.978
+    ],
+    [
+     -45.481,
+     146.0,
+     430.981
+    ],
+    [
+     -47.472,
+     146.19,
+     430.982
+    ],
+    [
+     -49.458,
+     146.429,
+     430.983
+    ],
+    [
+     -51.441,
+     146.689,
+     430.984
+    ],
+    [
+     -53.424,
+     146.949,
+     430.985
+    ],
+    [
+     -55.406,
+     147.212,
+     430.986
+    ],
+    [
+     -57.388,
+     147.478,
+     430.986
+    ],
+    [
+     -59.371,
+     147.745,
+     430.987
+    ],
+    [
+     -61.354,
+     148.003,
+     430.988
+    ],
+    [
+     -63.339,
+     148.245,
+     430.988
+    ],
+    [
+     -65.326,
+     148.476,
+     430.989
+    ],
+    [
+     -67.312,
+     148.711,
+     430.99
+    ],
+    [
+     -69.296,
+     148.961,
+     430.99
+    ],
+    [
+     -71.278,
+     149.228,
+     430.991
+    ],
+    [
+     -73.259,
+     149.505,
+     430.992
+    ],
+    [
+     -75.239,
+     149.788,
+     430.992
+    ],
+    [
+     -77.219,
+     150.07,
+     430.992
+    ],
+    [
+     -79.2,
+     150.349,
+     430.993
+    ],
+    [
+     -81.181,
+     150.619,
+     430.993
+    ],
+    [
+     -83.164,
+     150.882,
+     430.993
+    ],
+    [
+     -85.147,
+     151.14,
+     430.993
+    ],
+    [
+     -87.131,
+     151.394,
+     430.994
+    ]
+   ]
+  },
+  {
+   "name": "PV left 2",
+   "radius_mm": 6.621148600393074,
+   "centerline_2mm": [
+    [
+     -29.141,
+     156.792,
+     450.216
+    ],
+    [
+     -30.102,
+     155.992,
+     451.774
+    ],
+    [
+     -30.836,
+     155.436,
+     453.546
+    ],
+    [
+     -31.428,
+     155.189,
+     455.438
+    ],
+    [
+     -32.033,
+     155.256,
+     457.34
+    ],
+    [
+     -32.764,
+     155.591,
+     459.169
+    ],
+    [
+     -33.665,
+     156.12,
+     460.872
+    ],
+    [
+     -34.735,
+     156.768,
+     462.431
+    ],
+    [
+     -35.948,
+     157.479,
+     463.852
+    ],
+    [
+     -37.301,
+     158.275,
+     465.074
+    ],
+    [
+     -39.08,
+     158.541,
+     465.917
+    ],
+    [
+     -41.026,
+     158.313,
+     466.286
+    ],
+    [
+     -42.97,
+     157.862,
+     466.261
+    ],
+    [
+     -44.852,
+     157.306,
+     465.884
+    ],
+    [
+     -46.643,
+     156.704,
+     465.232
+    ],
+    [
+     -48.37,
+     156.089,
+     464.437
+    ],
+    [
+     -49.992,
+     155.467,
+     463.446
+    ],
+    [
+     -51.558,
+     154.848,
+     462.37
+    ],
+    [
+     -53.05,
+     154.229,
+     461.192
+    ],
+    [
+     -54.552,
+     153.602,
+     460.032
+    ],
+    [
+     -56.173,
+     152.956,
+     459.056
+    ],
+    [
+     -57.916,
+     152.326,
+     458.308
+    ],
+    [
+     -59.724,
+     151.724,
+     457.703
+    ],
+    [
+     -61.606,
+     151.196,
+     457.29
+    ],
+    [
+     -63.54,
+     150.761,
+     457.027
+    ],
+    [
+     -65.494,
+     150.399,
+     456.834
+    ],
+    [
+     -67.479,
+     150.229,
+     456.66
+    ],
+    [
+     -69.466,
+     150.127,
+     456.456
+    ],
+    [
+     -71.442,
+     150.107,
+     456.154
+    ],
+    [
+     -73.416,
+     150.225,
+     455.855
+    ],
+    [
+     -75.369,
+     150.555,
+     455.59
+    ],
+    [
+     -77.266,
+     151.117,
+     455.31
+    ],
+    [
+     -79.061,
+     151.916,
+     454.945
+    ],
+    [
+     -80.715,
+     152.921,
+     454.448
+    ],
+    [
+     -82.303,
+     153.988,
+     453.866
+    ],
+    [
+     -83.947,
+     154.952,
+     453.262
+    ],
+    [
+     -85.721,
+     155.676,
+     452.694
+    ],
+    [
+     -87.58,
+     156.19,
+     452.17
+    ],
+    [
+     -89.479,
+     156.578,
+     451.676
+    ]
+   ]
+  },
+  {
+   "name": "PV right 3",
+   "radius_mm": 8.821565697543992,
+   "centerline_2mm": [
+    [
+     15.904,
+     151.199,
+     417.091
+    ],
+    [
+     17.021,
+     149.569,
+     416.908
+    ],
+    [
+     18.257,
+     148.178,
+     417.591
+    ],
+    [
+     19.624,
+     147.431,
+     418.824
+    ],
+    [
+     21.062,
+     147.294,
+     420.2
+    ],
+    [
+     22.522,
+     147.524,
+     421.544
+    ],
+    [
+     23.996,
+     147.972,
+     422.817
+    ],
+    [
+     25.505,
+     148.526,
+     424.007
+    ],
+    [
+     27.011,
+     149.052,
+     425.212
+    ],
+    [
+     28.529,
+     149.531,
+     426.424
+    ],
+    [
+     30.124,
+     149.996,
+     427.534
+    ],
+    [
+     31.894,
+     150.66,
+     428.133
+    ],
+    [
+     33.624,
+     151.596,
+     427.853
+    ],
+    [
+     35.145,
+     152.604,
+     427.038
+    ],
+    [
+     36.489,
+     153.634,
+     425.977
+    ],
+    [
+     37.713,
+     154.686,
+     424.798
+    ],
+    [
+     38.851,
+     155.767,
+     423.559
+    ],
+    [
+     39.928,
+     156.94,
+     422.349
+    ],
+    [
+     41.052,
+     158.171,
+     421.248
+    ],
+    [
+     42.276,
+     159.446,
+     420.314
+    ],
+    [
+     43.587,
+     160.732,
+     419.525
+    ],
+    [
+     45.016,
+     162.004,
+     418.945
+    ],
+    [
+     46.524,
+     163.244,
+     418.517
+    ],
+    [
+     48.096,
+     164.445,
+     418.222
+    ],
+    [
+     49.732,
+     165.584,
+     418.063
+    ],
+    [
+     51.396,
+     166.69,
+     417.978
+    ],
+    [
+     53.064,
+     167.792,
+     417.914
+    ],
+    [
+     54.725,
+     168.904,
+     417.854
+    ],
+    [
+     56.384,
+     170.02,
+     417.803
+    ],
+    [
+     58.043,
+     171.136,
+     417.761
+    ],
+    [
+     59.703,
+     172.251,
+     417.729
+    ],
+    [
+     61.363,
+     173.366,
+     417.705
+    ],
+    [
+     63.025,
+     174.478,
+     417.69
+    ]
+   ]
+  },
+  {
+   "name": "PV left 4",
+   "radius_mm": 7.175774000868676,
+   "centerline_2mm": [
+    [
+     -40.253,
+     155.938,
+     409.847
+    ],
+    [
+     -41.156,
+     154.167,
+     409.674
+    ],
+    [
+     -42.453,
+     152.663,
+     409.483
+    ],
+    [
+     -44.077,
+     151.515,
+     409.312
+    ],
+    [
+     -45.93,
+     150.785,
+     409.202
+    ],
+    [
+     -47.905,
+     150.498,
+     409.188
+    ],
+    [
+     -49.892,
+     150.653,
+     409.299
+    ],
+    [
+     -51.791,
+     151.218,
+     409.546
+    ],
+    [
+     -53.602,
+     152.018,
+     409.825
+    ],
+    [
+     -55.388,
+     152.898,
+     410.013
+    ],
+    [
+     -57.177,
+     153.789,
+     410.064
+    ],
+    [
+     -58.972,
+     154.671,
+     410.034
+    ],
+    [
+     -60.778,
+     155.529,
+     409.994
+    ],
+    [
+     -62.6,
+     156.354,
+     409.983
+    ],
+    [
+     -64.442,
+     157.134,
+     409.992
+    ],
+    [
+     -66.306,
+     157.857,
+     410.003
+    ],
+    [
+     -68.192,
+     158.522,
+     410.006
+    ],
+    [
+     -70.093,
+     159.145,
+     410.003
+    ],
+    [
+     -72.0,
+     159.747,
+     410.0
+    ],
+    [
+     -73.91,
+     160.341,
+     409.999
+    ],
+    [
+     -75.822,
+     160.928,
+     410.0
+    ],
+    [
+     -77.736,
+     161.508,
+     410.001
+    ],
+    [
+     -79.651,
+     162.085,
+     410.001
+    ],
+    [
+     -81.566,
+     162.662,
+     410.001
+    ],
+    [
+     -83.479,
+     163.243,
+     410.0
+    ],
+    [
+     -85.391,
+     163.832,
+     410.0
+    ],
+    [
+     -87.3,
+     164.427,
+     410.0
+    ],
+    [
+     -89.209,
+     165.025,
+     410.0
+    ]
+   ]
+  }
+ ],
+ "great_vessels": {
+  "source": "lung_vessels/connect.py",
+  "fit": "FIT_DIR",
+  "ports": "ports.json"
+ },
+ "radius_law": {
+  "exponent": 2.5,
+  "scale": 3.29720267215807,
+  "note": "radius = max(min_radius, scale * supplied_length_mm^(1/exponent)); scale is the mean over the six roots of r_tube_end / supplied_length^(1/exponent)"
+ },
+ "junctions": [
+  {
+   "tube": "left branch",
+   "extracted_child": true,
+   "gap_mm": 1.9509797341704014,
+   "turn_deg": 46.49605326846836,
+   "children": 1,
+   "max_child_turn_deg": 46.49605326846836,
+   "radius_ratio": 1.0,
+   "max_relative_radius_step": 0.18792778849166458
+  },
+  {
+   "tube": "right branch",
+   "extracted_child": true,
+   "gap_mm": 1.4857127722447343,
+   "turn_deg": 25.929061147307504,
+   "children": 1,
+   "max_child_turn_deg": 25.929061147307504,
+   "radius_ratio": 1.0,
+   "max_relative_radius_step": 0.23260834745463524
+  },
+  {
+   "tube": "PV right superior",
+   "extracted_child": true,
+   "gap_mm": 0.9866280418619173,
+   "turn_deg": 66.78125861787834,
+   "children": 1,
+   "max_child_turn_deg": 66.78125861787834,
+   "radius_ratio": 1.0,
+   "max_relative_radius_step": 0.0
+  },
+  {
+   "tube": "PV right inferior",
+   "extracted_child": true,
+   "gap_mm": 2.293779058686464,
+   "turn_deg": 86.11692615790355,
+   "children": 1,
+   "max_child_turn_deg": 86.11692615790355,
+   "radius_ratio": 1.0,
+   "max_relative_radius_step": 0.014372819806117347
+  },
+  {
+   "tube": "PV left superior",
+   "extracted_child": true,
+   "gap_mm": 3.6976054003882033,
+   "turn_deg": 51.54605712550824,
+   "children": 1,
+   "max_child_turn_deg": 51.54605712550824,
+   "radius_ratio": 0.9365790787220313,
+   "max_relative_radius_step": 0.24071633975296894
+  },
+  {
+   "tube": "PV left inferior",
+   "extracted_child": true,
+   "gap_mm": 1.415186089282918,
+   "turn_deg": 105.7870817374943,
+   "children": 1,
+   "max_child_turn_deg": 105.7870817374943,
+   "radius_ratio": 0.9882028720077326,
+   "max_relative_radius_step": 0.21620475954188062
+  }
+ ],
+ "extraction": {
+  "cut_radius_mm": 3.0,
+  "radius": "Murray (exponent 2.5): r_end * (vessel length supplied / root length)^(1/2.5), floor 1.4 mm, anchored at the mesh tube end radius",
+  "full_tracked_nodes": 32139,
+  "full_tracked_length_mm": 97874.35063577098,
+  "skeleton_voxels": 34785,
+  "connected_fraction": 0.9239327296248383,
+  "root_snap_distance_mm": [
+   13.162446581088183,
+   10.5,
+   0.0,
+   0.0,
+   0.0,
+   0.31386371501412297
+  ],
+  "roots_unique": true,
+  "roots_without_thick_branch": [],
+  "vein_root_backward_edges_blocked": {
+   "PV right superior": {
+    "neighbours": 16,
+    "blocked_backward": 8
+   },
+   "PV right inferior": {
+    "neighbours": 6,
+    "blocked_backward": 2
+   },
+   "PV left superior": {
+    "neighbours": 18,
+    "blocked_backward": 11
+   },
+   "PV left inferior": {
+    "neighbours": 8,
+    "blocked_backward": 4
+   }
+  },
+  "class_balance_units": {
+   "vein_end_taper": {
+    "PV right inferior": {
+     "from_node": 166,
+     "to_radius_mm": 4.880530973298473,
+     "length_mm": 1.1132229295129215
+    }
+   },
+   "units": 20,
+   "moved": 7,
+   "no_partner_within_reach": 10
+  },
+  "kink_relaxation": {
+   "iterations": 1592,
+   "remaining_tight_bends": 0,
+   "hook_nodes_removed": 104
+  },
+  "class_balance": {
+   "root_start_cost_offsets": {
+    "left branch": 25.0,
+    "right branch": 0.0,
+    "PV right superior": 200.0,
+    "PV right inferior": 100.0,
+    "PV left superior": 100.0,
+    "PV left inferior": 100.0
+   },
+   "objective_before_after": [
+    0.17842192722399872,
+    0.15840391782915786
+   ],
+   "thick_vein_fraction_per_lobe_label": {
+    "13": 0.4990583804143126,
+    "14": 1.0,
+    "15": 0.0,
+    "16": null,
+    "17": 0.9153225806451613
+   },
+   "note": "thick = Hessian radius >= 3.15 mm; lobe labels 13-17 = L upper, L lower, R upper, R middle, R lower"
+  },
+  "vein_end_children_reattached_as_tributaries": {
+   "PV right superior": 0,
+   "PV right inferior": 1,
+   "PV left superior": 0,
+   "PV left inferior": 0
+  },
+  "prune_turn_deg": 100.0,
+  "seconds": 3.28251314163208,
+  "radius_calibrated": "anchored at the mesh tube radii (not independently validated)"
+ },
+ "chest_mesh": {
+  "chest_mesh_decoded_sha256": "b13f0ae77db5bc759127e96b613caaa66f6fc14bbebe2318e289366aae9adadc",
+  "heart_case_fingerprint": "72a4020a794da62a877d586511436f7bac128b1c0c57fd06f859ad43e02b8056",
+  "heart_nodes": 35039,
+  "chest_mesh_format": "chest-mesh-pack-v1"
+ },
+ "artery_vein_labels": "SYNTHETIC: the mesh PA and pulmonary-vein tubes carry their true class; the stored CT branches take the class of the tube that reaches them first in the tracking forest (one class per vessel, consistent along it); grown branches take a class from a random two-colour Voronoi field (lung_vessels.class_field, 20 mm cells, 50/50) and attach only to vessels of that class, so thin arteries and veins interleave through the whole lung. Real artery/vein connectivity is not known.",
+ "source": "CADS s0011 CT (TotalSegmentator labels, CC BY 4.0) via chest_fit inputs; see README",
+ "heart_case_fingerprint": "72a4020a794da62a877d586511436f7bac128b1c0c57fd06f859ad43e02b8056",
+ "heart_nodes": 35039
+}

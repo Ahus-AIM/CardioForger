@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "modality": "ct",
+  "kvp": 120,
+  "roles": {
+    "myocardium": {
+      "hu": 40,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: unenhanced myocardium typically 30-50 HU at 120 kVp; no myocardial perfusion enhancement modelled."
+    },
+    "blood": {
+      "hu": 45,
+      "provenance": "ASSUMED carrier blood HU plus uniform fixed 4 mg I/ml additive iodine in every blood-role part. No chamber phase/bolus/perfusion transport; not fitted to an image. NIST elemental iodine spectral attenuation.",
+      "iodine_mg_ml": 4.0
+    },
+    "valve": {
+      "hu": 60,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: valve tissue/annulus treated as soft tissue (roughly 50-100 HU unenhanced); calcification not modelled."
+    },
+    "fat": {
+      "hu": -100,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: adipose tissue typically -120 to -80 HU."
+    },
+    "muscle": {
+      "hu": 55,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: skeletal muscle typically 40-60 HU."
+    },
+    "skin": {
+      "hu": 40,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: skin typically 30-60 HU."
+    },
+    "vessel_wall": {
+      "hu": 45,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: vessel wall about soft tissue, 40-50 HU."
+    },
+    "connective": {
+      "hu": 40,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: connective tissue about 30-60 HU."
+    },
+    "rib": {
+      "hu": 700,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: cancellous bone about 300-800 HU; cortical bone exceeds 1000 HU and is not resolved."
+    },
+    "lung": {
+      "hu": -800,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: aerated lung parenchyma typically -700 to -900 HU."
+    },
+    "pericardial_surface": {
+      "hu": 40,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: thin fibrous layer treated as soft tissue."
+    },
+    "serous_fluid": {
+      "hu": 10,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: serous fluid typically 0-20 HU."
+    },
+    "closure_unknown": {
+      "hu": 45,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: unresolved closure region treated as soft tissue; identity unknown."
+    },
+    "vessel_unknown": {
+      "hu": 45,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: unresolved vessel region treated as soft tissue; identity unknown."
+    },
+    "surround_unknown": {
+      "hu": 0,
+      "provenance": "PLACEHOLDER: the mesh has no chest wall; neutral water-equivalent 0 HU synthetic surround, not anatomy."
+    },
+    "air": {
+      "hu": -1000,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: air outside the body is -1000 HU by definition of the HU scale (ambient air at the scan table)."
+    },
+    "bone": {
+      "hu": 700,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: one role for cortical (above 1000 HU) and cancellous (about 300-800 HU) bone of the sternum and spine, set to about 700 HU; the shell and core are not resolved separately."
+    },
+    "liver": {
+      "hu": 55,
+      "provenance": "ASSUMED textbook prior, not a measurement of this subject: unenhanced liver parenchyma about 50-65 HU (non-contrast; no portal-venous enhancement is modelled)."
+    }
+  }
+}

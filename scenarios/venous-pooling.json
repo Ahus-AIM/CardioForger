@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "venous-pooling",
+  "title": "Venous pooling",
+  "description": "At fixed total blood volume initial systemic venous pressure falls by 0.1*baseline unstressed volume / venous compliance.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/venous-unstressed-volume-up"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "At fixed total blood volume initial systemic venous pressure falls by 0.1*baseline unstressed volume / venous compliance."
+  }
+}

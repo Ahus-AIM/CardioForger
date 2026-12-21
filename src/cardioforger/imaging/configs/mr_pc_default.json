@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "sequence": "pc",
+  "field_t": 1.5,
+  "tr_ms": 3.0,
+  "te_ms": 1.5,
+  "flip_deg": 60.0,
+  "matrix": [
+    160,
+    160
+  ],
+  "fov_m": [
+    0.24,
+    0.24
+  ],
+  "slice_thickness_m": 0.008,
+  "slice_subsamples": 8,
+  "plane": null,
+  "phases": 25,
+  "start_time_s": 20.8,
+  "phase_duration_s": 0.032,
+  "views_per_segment": 160,
+  "noise_relative": 0.03,
+  "provenance": "Phase-contrast variant of the illustrative 1.5 T cine default (same timing, matrix and slab as mr_bssfp_cine_default.json; plane null). venc_m_s = 1.5 is an ASSUMED velocity-encoding range typical of aortic flow (speeds above it alias); direction through_plane encodes the slice-normal velocity. Eulerian blood (no flow block): the voxel velocity of the saved left-heart field sets the phase pi v / venc, magnitude uses the bSSFP steady-state stand-in. Add blood_model = lagrangian plus a lagrangian block to encode the velocity of advected particles at the readout instant instead. Instantaneous-velocity encoding: no gradient waveforms, acceleration or displacement during the encoding. Full-effects default: eight analytic Biot-Savart receive loops, independent complex Gaussian channel noise, prescribed B0, tissue susceptibility, chemical shift and bounded B1/cosine slice excitation. All field/coil coefficients are illustrative priors, not scanner calibration. The *_reference.json preset retains the prior acquisition unchanged.",
+  "pc": {
+    "venc_m_s": 1.5,
+    "direction": "through_plane"
+  },
+  "coils": {
+    "count": 8,
+    "geometry": "loop",
+    "ring_radius_m": 0.18,
+    "loop_radius_m": 0.08
+  },
+  "off_resonance": {
+    "offset_hz": 12.0,
+    "linear_hz_per_m": [
+      80.0,
+      -40.0,
+      20.0
+    ]
+  },
+  "chemical_shift": {
+    "enabled": true
+  },
+  "susceptibility": {
+    "role_ppm": {
+      "lung": 6.0,
+      "air": 9.0,
+      "fat": 0.4
+    },
+    "b0_axis": [
+      0,
+      0,
+      1
+    ],
+    "coarse_factor": 2,
+    "padding_factor": 2
+  },
+  "excitation": {
+    "b1_scale": 0.9,
+    "linear_per_m": [
+      0.3,
+      -0.2,
+      0.1
+    ],
+    "minimum": 0.5,
+    "maximum": 1.5,
+    "slice_profile": "cosine"
+  }
+}

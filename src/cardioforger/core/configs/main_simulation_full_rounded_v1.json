@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "name": "main-full-unified-ias-rounded-av-v1",
+  "description": "Default accepted experimental unified IAS/root5 and zero-reach rounded AV. Recorded whole-model limitations remain.",
+  "fidelity": "full",
+  "electrical": "fine",
+  "seed_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped",
+    "purkinje-solver": "conditional_fused_scalar",
+    "purkinje-iterations": 32
+  },
+  "run_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped",
+    "shell-valves": "both",
+    "shell-valve-candidate": "shell-img-ch4-root5",
+    "shell-mitral-modulus-factor": 0.1,
+    "export-every": 1,
+    "shell-valve-frame-every-ms": 1,
+    "checkpoint-every": 100,
+    "passive-valve-trial-recovery": "substep",
+    "mechanical-vector-backend": "fused_reduce",
+    "preconditioner": "amg",
+    "preconditioner-reuse": 8,
+    "metrics-write-every": 10,
+    "coarse-joint-linear-tolerance": 0.001,
+    "electrical-solver": "conditional_fused_scalar",
+    "electrical-iterations": 32,
+    "purkinje-solver": "conditional_fused_scalar",
+    "purkinje-iterations": 32,
+    "electrical-timestep-us": 10,
+    "shell-valve-placement": "@main-model/placement",
+    "voltage-frames-every-ms": 1,
+    "shell-aortic-geometry": "@main-model/geometry",
+    "shell-aortic-graph-dtype": "float32",
+    "shell-aortic-steps-per-replay": 25,
+    "shell-aortic-wall-candidates": 128
+  },
+  "run_flags": [
+    "allow-newmark-policy-change",
+    "allow-activation-sequence-change",
+    "inexact-newton",
+    "coarse-joint-newton",
+    "newton-exit-when-converged",
+    "shell-valves-replace-reduced-gates"
+  ],
+  "replay": {
+    "options": {
+      "spacing-mm": 1.5,
+      "source-motion": "linear",
+      "leaflet-domain-policy": "park",
+      "leaflet-treatment": "penalty",
+      "leaflet-penalty-scale": 6,
+      "leaflet-penalty-iterations": 8,
+      "field-dtype": "float16",
+      "field-interval-ms": 2,
+      "leaflet-domain-preflight-every-ms": 20,
+      "heart": "both"
+    },
+    "flags": []
+  },
+  "model": "rounded-av-v1"
+}

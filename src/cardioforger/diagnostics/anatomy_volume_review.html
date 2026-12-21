@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One fitted anatomical model</title>
+<style>
+body{max-width:1500px;margin:auto;padding:20px;font:16px system-ui;background:#eef3f6;color:#17344a}
+header,section{margin-bottom:18px}button,select{padding:8px;font:inherit}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:white;padding:12px;border-radius:8px;min-width:0}
+h2{font-size:17px}canvas,img{display:block;width:100%;image-rendering:pixelated}
+canvas{touch-action:none;cursor:crosshair}input[type=range]{width:100%}
+.readout{min-height:42px;font-size:13px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid section{background:white;padding:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}p{line-height:1.5}
+@media(max-width:800px){.views,.grid{grid-template-columns:1fr}}
+</style>
+<header><h1>One fitted anatomy · CT/MR and US</h1>
+<p>Prepared anatomy only. Scrolling or clicking changes the shared crosshair;
+no browser-side fitting, lung retreat or anatomical deformation is performed.</p>
+<p id="source"></p><div class="toolbar">
+<label>Go to <select id="landmark"></select></label><button id="reset">Heart centre</button>
+<label><input id="crosshair" type="checkbox" checked>Crosshairs</label>
+<label>Highlight category <select id="category"><option value="">All tissues</option></select></label>
+</div><p id="status">Loading prepared volumes…</p></header>
+<main id="content" hidden><div class="views" id="views"></div>
+<section><h2>Tissue under crosshair</h2><div id="identity"></div></section>
+<section id="named-cuts" class="grid"></section>
+<details><summary>Source and qualification</summary><pre id="provenance"></pre></details>
+</main>
+<script type="application/json" id="volume-data">__VOLUME_DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('volume-data').textContent);
+const $=id=>document.getElementById(id),G=D.grid,N=G.shape;
+const origin=G.origin_mm,spacing=G.spacing_mm;
+const fields={},views=[];
+let cursor=N.map(n=>Math.floor(n/2)),highlight='';
+const planes=[{name:'Axial',u:0,v:1,k:2},{name:'Coronal',u:0,v:2,k:1},
+              {name:'Sagittal',u:1,v:2,k:0}];
+function point(index){return index.map((x,i)=>origin[i]+x*spacing);}
+function posed(p,mode){
+  if(mode!=='us')return p;
+  const pose=D.model_positions.us.pose,R=pose.rotation_matrix,q=p.map((x,i)=>x-pose.pivot_mm[i]);
+  return q.map((_,i)=>q.reduce((s,x,j)=>s+R[i][j]*x,0)+pose.pivot_mm[i]+pose.translation_mm[i]);
+}
+function sample(p,mode){
+  const q=posed(p,mode).map((x,i)=>Math.floor((x-origin[i])/spacing+.5));
+  if(q.some((x,i)=>x<0||x>=N[i]))return 65535;
+  return fields[mode][(q[0]*N[1]+q[1])*N[2]+q[2]];
+}
+function entry(code){return D.tissues[code]||{name:'Unknown coverage',category:'unresolved',color:'#bac3cb'};}
+function draw(){
+  for(const V of views){
+    const P=V.plane,c=V.canvas,ctx=c.getContext('2d'),image=ctx.createImageData(N[P.u],N[P.v]);
+    for(let y=0;y<N[P.v];y++)for(let x=0;x<N[P.u];x++){
+      const q=[...cursor];q[P.u]=x;q[P.v]=N[P.v]-1-y;
+      const e=entry(sample(point(q),V.mode));
+      let color=e.color||'#bac3cb';
+      if(highlight&&e.category!==highlight)color='#eef1f3';
+      const rgb=[1,3,5].map(k=>parseInt(color.slice(k,k+2),16));
+      const i=(y*N[P.u]+x)*4;image.data.set([...rgb,255],i);
+    }
+    ctx.putImageData(image,0,0);
+    if($('crosshair').checked){
+      ctx.strokeStyle='#17344a';ctx.lineWidth=.7;
+      ctx.beginPath();ctx.moveTo(cursor[P.u]+.5,0);ctx.lineTo(cursor[P.u]+.5,c.height);
+      ctx.moveTo(0,c.height-cursor[P.v]-.5);ctx.lineTo(c.width,c.height-cursor[P.v]-.5);ctx.stroke();
+    }
+    V.slider.value=cursor[P.k];
+    const e=entry(sample(point(cursor),V.mode));
+    V.readout.textContent=`${e.name} · ${P.name} ${cursor[P.k]+1}/${N[P.k]}`;
+  }
+  $('identity').textContent=point(cursor).map(x=>x.toFixed(1)).join(', ')+' CT mm · '+
+    Object.keys(fields).map(mode=>`${mode}: ${entry(sample(point(cursor),mode)).name}`).join(' · ');
+}
+function move(P,x,y){cursor[P.u]=Math.max(0,Math.min(N[P.u]-1,x));
+  cursor[P.v]=Math.max(0,Math.min(N[P.v]-1,y));draw();}
+function view(mode,P){
+  const card=document.createElement('section');card.className='card';
+  const title=document.createElement('h2');title.textContent=`${mode==='us'?'US':'CT / MR'} · ${P.name}`;
+  const canvas=document.createElement('canvas');canvas.width=N[P.u];canvas.height=N[P.v];
+  const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=N[P.k]-1;
+  const readout=document.createElement('p');readout.className='readout';
+  const V={mode,plane:P,canvas,slider,readout};views.push(V);
+  slider.oninput=()=>{cursor[P.k]=Number(slider.value);draw();};
+  canvas.onwheel=event=>{event.preventDefault();cursor[P.k]=Math.max(0,
+    Math.min(N[P.k]-1,cursor[P.k]+Math.sign(event.deltaY)*(event.shiftKey?5:1)));draw();};
+  canvas.onpointerdown=event=>{canvas.setPointerCapture(event.pointerId);pick(event);};
+  canvas.onpointermove=event=>{if(event.buttons)pick(event);};
+  function pick(event){const r=canvas.getBoundingClientRect();
+    move(P,Math.floor((event.clientX-r.left)/r.width*N[P.u]),
+      N[P.v]-1-Math.floor((event.clientY-r.top)/r.height*N[P.v]));}
+  card.append(title,canvas,slider,readout);$('views').append(card);
+}
+async function unpack(text){const bytes=Uint8Array.from(atob(text),c=>c.charCodeAt(0));
+  return new Uint16Array(await new Response(new Blob([bytes]).stream()
+    .pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());}
+async function start(){
+  if(D.model_positions){
+    for(const mode of ['ct_mr','us'])fields[mode]=await unpack(D.model_positions[mode].volume);
+  }else fields.ct_mr=await unpack(D.volume_gzip_base64);
+  for(const [mode,field]of Object.entries(fields)){
+    if(field.length!==N.reduce((a,b)=>a*b,1))throw Error('Prepared volume shape mismatch');
+    for(const P of planes)view(mode,P);
+  }
+  const marks=D.landmarks||{'heart centre':point(cursor)};
+  for(const name of Object.keys(marks)){
+    const option=document.createElement('option');option.value=name;option.textContent=name;
+    $('landmark').append(option);
+  }
+  function go(name){cursor=marks[name].map((x,i)=>Math.max(0,
+    Math.min(N[i]-1,Math.round((x-origin[i])/spacing))));draw();}
+  $('landmark').onchange=()=>go($('landmark').value);
+  $('reset').onclick=()=>go(marks['heart centre']?'heart centre':Object.keys(marks)[0]);
+  for(const category of [...new Set(Object.values(D.tissues).map(x=>x.category))].sort()){
+    const option=document.createElement('option');option.value=category;option.textContent=category;
+    $('category').append(option);
+  }
+  $('category').onchange=()=>{highlight=$('category').value;draw();};
+  $('crosshair').onchange=draw;
+  $('source').textContent=`${D.context.name||'Fitted anatomy'} · model ${D.model_identity||D.context.identity}`;
+  $('status').textContent=D.model_positions?'Two pinned positions; the native heart is unchanged.':
+    'Reference material construction only. Prepare the canonical model for the US position.';
+  $('named-cuts').innerHTML=D.cuts_html||'';
+  $('provenance').textContent=JSON.stringify({context:D.context,model:D.model_identity,
+    source_frame:D.source_frame,limits:D.limits},null,2);
+  $('content').hidden=false;$('reset').click();
+}
+start().catch(error=>{$('status').textContent=error.message;console.error(error);});
+</script></html>

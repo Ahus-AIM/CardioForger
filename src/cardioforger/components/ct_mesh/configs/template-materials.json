@@ -1,0 +1,15 @@
+{
+  "schema": "ct-template-materials-v1",
+  "pulmonary_trunk_patch": {
+    "version": 1,
+    "tissue_label": 40,
+    "tissue": "pulmonary artery wall (template group PA)",
+    "seed_nodes": [59153, 59154],
+    "seed_nodes_describe": "inner-surface (lumen 178) nodes of the single-layer pulmonary trunk stub wall, 3.6 mm from the fixed port ring, in the numbering of the pinned template joint-vessels-v5-cs",
+    "rule": "every tetrahedron that shares a node with a tetrahedron that touches a seed node; all of them must carry the tissue label",
+    "scale": {"a": 3.0, "k": 3.0},
+    "scale_describe": "neo-Hookean a and k of the patch tetrahedra, times these factors",
+    "template": {"cells_touching_seeds": 20, "cells": 75},
+    "cause": "the wall is one tetrahedron layer thick (1.1 to 1.2 mm, longest edge 2.8 times the thickness) and 3.9 times softer than the aortic wall; the pulmonary valve closure jolts it by 1 mm and the Newton solve at the valve-closing step stalls or starts from an inverted predictor"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "vt-lv-free-wall",
+  "title": "Ventricular tachycardia from the LV free wall",
+  "description": "Monomorphic focal ventricular tachycardia at 180 bpm from an LV lateral free-wall endocardial focus (6 mm disc, mid-height, opposite the septum), first ectopic beat at 0.30 s; sinus rhythm continues at 75 bpm, so the AV node and His-Purkinje keep conducting and the ventricles show AV dissociation with fusion and capture beats.",
+  "clinical_intent": "Wide, LBBB-free monomorphic QRS at 180 bpm with rightward/inferior-superior axis from the lateral focus, independent P waves, loss of atrial kick and short filling times. Reduced mechanism experiment: a periodic automatic focus, not re-entry; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "stimulation": {
+      "ventricular_foci": [
+        {
+          "name": "lv_lateral_focus",
+          "chamber": "LV",
+          "wall": "free",
+          "height": 0.4,
+          "angle_deg": 180,
+          "radius_mm": 6.0,
+          "period_s": 0.3333,
+          "offset_s": 0.30
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Site vocabulary of electrical/configs/activation_durrer_root_sites_v1.json: height 0 apex to 1 mitral centroid; angle 0 septal, positive anterior. Stimulus -40 for 3 ms (half the upstream ventricular rows; -80 fails on the eccentric variant).",
+    "Run at least 1.6 s (--steps 1600) to see several tachycardia cycles; 0.8 s holds two."
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "ventricular_rate_bpm_approx": 180,
+    "rhythm": "AV dissociation: sinus P waves at 75 bpm, wide ectopic QRS at 180 bpm"
+  }
+}

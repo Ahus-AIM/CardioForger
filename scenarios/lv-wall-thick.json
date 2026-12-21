@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "lv-wall-thick",
+  "title": "Thick LV wall",
+  "description": "LV wall including the septum thickened to 1.5 times its median thickness, geometry only.",
+  "clinical_intent": "Anatomical variation for imaging and signal studies; no change of material, cell or loading. Unqualified: not calibrated to a disease.",
+  "overlays": {
+    "shape": {
+      "lv_wall_factor": 1.5
+    }
+  }
+}

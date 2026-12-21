@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardiac anatomy review</title>
+<style>
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#101720;color:#dce6ef}
+body{margin:0;padding:16px}h1{font-size:20px;margin:0 0 12px}
+.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;padding:8px 20px;cursor:pointer}label{display:flex;align-items:center;gap:8px}
+.seek{flex:1;min-width:240px}input[type=range]{flex:1;min-width:140px;accent-color:#64d6c1}
+#nativeTime{font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage{position:relative;width:100%;background:#080d14}.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+[hidden]{display:none!important}.note,#status{color:#91a2b2;font-size:13px;margin:10px 0}
+button:focus-visible,input:focus-visible{outline:2px solid #64d6c1;outline-offset:3px}
+</style></head><body>
+<h1>Cardiac anatomy review</h1>
+<div class="controls">
+<button id="playPause" type="button" disabled>Play</button>
+<label class="seek" for="nativeFrame">Native frame
+<input id="nativeFrame" type="range" min="0" value="0" step="1" disabled></label>
+<output id="nativeTime" for="nativeFrame"></output>
+<label><input id="attachmentArea" type="checkbox" checked disabled>Show attachment area</label>
+</div>
+<div id="stage" class="stage">
+<video id="attachmentOn" preload="auto" muted playsinline aria-label="Saved cardiac movie with attachment area"><source src="data:video/mp4;base64,__ATTACHMENT_ON__" type="video/mp4"></video>
+<video id="attachmentOff" preload="auto" muted playsinline hidden aria-label="Saved cardiac movie without attachment area"><source src="data:video/mp4;base64,__ATTACHMENT_OFF__" type="video/mp4"></video>
+</div>
+<p id="status" role="status">Loading recorded movies…</p>
+<p class="note">The attachment-area switch changes surrounding anatomy visibility. Leaflets and fixed supports remain visible. Both views use the same recorded native frames; no frames are interpolated.</p>
+<script id="inspectionPlayerData" type="application/json">__CONFIGURATION__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('inspectionPlayerData').textContent);
+const shown=document.getElementById('attachmentOn'), hidden=document.getElementById('attachmentOff');
+const videos=[shown,hidden], play=document.getElementById('playPause');
+const slider=document.getElementById('nativeFrame'), toggle=document.getElementById('attachmentArea');
+const readout=document.getElementById('nativeTime'), status=document.getElementById('status');
+document.getElementById('stage').style.aspectRatio=data.window_size.join('/');
+slider.max=String(data.frames-1);
+let active=shown, frame=0, desiredPlaying=false, operation=0, transitioning=false;
+let callbackVideo=null, callbackId=null, rafId=null;
+function frameAt(time){return Math.min(data.frames-1,Math.max(0,Math.floor(time*data.fps+1e-5)));}
+function showFrame(index){
+ frame=index; slider.value=String(index);
+ readout.textContent=`Frame ${index+1} / ${data.frames} · native t=${Number(data.native_times_s[index]).toFixed(6)} s`;
+}
+function controls(){play.textContent=desiredPlaying?'Pause':'Play';play.setAttribute('aria-pressed',String(desiredPlaying));}
+function stopTick(){
+ if(callbackVideo&&callbackId!==null&&callbackVideo.cancelVideoFrameCallback)callbackVideo.cancelVideoFrameCallback(callbackId);
+ if(rafId!==null)cancelAnimationFrame(rafId);
+ callbackVideo=null;callbackId=null;rafId=null;
+}
+function startTick(){
+ stopTick();const video=active;
+ if(video.requestVideoFrameCallback){
+  const tick=(_now,metadata)=>{if(video!==active)return;if(!transitioning)showFrame(frameAt(metadata.mediaTime));callbackId=video.requestVideoFrameCallback(tick);};
+  callbackVideo=video;callbackId=video.requestVideoFrameCallback(tick);
+ }else{
+  const tick=()=>{if(video!==active)return;if(!transitioning)showFrame(frameAt(video.currentTime));rafId=requestAnimationFrame(tick);};
+  rafId=requestAnimationFrame(tick);
+ }
+}
+function metadataReady(video){
+ if(video.readyState>=1)return Promise.resolve();
+ return new Promise((resolve,reject)=>{
+  function clean(){video.removeEventListener('loadedmetadata',loaded);video.removeEventListener('error',failed);}
+  function loaded(){clean();resolve();}function failed(){clean();reject(new Error('This browser could not load the embedded MP4.'));}
+  video.addEventListener('loadedmetadata',loaded);video.addEventListener('error',failed);
+ });
+}
+async function seek(video,index){
+ await metadataReady(video);
+ const target=(index===0&&video.currentTime===0)?0:(index+0.5)/data.fps;
+ if(Math.abs(video.currentTime-target)<1e-8)return;
+ await new Promise((resolve,reject)=>{
+  function clean(){video.removeEventListener('seeked',done);video.removeEventListener('error',failed);}
+  function done(){clean();resolve();}function failed(){clean();reject(new Error('Could not seek the saved native frame.'));}
+  video.addEventListener('seeked',done);video.addEventListener('error',failed);video.currentTime=target;
+ });
+}
+async function selectFrame(index){
+ const token=++operation;transitioning=true;stopTick();videos.forEach(video=>video.pause());
+ const destination=toggle.checked?shown:hidden;
+ try{
+  await seek(destination,index);if(token!==operation)return;
+  videos.forEach(video=>video.hidden=video!==destination);active=destination;showFrame(index);
+  transitioning=false;startTick();
+  if(desiredPlaying)await active.play();
+  if(token===operation){controls();status.textContent=desiredPlaying?'Playing recorded native frames':'Paused';}
+ }catch(error){if(token===operation){
+  transitioning=false;
+  const intentionallyPaused=error.name==='AbortError'&&!desiredPlaying;
+  desiredPlaying=false;controls();status.textContent=intentionallyPaused?'Paused':error.message;
+ }}
+}
+play.addEventListener('click',()=>{
+ desiredPlaying=!desiredPlaying;controls();
+ if(!desiredPlaying){videos.forEach(video=>video.pause());status.textContent='Paused';return;}
+ selectFrame(active.ended?0:frame);
+});
+slider.addEventListener('input',()=>selectFrame(Number(slider.value)));
+toggle.addEventListener('change',()=>selectFrame(frame));
+videos.forEach(video=>video.addEventListener('ended',()=>{
+ if(video===active&&!transitioning){desiredPlaying=false;showFrame(data.frames-1);controls();status.textContent='End of recorded frames';}
+}));
+Promise.all(videos.map(metadataReady)).then(()=>{
+ play.disabled=slider.disabled=toggle.disabled=false;showFrame(0);controls();status.textContent='Paused';startTick();
+}).catch(error=>{status.textContent=error.message;});
+showFrame(0);controls();
+</script></body></html>

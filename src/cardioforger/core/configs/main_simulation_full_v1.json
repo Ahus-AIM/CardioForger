@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "name": "fidelity-full-v1",
+  "description": "main_simulation_v5 (fused_reduce BiCGSTAB, aggregation AMG reused for 8 solves, inexact Newton with exit at the first converged solve, joint pressure predictor 1e-3, metrics every 10 steps) with the imaging shell pairing shell-img (v2r-img leaflets, kernels executor) replacing the reduced-valve trial gates, EP execution (conditional_fused_scalar tissue and His-Purkinje PCG, caps 32, 10 us), 1 ms mechanics. Full: fine EP, heart and shell frames every 1 ms on one clock, followed by a separate detailed-flow replay (full heart: left plus right heart (RA-TV-RV) in one solver, CLI defaults at 1.5 mm, imaging-candidate leaflet penalty, float16 fields every 2 ms; host leaflet-domain preflight report every 20 ms instead of every 1 ms clock, diagnostic only under the park policy).",
+  "fidelity": "full",
+  "electrical": "fine",
+  "seed_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped",
+    "purkinje-solver": "conditional_fused_scalar",
+    "purkinje-iterations": 32
+  },
+  "run_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped",
+    "shell-valves": "both",
+    "shell-valve-candidate": "shell-img",
+    "shell-mitral-modulus-factor": 0.1,
+    "export-every": 1,
+    "shell-valve-frame-every-ms": 1,
+    "checkpoint-every": 100,
+    "passive-valve-trial-recovery": "substep",
+    "mechanical-vector-backend": "fused_reduce",
+    "preconditioner": "amg",
+    "preconditioner-reuse": 8,
+    "metrics-write-every": 10,
+    "coarse-joint-linear-tolerance": 0.001,
+    "electrical-solver": "conditional_fused_scalar",
+    "electrical-iterations": 32,
+    "purkinje-solver": "conditional_fused_scalar",
+    "purkinje-iterations": 32,
+    "electrical-timestep-us": 10
+  },
+  "run_flags": [
+    "allow-newmark-policy-change",
+    "allow-activation-sequence-change",
+    "inexact-newton",
+    "coarse-joint-newton",
+    "newton-exit-when-converged",
+    "shell-valves-replace-reduced-gates"
+  ],
+  "replay": {
+    "options": {
+      "spacing-mm": 1.5,
+      "source-motion": "linear",
+      "leaflet-domain-policy": "park",
+      "leaflet-treatment": "penalty",
+      "leaflet-penalty-scale": 6,
+      "leaflet-penalty-iterations": 8,
+      "field-dtype": "float16",
+      "field-interval-ms": 2,
+      "leaflet-domain-preflight-every-ms": 20,
+      "heart": "both"
+    },
+    "flags": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "regions": {
+    "Trachea": "lumen",
+    "Gallbladder": "lumen",
+    "Spinal canal": "csf",
+    "Mediastinum": "connective",
+    "Esophagus": "wall",
+    "Stomach": "wall",
+    "Small intestine": "wall",
+    "Duodenum": "wall",
+    "Colon": "wall",
+    "Bowel space": "wall",
+    "Aorta": "wall",
+    "Pulmonary artery": "wall",
+    "Inferior vena cava": "wall",
+    "Pulmonary vein": "wall",
+    "Carotid artery L": "wall",
+    "Portal vein and splenic vein": "wall"
+  },
+  "provenance": "Retained explicit region interpretations from the established fitted-chest scanner contract; anatomy migration does not change these material priors."
+}

@@ -1,0 +1,84 @@
+{
+  "case": "{case}",
+  "route": "template",
+  "template": {
+    "case": "250",
+    "pack": "mesh",
+    "file": "joint-vessels-v5-cs.npz",
+    "sha256": "1fee704bf5e2578929542003e0457a92bd25835e0754f089f3becb74abf6fe71"
+  },
+  "heart_name": "heart",
+  "openings": {
+    "mode": "readback"
+  },
+  "coronary_trees": {
+    "atlas": {
+      "path": "data/raw-ct-heart-v1/coronary_atlas",
+      "sha256": "25ba805428b2069b14061e5d0fed0234e9b3a3fe549586062eefd6aab66e646f"
+    },
+    "generator": "sinus-roots-v2",
+    "fallback": {
+      "generator": "atlas-v1",
+      "seeds": [
+        7,
+        2,
+        4,
+        5
+      ]
+    },
+    "relax": [
+      1,
+      2
+    ],
+    "seat_rules": [
+      "envelope-v1",
+      "wall-aware-v2"
+    ]
+  },
+  "coronary_config": "configs/coronary-template-default.json",
+  "fat_config": "fat_chain/configs/fat.json",
+  "whole_model_config": "configs/whole-model-template-default.json",
+  "per_case_choices": {
+    "heart": "template node positions of the final fit of the template250 recipe (bore/stub feature rule); no closure-triangle change; the fit carries no per-cell groups, the template's apply",
+    "openings": "read back from the fitted surfaces by openings_readback (bores.json, cs_stub.json), with the bind pre-check: bore throat above 0.15 mm",
+    "coronary": "trees generated from the shared 8-donor atlas (sha256 25ba8054...) by generator sinus-roots-v2 (coronary_sinuses: each root in its own aortic sinus, the right one on the lowest exposed wall of its sector where right ventricular muscle covers the sinus); no seed list is configured, so the seed order is derived from the sha256 of the fitted heart (coronary_qa.derived_seed_order: one seed of every donor of the atlas, the heart's own donor case excepted, the first donor spread over the cohort, the tries stopping at the first pass; an explicit seeds list in a configuration is used as given); a generated tree whose raw graph fails the fit's lift is skipped before the chain; the first seed whose delivered trees pass the coronary QA gate (opening clearance >= +0.05 mm, curvature x radius <= 0.5, zero centreline in tissue, no cycles, takeoffs, the fit's lift outcome, chain gates) is taken and every outcome is recorded; when no seed of the derived order passes, the same seeds are tried at relax level 1 (the proximal lumen may follow a narrow ostial passage down to 0.85 of the smallest reference stem radius; lattice slack 0.15 mm) and 2 (the exit nearest the sinus height that the lattice reaches in the sector, its height recorded), the record naming the level and the calibre adaptation of each tree (coronary_trees.relax; absent = none), each tree delivered with the seat rule envelope-v1 first and, only when its delivered QA fails for a reason the seat can change, with wall-aware-v2 (coronary_trees.seat_rules; absent = the configuration's own rule); then the original generator atlas-v1 is tried with the seeds 7, 2, 4, 5 (coronary_trees.fallback; same screen and QA; the record names the generator that delivered the tree and every outcome; absent key = no fallback); a per-case file without a generator key keeps atlas-v1, the seed order 7, 2, 4 and no fallback; chain config coronary-template-default.json: (no fit_measured_venous_calibre: bounded_arc is a plain-rule option) stub_ring_rule bounded_arc, sinus_connection connect_or_trim (fallback), opening_field.max_distance_mm 30",
+    "fat": "shell fat (fat_chain/shell.py, fat_chain/configs/fat.json): the one fat construction for every heart. A thin layer of prisms extruded from the exterior faces of the heart over the grooves and around the coronary vessels, spreading from them within the fat budget (15 % of the solver cells); thickness a smooth membrane from 1.0 mm to at most 9.0 mm that fills the grooves and crevices and covers the vessels, column height at most min(6, 3 + 2 x distance to the footprint rim) mm (raised to what the vessel cover needs at least 1 mm from the rim); the outer face is smooth so that it slides against the sac",
+    "aortic_wall_note": "the target is a share of the case's systemic arterial compliance (SysArtCompli of its scaled circulation), 0.8 / 1.2225 = 0.6544, case 250's share (0.80 mL/mmHg on case 250 by construction): the circulation is scaled with the heart (373: 0.5245, 879: 1.8188) and the aortic lumen coupling needs the wall compliance below SysArtCompli. The aortic wall stage resolves the number and records it with the share and the compliance, and refuses a target that is not below SysArtCompli before the calibration. Per-case files keep their pinned absolute target (375, 464 and 879: 0.80; 146: 0.4253). No per-heart rule beyond this share exists on this template",
+    "settings": "default (none)",
+    "stub_pose": "stub_pose_stage after the fit and before the opening readback: measures the exit clearance of the inherited stub ring and returns the heart byte for byte when it is at least 0; otherwise moves the stub to a chosen pose (cs_stub_pose) with the stock repair and its heart gates, and its cs_stub.json and bores.json replace the readback's; a refusal keeps the inherited stub and the coronary chain falls back to sinus_connection connect_or_trim; 375 and 146 do not run it (pinned to their accepted meshes)",
+    "generic": "no per-case file: these are the default settings of every new heart on the template route (configs/*template-default.json); only the case number and the fitted node positions are inputs; a per-case rebuild-case<N>-template.json takes precedence and pins a heart's identities",
+    "aortic_wall_target_share_of_sys_art_compli": 0.65439672801636
+  },
+  "recorded": {},
+  "pack_metadata": {
+    "format": "ct-pack-v1",
+    "level": 1,
+    "status": "experimental",
+    "description": "Seed of the template-route rebuild of case {case}: the node positions of the fitted heart (float64, metres). Everything else (openings, coronary trees, fat) is generated by the rebuild stages. A mesh seed, not CT.",
+    "unpacks_to": "data/ct{case}-inputs",
+    "licence": {
+      "status": "publication of the derived data cleared by the owner (\"Yes commit. The repo is private so of no concern.\"); no licence is asserted for the derived files because the sources state none",
+      "repository_licence": "see the repository LICENSE; it does not by itself state a licence for data derived from the datasets below",
+      "derived_from": [
+        "Raw CT case {case} (exposed case of the cohort) through the raw-ct-heart front end (TotalSegmentator-based segmentation and the template250 fit recipe, docs/raw-ct-heart.md). The source dataset terms of this case are recorded with the case, not here.",
+        "Contents: node positions of the heart fitted to this case from the case 250 template (everything else is generated by the rebuild stages). Not CT: no image, label map or mask."
+      ],
+      "contains_ct_image": false,
+      "original_ct_images": "never in Git"
+    }
+  },
+  "pack_sources": {
+    "inputs": {
+      "version": "ct{case}-template-inputs-v1",
+      "files": {
+        "inputs/fitted-nodes.npy": {
+          "role": "node positions of the fitted case {case} heart (template route), float64 metres, shape 60860 x 3",
+          "record": "template250 recipe fit of case {case} (fit folder mesh.npz; its sha256 is recorded by the pack command)"
+        }
+      }
+    }
+  },
+  "stub_pose": {
+    "mode": "stage"
+  }
+}

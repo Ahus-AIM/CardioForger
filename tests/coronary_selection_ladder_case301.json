@@ -1,0 +1,203 @@
+{
+ "seed_order": [
+  7,
+  12,
+  11,
+  2,
+  21,
+  4,
+  23,
+  1
+ ],
+ "generator": "sinus-roots-v2",
+ "fallback": {
+  "generator": "atlas-v1",
+  "seeds": [
+   7,
+   2,
+   4,
+   5
+  ]
+ },
+ "chosen_generator": "sinus-roots-v2",
+ "relax": [
+  1,
+  2
+ ],
+ "chosen_relax": 0,
+ "seat_rules": [
+  "envelope-v1",
+  "wall-aware-v2"
+ ],
+ "chosen_seat_rule": "wall-aware-v2",
+ "atlas_sha256": "25ba805428b2069b14061e5d0fed0234e9b3a3fe549586062eefd6aab66e646f",
+ "chosen_seed": 7,
+ "chosen_sinus_connected": true,
+ "outcomes": [
+  {
+   "seed": 7,
+   "generator": "sinus-roots-v2",
+   "generated": true,
+   "donor_case": 516,
+   "tree_sha256": "b181da4e860a07c82e24e64fabd5631de5b069cc32eea0ac8742a75b670d164f",
+   "seat_rule": "envelope-v1",
+   "chain": "delivered",
+   "wall_s": 900,
+   "prescreen_lift": {
+    "pass": true,
+    "status": "verified_limited",
+    "worst_clearance_mm": 0.0005313214647895332
+   },
+   "qa": {
+    "pass": false,
+    "criteria": {
+     "lift_outcome": {
+      "pass": false,
+      "status": "rejected",
+      "worst_clearance_mm": -0.47040799822079044,
+      "worst_segment": "rca.1",
+      "failing_segments": [
+       "rca.1"
+      ],
+      "fallback": {
+       "used_rule": null
+      }
+     },
+     "native_clearance": {
+      "pass": false,
+      "warnings": null
+     },
+     "ostial_passage": {
+      "pass": true
+     }
+    },
+    "ostia": {
+     "sides": {
+      "right": {
+       "sector": "right",
+       "azimuth_from_centre_deg": -16.087929308117147,
+       "azimuth_from_commissure_deg": 43.91207069188286,
+       "height_above_nadir_mm": 19.954702172714303,
+       "height_fraction": 1.29096938517629,
+       "height_above_commissure_top_mm": 4.497556246678757,
+       "plan_radius_mm": 13.146515538369682,
+       "exit_in_its_own_sector": true,
+       "exit_outside_the_generators_sinus_window": false,
+       "height_above_annulus_along_lumen_axis_mm": 17.7471404004599
+      },
+      "left": {
+       "sector": "left",
+       "azimuth_from_centre_deg": -22.566948547655603,
+       "azimuth_from_commissure_deg": 37.43305145234443,
+       "height_above_nadir_mm": 2.0304651290074918,
+       "height_fraction": 0.13124763916579163,
+       "height_above_commissure_top_mm": -13.440023650166772,
+       "plan_radius_mm": 20.525083827268514,
+       "exit_in_its_own_sector": true,
+       "exit_outside_the_generators_sinus_window": true,
+       "height_above_annulus_along_lumen_axis_mm": 7.88056797247141
+      }
+     },
+     "warnings": [
+      "the left exit lies outside the generator's sinus window (sector left, azimuth -23 deg from the centre, height fraction 0.131; window: sector left, within 40 deg, height 0.35 to 0.95)"
+     ]
+    },
+    "ostial_passage": {
+     "evaluated": true,
+     "trees": {
+      "rca.1": {
+       "length_inside_native_beyond_ostium_mm": 1.5,
+       "samples_inside_native_beyond_ostium": 3,
+       "min_centreline_distance_beyond_ostium_mm": -0.12276322374563779
+      },
+      "left_main": {
+       "length_inside_native_beyond_ostium_mm": 0.0,
+       "samples_inside_native_beyond_ostium": 0,
+       "min_centreline_distance_beyond_ostium_mm": 0.028787235412181134
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "generator": "sinus-roots-v2",
+   "generated": true,
+   "donor_case": 516,
+   "tree_sha256": "b181da4e860a07c82e24e64fabd5631de5b069cc32eea0ac8742a75b670d164f",
+   "seat_rule": "wall-aware-v2",
+   "chain": "delivered",
+   "wall_s": 152,
+   "prescreen_lift": {
+    "pass": true,
+    "status": "verified_limited",
+    "worst_clearance_mm": 0.0005313214647895332
+   },
+   "qa": {
+    "pass": true,
+    "criteria": {
+     "lift_outcome": {
+      "pass": true,
+      "status": "verified_limited",
+      "worst_clearance_mm": 0.004748853546546595,
+      "worst_segment": "right_branch_2.3",
+      "failing_segments": []
+     },
+     "native_clearance": {
+      "pass": true,
+      "warnings": {}
+     },
+     "ostial_passage": {
+      "pass": true
+     }
+    },
+    "ostia": {
+     "sides": {
+      "right": {
+       "sector": "right",
+       "azimuth_from_centre_deg": -9.954299966651245,
+       "azimuth_from_commissure_deg": 50.04570003334879,
+       "height_above_nadir_mm": 25.168984055094985,
+       "height_fraction": 1.6283073327722886,
+       "height_above_commissure_top_mm": 9.711838129059439,
+       "plan_radius_mm": 11.983635798949969,
+       "exit_in_its_own_sector": true,
+       "exit_outside_the_generators_sinus_window": false,
+       "height_above_annulus_along_lumen_axis_mm": 23.206654311014095
+      },
+      "left": {
+       "sector": "left",
+       "azimuth_from_centre_deg": -22.049952398107553,
+       "azimuth_from_commissure_deg": 37.95004760189243,
+       "height_above_nadir_mm": 0.8630126537244143,
+       "height_fraction": 0.055784446506057815,
+       "height_above_commissure_top_mm": -14.607476125449848,
+       "plan_radius_mm": 19.570840109547436,
+       "exit_in_its_own_sector": true,
+       "exit_outside_the_generators_sinus_window": true,
+       "height_above_annulus_along_lumen_axis_mm": 6.481598945198162
+      }
+     },
+     "warnings": [
+      "the left exit lies outside the generator's sinus window (sector left, azimuth -22 deg from the centre, height fraction 0.056; window: sector left, within 40 deg, height 0.35 to 0.95)"
+     ]
+    },
+    "ostial_passage": {
+     "evaluated": true,
+     "trees": {
+      "rca.1": {
+       "length_inside_native_beyond_ostium_mm": 0.0,
+       "samples_inside_native_beyond_ostium": 0,
+       "min_centreline_distance_beyond_ostium_mm": 0.8130186054921957
+      },
+      "left_main": {
+       "length_inside_native_beyond_ostium_mm": 0.0,
+       "samples_inside_native_beyond_ostium": 0,
+       "min_centreline_distance_beyond_ostium_mm": 0.9127835568035013
+      }
+     }
+    }
+   }
+  }
+ ]
+}

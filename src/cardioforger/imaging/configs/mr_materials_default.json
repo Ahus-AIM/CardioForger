@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "modality": "mr",
+  "field_t": 1.5,
+  "roles": {
+    "myocardium": {
+      "pd_relative": 0.8,
+      "t1_ms": 1030,
+      "t2_ms": 40,
+      "t2star_ms": 35,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. T1 1030 ms and T2 40 ms for (bovine) heart tissue from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density relative to water (~0.8) and T2* (~35 ms, typical normal septal value at 1.5 T) are assumed."
+    },
+    "blood": {
+      "pd_relative": 0.93,
+      "t1_ms": 1441,
+      "t2_ms": 290,
+      "t2star_ms": 60,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. T1 1441 ms and T2 290 ms for blood from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density relative to water (~0.85) and T2* (~60 ms, oxygenation dependent) are assumed. Selected default:PD0.93 is an uncalibrated prior; relaxation unchanged."
+    },
+    "valve": {
+      "pd_relative": 0.75,
+      "t1_ms": 1000,
+      "t2_ms": 40,
+      "t2star_ms": 25,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Valve leaflet tissue: ASSUMED myocardium-like T1/T2 (compare heart in Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T); proton density and T2* assumed."
+    },
+    "fat": {
+      "pd_relative": 0.9,
+      "t1_ms": 260,
+      "t2_ms": 70,
+      "t2star_ms": 20,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Adipose tissue: assumed textbook values (T1 about 250-290 ms, T2 about 60-85 ms at 1.5 T; approximate, not taken from a single table); proton density, T2* assumed. Chemical shift of the fat methylene peak about -3.4 ppm relative to water is recorded but NOT modelled.",
+      "chemical_shift_ppm": -3.4
+    },
+    "muscle": {
+      "pd_relative": 0.8,
+      "t1_ms": 1008,
+      "t2_ms": 44,
+      "t2star_ms": 30,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. T1 1008 ms and T2 44 ms for skeletal muscle from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density and T2* assumed."
+    },
+    "skin": {
+      "pd_relative": 0.7,
+      "t1_ms": 800,
+      "t2_ms": 45,
+      "t2star_ms": 25,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Skin: ASSUMED approximate textbook values (T1 about 800 ms, T2 about 45 ms at 1.5 T); proton density and T2* assumed."
+    },
+    "vessel_wall": {
+      "pd_relative": 0.8,
+      "t1_ms": 1008,
+      "t2_ms": 44,
+      "t2star_ms": 30,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Vessel wall: ASSUMED equal to skeletal muscle, T1 1008 ms and T2 44 ms from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density relative to water (~0.8) and T2* (~30 ms) are assumed."
+    },
+    "connective": {
+      "pd_relative": 0.65,
+      "t1_ms": 700,
+      "t2_ms": 35,
+      "t2star_ms": 15,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Connective tissue (fascia, tendon-like): ASSUMED approximate values with reduced proton density and short T2; not from a single table."
+    },
+    "rib": {
+      "pd_relative": 0.05,
+      "t1_ms": 300,
+      "t2_ms": 1.0,
+      "t2star_ms": 0.4,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Cortical bone: ASSUMED very low proton density and very short T2/T2* (sub-millisecond to about 1 ms), so it is almost signal-free with conventional readout; T1 assumed. Rib marrow is not modelled."
+    },
+    "lung": {
+      "pd_relative": 0.15,
+      "t1_ms": 1200,
+      "t2_ms": 30,
+      "t2star_ms": 2.0,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Inflated lung: ASSUMED low proton density (about 0.1-0.2 of water) and very short T2* (about 1-2 ms at 1.5 T) from textbook ranges; T1 and T2 assumed. T2* is not used by the bSSFP model; the low proton density alone makes lung dark here."
+    },
+    "pericardial_surface": {
+      "pd_relative": 0.7,
+      "t1_ms": 800,
+      "t2_ms": 45,
+      "t2star_ms": 25,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Pericardium (fibrous, thin): ASSUMED skin-like values; the mesh surface carries no thickness."
+    },
+    "serous_fluid": {
+      "pd_relative": 1.0,
+      "t1_ms": 3000,
+      "t2_ms": 800,
+      "t2star_ms": 100,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Serous (pericardial) fluid: ASSUMED water-like free fluid, T1 about 3000 ms and T2 several hundred ms at 1.5 T; approximate, not from Stanisz et al. (2005) tissue table."
+    },
+    "closure_unknown": {
+      "pd_relative": 0.8,
+      "t1_ms": 1030,
+      "t2_ms": 40,
+      "t2star_ms": 35,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. PLACEHOLDER for an unidentified closure region: myocardium-like values from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T (heart); not an anatomical claim."
+    },
+    "vessel_unknown": {
+      "pd_relative": 0.8,
+      "t1_ms": 1008,
+      "t2_ms": 44,
+      "t2star_ms": 30,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. PLACEHOLDER for an unidentified truncated vessel region: ASSUMED equal to skeletal muscle, T1 1008 ms and T2 44 ms from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density relative to water (~0.8) and T2* (~30 ms) are assumed."
+    },
+    "surround_unknown": {
+      "pd_relative": 0.8,
+      "t1_ms": 1008,
+      "t2_ms": 44,
+      "t2star_ms": 30,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. PLACEHOLDER synthetic uniform surround (the mesh has no chest wall): ASSUMED equal to skeletal muscle, T1 1008 ms and T2 44 ms from Stanisz et al., Magn Reson Med 54:507-512 (2005), 1.5 T; proton density relative to water (~0.8) and T2* (~30 ms) are assumed."
+    },
+    "air": {
+      "pd_relative": 1e-06,
+      "t1_ms": 1000,
+      "t2_ms": 50,
+      "t2star_ms": 1.0,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Air: proton density 1e-6 of water is a DOCUMENTED PLACEHOLDER, because pd_relative must be positive; the signal is effectively zero. T1, T2 and T2* are arbitrary and irrelevant at that density."
+    },
+    "bone": {
+      "pd_relative": 0.05,
+      "t1_ms": 300,
+      "t2_ms": 1.0,
+      "t2star_ms": 0.4,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Bone (cortical and cancellous as one role): ASSUMED very low proton density and very short T2/T2* (sub-millisecond to about 1 ms), so it is almost signal-free with conventional readout; T1 assumed. Marrow fat is not modelled."
+    },
+    "liver": {
+      "pd_relative": 0.8,
+      "t1_ms": 576,
+      "t2_ms": 46,
+      "t2star_ms": 28,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. T1 576 ms and T2 46 ms for liver at 1.5 T from Stanisz et al., Magn Reson Med 54:507-512 (2005); proton density 0.8 and T2* 28 ms assumed (no iron or fat loading)."
+    },
+    "bone_effective": {
+      "pd_relative": 0.05,
+      "t1_ms": 300,
+      "t2_ms": 1.0,
+      "t2star_ms": 0.4,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Bone (cortical and cancellous as one role): ASSUMED very low proton density and very short T2/T2* (sub-millisecond to about 1 ms), so it is almost signal-free with conventional readout; T1 assumed. Marrow fat is not modelled.",
+      "chemical_shift_ppm": 0.0
+    },
+    "bone_cortex": {
+      "pd_relative": 0.05,
+      "t1_ms": 300,
+      "t2_ms": 1.0,
+      "t2star_ms": 0.4,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Bone (cortical and cancellous as one role): ASSUMED very low proton density and very short T2/T2* (sub-millisecond to about 1 ms), so it is almost signal-free with conventional readout; T1 assumed. Marrow fat is not modelled.",
+      "chemical_shift_ppm": 0.0
+    },
+    "fluid": {
+      "pd_relative": 1.0,
+      "t1_ms": 3000,
+      "t2_ms": 800,
+      "t2star_ms": 100,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Serous (pericardial) fluid: ASSUMED water-like free fluid, T1 about 3000 ms and T2 several hundred ms at 1.5 T; approximate, not from Stanisz et al. (2005) tissue table.",
+      "chemical_shift_ppm": 0.0
+    },
+    "soft_tissue": {
+      "pd_relative": 0.65,
+      "t1_ms": 700,
+      "t2_ms": 35,
+      "t2star_ms": 15,
+      "provenance": "PRIOR from the literature or an assumption, not a measurement of this subject. Connective tissue (fascia, tendon-like): ASSUMED approximate values with reduced proton density and short T2; not from a single table.",
+      "chemical_shift_ppm": 0.0
+    },
+    "spleen": {
+      "pd_relative": 0.85,
+      "t1_ms": 1057,
+      "t2_ms": 79,
+      "t2star_ms": 35,
+      "provenance": "PRIOR: de_bazelaire_2004 Tables 1-2: 1.5 T in-vivo T1 1057 ms, T2 79 ms. PD .85 and T2* 35 ms assumed.",
+      "chemical_shift_ppm": 0.0
+    },
+    "kidney_cortex": {
+      "pd_relative": 0.85,
+      "t1_ms": 966,
+      "t2_ms": 87,
+      "t2star_ms": 40,
+      "provenance": "PRIOR: de_bazelaire_2004 Tables 1-2: 1.5 T T1 966 ms and T2 87 ms. PD .85 and T2* 40 ms assumed.",
+      "chemical_shift_ppm": 0.0
+    },
+    "kidney_medulla": {
+      "pd_relative": 0.85,
+      "t1_ms": 1412,
+      "t2_ms": 85,
+      "t2star_ms": 40,
+      "provenance": "PRIOR: de_bazelaire_2004 Tables 1-2: 1.5 T T1 1412 ms, T2 85 ms. PD .85 and T2* 40 ms assumed.",
+      "chemical_shift_ppm": 0.0
+    },
+    "kidney_effective": {
+      "pd_relative": 0.85,
+      "t1_ms": 1100,
+      "t2_ms": 86,
+      "t2star_ms": 40,
+      "provenance": "PRIOR: Illustrative single-compartment renal surrogate T1 1100 ms/T2 86 ms between de_bazelaire_2004 cortex/medulla means; PD .85/T2* 40 ms assumed. Not an exact Bloch mixture.",
+      "chemical_shift_ppm": 0.0
+    },
+    "pancreas": {
+      "pd_relative": 0.8,
+      "t1_ms": 584,
+      "t2_ms": 46,
+      "t2star_ms": 30,
+      "provenance": "PRIOR: de_bazelaire_2004 Tables 1-2: 1.5 T T1 584 ms and T2 46 ms; PD .8 and T2* 30 ms assumed.",
+      "chemical_shift_ppm": 0.0
+    },
+    "adrenal": {
+      "pd_relative": 0.8,
+      "t1_ms": 900,
+      "t2_ms": 60,
+      "t2star_ms": 30,
+      "provenance": "PRIOR: Assumed 1.5 T soft-tissue surrogate T1 900/T2 60/T2* 30 ms, PD .8; no adrenal-specific measurement used.",
+      "chemical_shift_ppm": 0.0
+    },
+    "breast": {
+      "pd_relative": 0.8,
+      "t1_ms": 900,
+      "t2_ms": 60,
+      "t2star_ms": 30,
+      "provenance": "PRIOR: Assumed mixed-breast effective 1.5 T T1 900/T2 60/T2* 30 ms and PD .8. Not a fat/gland Bloch mixture.",
+      "chemical_shift_ppm": 0.0
+    },
+    "gut_wall": {
+      "pd_relative": 0.8,
+      "t1_ms": 900,
+      "t2_ms": 60,
+      "t2star_ms": 30,
+      "provenance": "PRIOR: Assumed 1.5 T muscular soft-tissue surrogate: PD .8/T1 900/T2 60/T2* 30 ms.",
+      "chemical_shift_ppm": 0.0
+    },
+    "csf": {
+      "pd_relative": 1.0,
+      "t1_ms": 4000,
+      "t2_ms": 2000,
+      "t2star_ms": 500,
+      "provenance": "PRIOR: Assumed water-like CSF at 1.5 T: PD 1, T1 4000/T2 2000/T2* 500 ms; not a measured value.",
+      "chemical_shift_ppm": 0.0
+    },
+    "cord": {
+      "pd_relative": 0.75,
+      "t1_ms": 850,
+      "t2_ms": 80,
+      "t2star_ms": 40,
+      "provenance": "PRIOR: Assumed mixed-cord 1.5 T PD .75, T1 850/T2 80/T2* 40 ms; grey/white matter not resolved.",
+      "chemical_shift_ppm": 0.0
+    },
+    "bone_marrow": {
+      "pd_relative": 0.8,
+      "t1_ms": 549,
+      "t2_ms": 49,
+      "t2star_ms": 15,
+      "provenance": "PRIOR: de_bazelaire_2004 Tables 1-2 L4 marrow at 1.5 T: T1 549/T2 49 ms; PD .8 and T2* 15 ms assumed. Fat shift -3.4 ppm is an optional engine input, not multi-peak calibration.",
+      "chemical_shift_ppm": -3.4
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "coils": {
+    "count": 8,
+    "geometry": "loop",
+    "ring_radius_m": 0.3,
+    "ring_start_deg": 0.0,
+    "sigma_m": null,
+    "loop_radius_m": 0.08,
+    "b0_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "acceleration": 1,
+    "acs_lines": 0,
+    "shading_correction": 0.7
+  },
+  "off_resonance": {
+    "offset_hz": 70.0,
+    "linear_hz_per_m": [
+      26.666666666666668,
+      -13.333333333333334,
+      6.666666666666667
+    ],
+    "quadratic_hz_per_m2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "map_path": null
+  },
+  "chemical_shift": {
+    "enabled": true
+  },
+  "susceptibility": {
+    "role_ppm": {
+      "lung": 6.0,
+      "air": 9.0,
+      "fat": 0.4
+    },
+    "b0_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "coarse_factor": 2,
+    "padding_factor": 2
+  },
+  "excitation": {
+    "b1_scale": 0.9,
+    "linear_per_m": [
+      0.3,
+      -0.2,
+      0.1
+    ],
+    "minimum": 0.5,
+    "maximum": 1.5,
+    "slice_profile": "cosine"
+  },
+  "acquisition": {
+    "readout_duration_ms": 0.4
+  },
+  "pulmonary": {
+    "tree_directory": "@prepared",
+    "waveforms": "@record",
+    "distensibility_per_mmhg": [
+      0.01,
+      0.015
+    ],
+    "delay_s": [
+      0.0,
+      0.0
+    ],
+    "flow_scale": 1.0,
+    "excursion_limit": 0.25,
+    "interface_width_m": 7.5e-05,
+    "profile_exponent": 4.0,
+    "grow_tree": true,
+    "connected_vessels": true,
+    "connected_distensibility_per_mmhg": [
+      0.003,
+      0.02,
+      0.01,
+      0.015
+    ],
+    "caval_ivc_fraction": 0.65,
+    "connected_attachment_gap_m": 0.01,
+    "connected_min_component_voxels": 64,
+    "pulsatility_scale": 1.0,
+    "compliance_closure": "circulation"
+  },
+  "cine_history": {
+    "lines_per_segment": 1,
+    "startup_cycles": 0,
+    "source_step_s": 0.02,
+    "transport_margin_m": 0.006,
+    "block_pulses": 16,
+    "checkpoint_history": true
+  },
+  "schema": 1,
+  "sequence": "pulse",
+  "field_t": 1.5,
+  "tr_ms": 200,
+  "te_ms": 2.0,
+  "flip_deg": 15.0,
+  "matrix": [
+    160,
+    160
+  ],
+  "fov_m": [
+    0.28,
+    0.28
+  ],
+  "slice_thickness_m": 0.008,
+  "slice_subsamples": 8,
+  "plane": null,
+  "phases": 1,
+  "start_time_s": 0.004,
+  "phase_duration_s": 0.798,
+  "views_per_segment": 160,
+  "noise_relative": 0.12,
+  "provenance": "Explicit pre-contrast cardiac saturation-recovery GRE through the shared Bloch/transport event engine. Nonselective90-degree saturation, spoiling,100ms recovery,15-degree excitation and TE2ms GRE. Source-bound anatomy, materials, pulmonary pulsation, coils, fields and complex noise retained. Gated single-echo Cartesian rows, ideal RF/spoiling and periodic source replay. Pre-contrast image; contrast-agent kinetics and perfusion maps are not simulated. Not a vendor TSE/EPI implementation or calibrated clinical acquisition. bSSFP remains the default.",
+  "pulse_sequence": {
+    "schema": 1,
+    "name": "saturation_recovery_gre",
+    "parameters": {
+      "echo_s": 0.002,
+      "excitation_deg": 15.0,
+      "saturation_deg": 90.0,
+      "saturation_s": 0.1
+    },
+    "events": [
+      {
+        "kind": "rf",
+        "flip_deg": "saturation_deg",
+        "phase_deg": 0.0,
+        "selective": false
+      },
+      {
+        "kind": "spoil"
+      },
+      {
+        "kind": "evolve",
+        "duration_s": "saturation_s",
+        "gradient_t_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "rf",
+        "flip_deg": "excitation_deg",
+        "phase_deg": 0.0,
+        "selective": true
+      },
+      {
+        "kind": "evolve",
+        "duration_s": "echo_s",
+        "gradient_t_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "adc",
+        "phase_deg": 0.0
+      },
+      {
+        "kind": "spoil"
+      }
+    ],
+    "variants": [
+      {
+        "name": "image",
+        "parameters": {}
+      }
+    ],
+    "max_step_s": 0.02,
+    "phase_increment_deg": 117.0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "ct-whole-model-config-v1",
+  "case": "{case}",
+  "heart": {
+    "path": "data/ct{case}-template/heart.npz",
+    "sha256": null
+  },
+  "fat": {
+    "path": "data/ct{case}-template/fat-best.npz",
+    "sha256": null
+  },
+  "settings": null,
+  "aortic_wall": {
+    "target_share_of_sys_art_compli": 0.65439672801636,
+    "factors": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "beats": {
+    "steps": 4000,
+    "checkpoint_every": 200,
+    "circulation": "periodic-lv"
+  },
+  "replay": {
+    "beat": "last"
+  },
+  "pad": {
+    "rule": "all-faces-v2"
+  }
+}

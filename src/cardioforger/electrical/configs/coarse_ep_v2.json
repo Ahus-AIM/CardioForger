@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "coarse-ep-nested-v2",
+  "provenance": "coarse_ep_v1 with the PMJ tissue current gain and atrial factor recalibrated on the main anatomy (frozen-geometry EP-only, first beat, coarse vs fine per-node activation): gain 250 (fine value) left the coarse ventricles +5.1 ms late (PMJ excitation of the larger coarse nodal capacitance) and the atria +1.8 ms late (His trigger late). Gain 400 with atrial factor 1.18*1.05: mean -0.09 ms, median |err| 0.89 ms, p95 2.88 ms. Ventricular factor 1.56 unchanged.",
+  "conductivity_scale": {
+    "1": 1.56,
+    "2": 1.56,
+    "3": 1.56,
+    "34": 1.56,
+    "35": 1.56,
+    "32": 1.239,
+    "33": 1.239,
+    "72": 1.239,
+    "73": 1.239,
+    "74": 1.239,
+    "75": 1.239,
+    "76": 1.239,
+    "77": 1.239,
+    "78": 1.239,
+    "79": 1.239,
+    "80": 1.239
+  },
+  "junctions": {
+    "endocardial_mm": null,
+    "tissue_radius_mm": null,
+    "tissue_current_gain": 400.0,
+    "note": "null keeps the fine conduction-system value; gain recalibrated for the coarse nodal capacitance"
+  },
+  "mapping": {
+    "reverse_policy": "minimum-extrapolation",
+    "reverse_tolerance": 0.0002,
+    "forward_policy": "containing-tissue"
+  }
+}

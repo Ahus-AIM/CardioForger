@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "sequence": "bssfp_flow",
+  "field_t": 1.5,
+  "tr_ms": 3.0,
+  "te_ms": 1.5,
+  "flip_deg": 60.0,
+  "matrix": [
+    160,
+    160
+  ],
+  "fov_m": [
+    0.24,
+    0.24
+  ],
+  "slice_thickness_m": 0.008,
+  "slice_subsamples": 8,
+  "plane": null,
+  "phases": 25,
+  "start_time_s": 20.8,
+  "phase_duration_s": 0.032,
+  "views_per_segment": 160,
+  "noise_relative": 0.03,
+  "flow": {
+    "t_inflow_s": 0.01,
+    "v_dephase_m_s": 0.5
+  },
+  "provenance": "Typical 1.5 T 2D cine bSSFP values (TR about 3 ms, TE about 1.5 ms, flip 60 deg, 8 mm slice, 1.5 mm in-plane) chosen as an illustrative default, not a scanner protocol. The plane is null: supply one or use --short-axis-fraction. All ny lines of a phase are placed in phase_duration_s (not a real segmented multi-beat timeline). Flow block (bssfp_flow): t_inflow_s = 0.010 and v_dephase_m_s = 0.5 are ASSUMED illustrative values for first-order inflow replacement and intravoxel dephasing, not Bloch results or gradient-waveform derivations; with 8 mm slices a through-plane speed of 0.8 m/s saturates the inflow factor."
+}

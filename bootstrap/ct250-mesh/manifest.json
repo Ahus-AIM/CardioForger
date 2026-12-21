@@ -1,0 +1,111 @@
+{
+ "format": "ct250-pack-v1",
+ "version": "ct250-mesh-20261214-v2",
+ "case": "250",
+ "level": 1,
+ "status": "experimental",
+ "description": "Finished case 250 mesh: the heart (joint-vessels-v5-cs), the epicardial fat and the seated coronary trees with their registry, so that a clone runs the whole model without the 2.5 h build. These files are what ct_mesh.rebuild makes from the pack ct250-inputs; the rebuild proof compares every hash. Derived mesh, not CT.",
+ "unpacks_to": "data/ct250-mesh",
+ "consumers": {
+  "joint-vessels-v5-cs.npz": "ct_mesh/configs/whole-model-case250.json (heart)",
+  "fat-best.npz": "ct_mesh/configs/whole-model-case250.json (fat)",
+  "trees/*": "viewer vessel registry, fat chain inputs (the rebuild makes them itself)",
+  "tagged-before-cs-stub.npz": "ct_mesh/stub_pose_stage.py (pre-stub template: the stock stub and volume repair stages give joint-vessels-v5-cs.npz from it)"
+ },
+ "licence": {
+  "licence": "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/); text in ../licenses/CC-BY-NC-4.0.txt",
+  "conditions": [
+   "non-commercial use only, with attribution",
+   "the heart chambers trace back to TotalSegmentator heartchambers_highres output (through the label maps of Hansen et al.): do not train segmentation models on them; commercial use needs a licence from the TotalSegmentator authors (https://backend.totalsegmentator.com/license-academic/)"
+  ],
+  "repository_licence": "see the repository LICENSE; it does not cover this data",
+  "derived_from": [
+   "ImageCAS CT behind case 250 (Zeng et al., Computerized Medical Imaging and Graphics 2023, arXiv 2211.01607), CC BY-NC 4.0 (https://www.kaggle.com/datasets/xiaoweixumedicalai/imagecas)",
+   "STACOM 2025 label maps built on ImageCAS CT (Hansen et al., STACOM 2025, arXiv 2510.06090; https://github.com/Bjonze/Public-Cardiac-CT-Dataset, MIT licence); heart chamber labels by TotalSegmentator heartchambers_highres under its academic licence",
+   "TotalSegmentator total task outputs (Wasserthal et al., https://doi.org/10.1148/ryai.230024; Apache-2.0) used for vena cava and pulmonary vein stubs"
+  ],
+  "contains_ct_image": false,
+  "original_ct_images": "never in Git",
+  "citations_required": [
+   "Hansen et al., STACOM 2025, arXiv 2510.06090",
+   "ImageCAS: Zeng et al., Computerized Medical Imaging and Graphics 2023, arXiv 2211.01607",
+   "Wasserthal et al., Radiology: Artificial Intelligence 2023, https://doi.org/10.1148/ryai.230024"
+  ],
+  "sources_checked": "2026-12-21"
+ },
+ "pack": "mesh",
+ "files": [
+  {
+   "name": "joint-vessels-v5-cs.npz",
+   "role": "finished heart (whole-model heart): joint-vessels-v5-cs",
+   "source_record": "ct_mesh.rebuild heart stage (clean-room rebuild bit-identical)",
+   "bytes": 23769205,
+   "sha256": "1fee704bf5e2578929542003e0457a92bd25835e0754f089f3becb74abf6fe71",
+   "payload": {
+    "file": "joint-vessels-v5-cs.npz.xz",
+    "bytes": 3214676,
+    "sha256": "7febd84a734c033f09528a19083be570ce931d6ee6b7cc3ce31451c6a7727a5f"
+   }
+  },
+  {
+   "name": "fat-best.npz",
+   "role": "finished epicardial fat (whole-model fat), shell fat",
+   "source_record": "ct_mesh.rebuild fat stage (shell fat, fat_chain/configs/fat.json)",
+   "bytes": 2935920,
+   "sha256": "3443bea9be1a0998566097a1509f83ac2f58b109c74d848472a5f7a9b7c1c81f",
+   "payload": {
+    "file": "fat-best.npz.xz",
+    "bytes": 1610692,
+    "sha256": "9c60f09b768087b82ace6e62c1149710c02ca08643522fab375e9dc12363547b"
+   }
+  },
+  {
+   "name": "trees/arterial-graph.npz",
+   "role": "seated, pruned coronary artery graph on the finished heart",
+   "source_record": "ct_mesh.rebuild coronary stage",
+   "bytes": 306096,
+   "sha256": "dd22bec550894e673fd8ba749b426dda577962ff5b45a5a69978d04985ca19f4",
+   "payload": {
+    "file": "trees/arterial-graph.npz.xz",
+    "bytes": 167196,
+    "sha256": "1db4409b73b8a82cdd273bd4f2ff1c81d8ba72726cc08607f2ec4295d2178ea8"
+   }
+  },
+  {
+   "name": "trees/venous-graph.npz",
+   "role": "seated, pruned coronary vein graph on the finished heart",
+   "source_record": "ct_mesh.rebuild coronary stage",
+   "bytes": 73664,
+   "sha256": "5505d7983c273778735b44944839b17b4c4ca988c7ac754722cbcdf8f86f9012",
+   "payload": {
+    "file": "trees/venous-graph.npz.xz",
+    "bytes": 40556,
+    "sha256": "ea7de604cc10c9c6b5c3aba2b4e5c650cf6594f59a63d8b0d37be9be9a1a00ae"
+   }
+  },
+  {
+   "name": "trees/vessel-registry.json",
+   "role": "vessel registry of the seated trees (tube roots of the fat chain)",
+   "source_record": "ct_mesh.rebuild coronary stage",
+   "bytes": 11210,
+   "sha256": "0af1453cf342b5a934a26cb970203e838059c37104b92670295fae1afa68b2f4",
+   "payload": {
+    "file": "trees/vessel-registry.json.xz",
+    "bytes": 3304,
+    "sha256": "953547cac3d6f968caba01c903b3418d674166ad940342ebcfd3c226188ceee4"
+   }
+  },
+  {
+   "name": "tagged-before-cs-stub.npz",
+   "role": "template heart before its coronary-sinus stub stage (input of the stub pose stage)",
+   "source_record": "ct_mesh.heart_pipeline stage_cs_stub: work/tagged_before_cs_stub.npz; the stock stub and volume repair stages reproduce joint-vessels-v5-cs.npz from it",
+   "bytes": 24229186,
+   "sha256": "245cf88accdae9eb0aada77e6f4e7eddfcca48a6115859ffbffebd1fd1db3142",
+   "payload": {
+    "file": "tagged-before-cs-stub.npz.xz",
+    "bytes": 3218356,
+    "sha256": "2ff28df3222864275820a61b84b017ba38e3ddb6fe57c62b9505ac96ca31186b"
+   }
+  }
+ ]
+}

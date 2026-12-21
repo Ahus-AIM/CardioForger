@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "high-systemic-resistance",
+  "title": "Raised systemic resistance",
+  "description": "At fixed pressure gradient systemic peripheral flow scales by 1/1.5; coupled pressure and output require beats.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/systemic-resistance-up"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "At fixed pressure gradient systemic peripheral flow scales by 1/1.5; coupled pressure and output require beats."
+  }
+}

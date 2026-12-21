@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "lv-eccentric-la-enlarged",
+  "title": "Eccentric LV hypertrophy with enlarged left atrium",
+  "description": "Eccentric LV hypertrophy with a dilated left atrium: LV cavity x1.7 with the wall at x0.8 (mass about x1.2, relative wall thickness about x0.65), LA volume x2.5 with conduction slowed about 25 % in its wall and Bachmann's bundle. The largest LV dilation this mesh accepts at that wall (x1.8 fails the mean-ratio gate at 0.028).",
+  "clinical_intent": "Volume-overload morphology (dilated cardiomyopathy / chronic regurgitation pattern) for imaging, signal and rhythm studies: low EF from geometry alone, enlarged LA with a long, V1-negative P wave. Unqualified: no regurgitant lesion or shunt, no re-unloading, material and cells unchanged, mitral annulus undilated.",
+  "overlays": {
+    "shape": {
+      "lv_volume_factor": 1.7,
+      "lv_wall_factor": 0.8,
+      "la_volume_factor": 2.5,
+      "la_conductivity_factor": 0.5625
+    }
+  },
+  "notes": [
+    "One beat from rest on main-root12-eef40541: LV EDV 426 ml, EF 33 %, peak LV pressure 172 mmHg (stroke volume into the unchanged Windkessel), LA 168-187 ml, P end 104 ms against 78 healthy."
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "lv_ef_pct_approx": 33,
+    "p_end_ms_approx": 104
+  }
+}

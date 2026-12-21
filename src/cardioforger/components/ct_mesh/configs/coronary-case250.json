@@ -1,0 +1,42 @@
+{
+  "case": "250",
+  "inputs_sha256": {
+    "heart": "1fee704bf5e2578929542003e0457a92bd25835e0754f089f3becb74abf6fe71",
+    "bores_json": "0a1d531591a5cf1e0ee48c256a65b9c9422d142ac4f80fd80cb06579f174a870",
+    "cs_stub_json": "0f253ba6e77e3360903a5690395626c43bd5552bff7e6b9a354a25bdfad5216a",
+    "tree": "4706fe00bfa052fdcd9c04da3b7ce9fac5b27dda34609e49cee331cc196a2735"
+  },
+  "tree": "data/ct250-inputs/inputs/tree.json",
+  "resample_max_edge_mm": 0.3,
+  "seat_rule": "envelope-v1",
+  "seat_check": {
+    "anchors": {
+      "venous": [
+        2401
+      ],
+      "arterial": [
+        2401
+      ]
+    },
+    "pins": [
+      "venous"
+    ],
+    "pin_blend_mm": 6,
+    "pin_extra_radii": 2.0,
+    "max_curvature_x_radius": 0.5,
+    "hold_terminal_mm": 18.0
+  },
+  "registry_text": {
+    "label": "coronary trees v5-cs",
+    "source_note": "v5 heart with passive CS stub (label 40), joint-vessels-v5-cs; trees seated by coronary_seat_check v5d (src-01f1e6e3)",
+    "seated_on": "joint-vessels-v5-cs (this mesh)",
+    "cs_root_note": "the venous trunk is rooted at the CS stub's free end ring (cap 187 on the stub end)",
+    "connections": {
+      "venous": {
+        "CS trunk": "stub end ring (passive CS stub, label 40)",
+        "two small cardiac veins": "own bores through the RA wall (2401/187)"
+      },
+      "arterial": "today's seating, no ostia"
+    }
+  }
+}

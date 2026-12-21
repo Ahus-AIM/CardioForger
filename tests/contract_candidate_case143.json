@@ -1,0 +1,109 @@
+{
+ "source": "r143/143/build/143/rebuild/preparation/143 (contract_candidate.json trimmed to the failed, the unknown and two passing checks; pipeline.json contract_candidate record)",
+ "pipeline_contract_candidate": {
+  "counts": {
+   "pass": 31,
+   "fail": 1,
+   "unknown": 2,
+   "info": 3
+  },
+  "passed": false,
+  "complete": false,
+  "failed": [
+   "epicardium_covers_outer_myocardium"
+  ],
+  "unknown": [
+   "surface_161_pad_face",
+   "reference_states"
+  ]
+ },
+ "contract_candidate": {
+  "counts": {
+   "pass": 31,
+   "fail": 1,
+   "unknown": 2,
+   "info": 3
+  },
+  "checks": [
+   {
+    "name": "surface_161_pad_face",
+    "status": "unknown",
+    "message": "added with the surround pad by a later stage",
+    "numbers": {},
+    "reference": null,
+    "legacy_known": false
+   },
+   {
+    "name": "epicardium_covers_outer_myocardium",
+    "status": "fail",
+    "message": "506 of 45846 myocardial boundary faces are in neither a cavity surface nor 160 and not on a vein stub wall (fraction 0.0110, limit 0.01); 2692 id-less faces (68.3 cm2) are stub walls and allowed, 506 (9.3 cm2) are not; id-less faces carry no contact and no pressure",
+    "numbers": {
+     "myocardial_boundary_faces": 45846,
+     "uncovered_total": 3198,
+     "uncovered": 506,
+     "uncovered_fraction": 0.01103694978842211,
+     "uncovered_by_label": {
+      "30": 291,
+      "32": 45,
+      "33": 170
+     },
+     "id_less_on_stub_walls": 2692,
+     "id_less_area_cm2": {
+      "stub_walls_allowed": 68.31561942674112,
+      "elsewhere": 9.344374756891892
+     },
+     "limit": 0.01
+    },
+    "reference": null,
+    "legacy_known": false
+   },
+   {
+    "name": "reference_states",
+    "status": "unknown",
+    "message": "no unloaded/inflated states: LoadUnloadedState must be switched off in the settings (core/case.py:77) and the solver starts from the mesh geometry",
+    "numbers": {},
+    "reference": null,
+    "legacy_known": false
+   },
+   {
+    "name": "inputs_well_formed",
+    "status": "pass",
+    "message": "66085 nodes, 277848 cells, 68075 triangles; repeated-node cells 0, unused nodes 0, degenerate triangles 0",
+    "numbers": {
+     "nodes": 66085,
+     "cells": 277848,
+     "triangles": 68075,
+     "cells_with_repeated_node": 0,
+     "nodes_in_no_cell": 0,
+     "degenerate_triangles": 0
+    },
+    "reference": null,
+    "legacy_known": false
+   },
+   {
+    "name": "positive_cell_volumes",
+    "status": "pass",
+    "message": "0 cells with volume <= 0, min 4.811e-12 m3, total 416.5 ml (prepare_case takes |det|/6, so an inverted cell would pass silently)",
+    "numbers": {
+     "nonpositive": 0,
+     "min_m3": 4.811367894026337e-12,
+     "total_ml": 416.5244770495886,
+     "ml_by_label": {
+      "30": 63.04752438791751,
+      "31": 100.09809039825412,
+      "32": 58.10770472049552,
+      "33": 50.41092962392679,
+      "34": 0.8502204211301617,
+      "35": 0.9094772375932187,
+      "36": 1.520555343966693,
+      "37": 1.0658405180538117,
+      "40": 93.25860211349665,
+      "2001": 47.25553228475415
+     }
+    },
+    "reference": null,
+    "legacy_known": false
+   }
+  ]
+ }
+}

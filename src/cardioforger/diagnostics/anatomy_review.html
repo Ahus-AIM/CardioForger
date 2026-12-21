@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitted anatomy review</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#182c3e;background:#eff3f6}
+*{box-sizing:border-box}body{margin:0}header,main{max-width:1480px;margin:auto;padding:24px}
+header{padding-bottom:8px}h1{font-size:28px;margin:8px 0}h2{font-size:20px}p{line-height:1.5}
+.tag{display:inline-block;border-radius:5px;background:#fff0c8;padding:5px 10px;font-size:13px}
+.panel,.card{background:white;border:1px solid #d4dce4;border-radius:10px;padding:16px;margin:12px 0;min-width:0}
+.controls{display:flex;gap:18px;flex-wrap:wrap;align-items:center}select,button{font:inherit;padding:7px;border:1px solid #b9c5d0;border-radius:5px;background:white}
+input[type=range]{width:230px}.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.view-title{margin:0 0 12px;font-size:17px}.picture{width:100%;position:relative;aspect-ratio:1;background:#f4f6f8}
+canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.axes{font-size:12px;color:#405a71;margin-top:8px}
+.readout{min-height:54px;padding:10px;background:#edf3f9;font-size:14px;margin-top:10px}
+.swatch{display:inline-block;width:13px;height:13px;border:1px solid #64768a;vertical-align:middle;margin-right:6px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;max-height:160px;overflow:auto}.legend button{font-size:12px;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.legend button.active{outline:2px solid #1773c4}table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}th,td{text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #e4e9ee;overflow-wrap:anywhere}
+.muted{color:#52687a;font-size:13px}.warn{color:#8b3400}.locators{display:flex;gap:10px;flex-wrap:wrap}.locator{width:120px;height:120px;background:#f4f7fa;border:1px solid #dae2ea}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.overview button{font-size:12px;text-align:left}.overview canvas{height:auto;aspect-ratio:1;margin-top:6px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}summary{cursor:pointer;font-weight:600}
+@media(max-width:780px){header,main{padding:14px}.views{grid-template-columns:1fr}h1{font-size:24px}.controls{gap:12px}}
+</style></head><body>
+<header><span class="tag">MODEL DIAGNOSTIC · REVIEW PENDING</span><h1>One fitted anatomy</h1>
+<p>CT-derived thorax and connected vessel labels with the saved simulated heart. Inspect boundaries, attachments and ownership before changing anatomy.</p>
+<div id="identity" class="muted"></div></header>
+<main>
+<section class="panel"><h2>Section overview</h2><div id="overview" class="overview"></div><p class="muted">Select a section to inspect it below. Colours identify model tissues; these are not scanner images.</p></section>
+<section class="panel"><div class="controls"><label>Section family <select id="group"></select></label>
+<label>Section <select id="section"></select></label><label>Browse <input type="range" id="slice" min="0" value="0"></label>
+<button id="reset">Reset overlays</button></div>
+<div class="controls" style="margin-top:14px"><label><input id="padding" type="checkbox"> Numerical padding</label>
+<label><input id="mesh" type="checkbox"> Older fitted-mesh boundaries (blue)</label>
+<label><input id="issues" type="checkbox" checked> Potential conflicts / unowned space</label>
+<label><input id="native" type="checkbox" checked> Native heart</label></div>
+<p class="muted">Orange: native anatomy over source lung/bone labels. Pink: fitted-heart construction space without a sampled native owner. These locate review questions; they do not prove exact intersections or defects.</p></section>
+<div class="views"><section class="card" id="baseline-card"><h2 class="view-title" id="baseline-title"></h2><div class="picture"><canvas id="baseline"></canvas></div><div class="readout" id="baseline-readout">Hover or tap to identify tissue.</div><div class="axes" id="baseline-axes"></div></section>
+<section class="card"><h2 class="view-title">Current candidate</h2><div class="picture"><canvas id="candidate"></canvas></div><div class="readout" id="candidate-readout">Hover or tap to identify tissue.</div><div class="axes" id="candidate-axes"></div></section></div>
+<section class="panel"><h2 id="view-name"></h2><p id="view-note"></p><div id="locator" class="locators"></div><p class="muted" id="plane"></p><h3>Tissues in this section</h3><p class="muted">Select a tissue to highlight it; select again to clear. Hover or tap a section for its source label and CT coordinates.</p><div id="legend" class="legend"></div></section>
+<section class="panel"><h2>Checks and unresolved work</h2><p id="gate" class="warn"></p><table><thead><tr><th>Check</th><th>Current result</th><th>Interpretation</th></tr></thead><tbody id="checks"></tbody></table><ul id="pending"></ul><details><summary>Localized sampled conflicts</summary><pre id="defects"></pre></details></section>
+<section class="panel"><h2>Source and limits</h2><ul id="limits"></ul><details><summary>Exact provenance and ownership</summary><pre id="provenance"></pre></details></section>
+</main>
+<script id="review-data" type="application/json">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const DATA=JSON.parse(document.getElementById('review-data').textContent), C=DATA.candidate, B=DATA.baseline||C;
+const $=id=>document.getElementById(id), cache=new Map();let selected=0, highlight=null, redraw=0;
+const groups=[...new Set(C.sections.map(s=>s.group))];
+function option(parent,text,value){const el=document.createElement('option');el.textContent=text;el.value=value;parent.append(el);}
+groups.forEach(g=>option($('group'),g,g));
+$('identity').textContent=`${C.context.name} · cardiac time ${C.time_s.toFixed(3)} s · reference position 0 · ${C.context.identity.slice(0,16)}`;
+$('baseline-title').textContent=DATA.baseline?'Recorded baseline (acceptance status in provenance)':'Initial baseline — unreviewed (same as candidate)';
+$('gate').textContent=C.gate;
+$('provenance').textContent=JSON.stringify({candidate:C.context,baseline:B.context,source_run:C.source_run,frame_index:C.frame_index,baseline_status:B.status,created_at:C.created_at},null,2);
+C.limits.forEach(v=>{const li=document.createElement('li');li.textContent=v;$('limits').append(li);});
+C.pending.forEach(v=>{const li=document.createElement('li');li.textContent=v;$('pending').append(li);});
+$('defects').textContent=JSON.stringify(C.audit,null,2);
+function family(){const entries=C.sections.map((v,i)=>[v,i]).filter(([v])=>v.group===$('group').value);$('section').replaceChildren();entries.forEach(([v,i])=>option($('section'),v.name,i));$('slice').max=entries.length-1;$('slice').value=0;selected=entries[0][1];render();}
+$('group').onchange=family;$('section').onchange=()=>{selected=+$('section').value;$('slice').value=$('section').selectedIndex;render();};
+$('slice').oninput=()=>{$('section').selectedIndex=+$('slice').value;selected=+$('section').value;render();};
+['padding','mesh','issues','native'].forEach(id=>$(id).onchange=render);
+$('reset').onclick=()=>{$('padding').checked=$('mesh').checked=false;$('native').checked=$('issues').checked=true;highlight=null;render();};
+async function img(uri){if(!cache.has(uri))cache.set(uri,new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=uri;}));return cache.get(uri);}
+async function decode(uri){const im=await img(uri),cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);return ctx.getImageData(0,0,cv.width,cv.height).data;}
+function rgba(hex){return hex.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16));}
+async function overview(){for(const name of ['Axial +0 mm','Coronal +0 mm','Sagittal +0 mm','A4C candidate','PLAX candidate','SAX mid','Aortic root','Pulmonary root']){
+ const index=C.sections.findIndex(s=>s.name===name);if(index<0)continue;const s=C.sections[index],b=document.createElement('button'),cv=document.createElement('canvas');b.textContent=name;b.append(cv);$('overview').append(b);cv.width=cv.height=C.image_size;
+ const pixels=await decode(s.ids),ctx=cv.getContext('2d'),out=ctx.createImageData(cv.width,cv.height);
+ for(let i=0;i<pixels.length;i+=4){const id=pixels[i]+256*pixels[i+1],t=C.tissues[id],c=t?rgba(t.color):[244,246,248];out.data.set([...c,255],i);}ctx.putImageData(out,0,0);
+ b.onclick=()=>{$('group').value=s.group;family();selected=index;$('section').value=index;$('slice').value=$('section').selectedIndex;render();$('group').scrollIntoView({behavior:'smooth',block:'start'});};}}
+async function draw(id,doc,token){const s=doc.sections[selected], cv=$(id), n=doc.image_size;cv.width=cv.height=n;
+ const [values,padding,background]=await Promise.all([decode(s.ids),decode(s.padding),decode(s.background)]);if(token!==redraw)return;
+ const ctx=cv.getContext('2d'), out=ctx.createImageData(n,n), ids=new Uint16Array(n*n);
+ for(let i=0;i<ids.length;i++){let v=values[4*i]+256*values[4*i+1];if(!$('native').checked&&v>=1000&&v<9000)v=background[4*i]+256*background[4*i+1];
+ const pad=padding[4*i]+256*padding[4*i+1];if($('padding').checked&&pad)v=pad;ids[i]=v;
+ const t=doc.tissues[v],color=t?rgba(t.color):[244,246,248], dim=highlight!==null&&v!==highlight;
+ for(let k=0;k<3;k++)out.data[4*i+k]=dim?Math.round(color[k]*0.2+255*0.8):color[k];out.data[4*i+3]=255;}
+ ctx.putImageData(out,0,0);for(const overlay of ['mesh','issues'])if($(overlay).checked){const im=await img(s[overlay]);if(token!==redraw)return;ctx.drawImage(im,0,0);}
+ // Physical scale, anchored in image pixels.
+ const mm=s.span_mm>150?50:20, len=n*mm/s.span_mm;ctx.fillStyle='#172c42';ctx.fillRect(16,n-24,len,3);ctx.font='13px system-ui';ctx.fillText(`${mm} mm`,16,n-31);
+ cv._ids=ids;cv._doc=doc;
+ $(id+'-axes').textContent=`Horizontal +u ${s.u.map(x=>x.toFixed(2)).join(', ')}; upward +v ${s.v.map(x=>x.toFixed(2)).join(', ')} in CT RAS. ${s.checks.pixel_spacing_mm.toFixed(3)} mm/pixel.`;
+}
+function inspect(event){const cv=event.currentTarget, r=cv.getBoundingClientRect(), n=cv.width;
+ const x=Math.max(0,Math.min(n-1,Math.floor((event.clientX-r.left)/r.width*n))), y=Math.max(0,Math.min(n-1,Math.floor((event.clientY-r.top)/r.height*n)));
+ if(!cv._ids)return;const doc=cv._doc,s=doc.sections[selected], id=cv._ids[y*n+x], t=doc.tissues[id];
+ const u=(x+.5-n/2)*s.span_mm/n,v=(n/2-y-.5)*s.span_mm/n,p=s.origin.map((c,k)=>c+u*s.u[k]+v*s.v[k]);
+ $(cv.id+'-readout').textContent=`${t?t.name:'Hidden native region'} · ${t?t.owner:'not shown'} · label ${id} · CT RAS ${p.map(x=>x.toFixed(1)).join(', ')} mm`;
+}
+['baseline','candidate'].forEach(id=>{$(id).onpointermove=inspect;$(id).onclick=inspect;});
+function row(a,b,c){const tr=document.createElement('tr');[a,b,c].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td);});$('checks').append(tr);}
+function locators(s){$('locator').replaceChildren();for(const [name,ix,iy] of [['Axial · R/A',0,1],['Coronal · R/S',0,2],['Sagittal · A/S',1,2]]){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 120 120');svg.classList.add('locator');
+ function el(tag,attrs){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));svg.append(e);return e;}
+ const text=el('text',{x:5,y:14,'font-size':10});text.textContent=name;
+ // Fixed 300 mm reference-heart-centred locator; red projected section rectangle.
+ const c=C.sections.find(x=>x.name==='Axial +0 mm').origin, project=p=>[60+(p[ix]-c[ix])*.28,70-(p[iy]-c[iy])*.28];
+ el('rect',{x:18,y:28,width:84,height:84,fill:'#dfe9ee',stroke:'#90a6b5'});
+ const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>project(s.origin.map((v,k)=>v+(a*s.u[k]+b*s.v[k])*s.span_mm/2)));
+ el('polygon',{points:corners.map(p=>p.join(',')).join(' '),fill:'#f37d5830',stroke:'#bd4a27','stroke-width':1.5});
+ el('circle',{cx:project(s.origin)[0],cy:project(s.origin)[1],r:2.5,fill:'#bd4a27'});$('locator').append(svg);
+}}
+async function render(){const token=++redraw,s=C.sections[selected];$('view-name').textContent=s.name;$('view-note').textContent=s.note;
+ $('plane').textContent=`Section origin CT RAS: ${s.origin.map(x=>x.toFixed(2)).join(', ')} mm. Locators show the section in a fixed 300 mm reference box centred on the heart; they are not organ contours.`;
+ locators(s);$('legend').replaceChildren();for(const id of s.tissues){const t=C.tissues[id];if(!t)continue;const b=document.createElement('button'),sw=document.createElement('span');sw.className='swatch';sw.style.background=t.color;b.append(sw,document.createTextNode(t.name));b.classList.toggle('active',highlight===id);b.onclick=()=>{highlight=highlight===id?null:id;render();};$('legend').append(b);}
+ $('checks').replaceChildren();row('Slice: potential lung/bone overlap',s.checks.potential_lung_bone_conflict_pixels+' pixels','Source-label overlap; review in 3D before classifying a defect.');
+ row('Slice: unowned construction space',s.checks.unowned_construction_pixels+' pixels','May include cardiac-phase gaps or rasterization; inspect.');
+ row('Slice: open cavity cut lines',JSON.stringify(s.checks.open_cavity_section_lines),'Open cuts are not artificially filled.');
+ row('Whole frame: native centroids in lung/bone',C.audit.centroids_in_lung_or_bone,'Sampled locations in the defect inventory; not exact intersection volume.');
+ row('Whole frame: orientation reversals',C.audit.orientation_reversals,'Relative to prepared initial tetrahedra; no continuous-time claim.');
+ row('Attachments, exact clearance, acoustic window','UNKNOWN / pending','These have not passed a qualification gate.');
+ try{await Promise.all([draw('candidate',C,token),draw('baseline',B,token)]);document.body.dataset.ready='true';}catch(e){$('gate').textContent='Image decoding failed: '+e.message;throw e;}}
+family();overview();
+</script></body></html>

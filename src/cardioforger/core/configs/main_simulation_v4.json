@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "coupled-conduction-shell-flow-v4",
+  "description": "Original v1 equations, outer timestep and execution, with existing bounded reduced-valve substep recovery enabled for admissible nonlinear failures in coarse-flow trials. Original acceptance gates remain; v1 retains the trial-recovery reference.",
+  "seed_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped"
+  },
+  "run_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped",
+    "shell-valves": "both",
+    "shell-valve-preset": "v2",
+    "shell-mitral-modulus-factor": 0.1,
+    "export-every": 4,
+    "checkpoint-every": 100,
+    "passive-valve-trial-recovery": "substep"
+  },
+  "run_flags": [
+    "allow-newmark-policy-change",
+    "allow-activation-sequence-change"
+  ]
+}

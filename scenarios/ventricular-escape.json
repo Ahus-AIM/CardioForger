@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "ventricular-escape",
+  "title": "Ventricular escape rhythm, sinus arrest",
+  "description": "Sinus arrest with an idioventricular escape rhythm at 35 bpm: the sinus node is silent and a left ventricular mid-septal endocardial focus (6 mm disc, near the Purkinje network) fires every 1.714 s, first at 0.60 s.",
+  "clinical_intent": "No P waves, a long pause, then a wide slow escape QRS that reaches the Purkinje network retrogradely from the septum. Reduced mechanism experiment: fixed-rate focus, no AV-nodal or junctional escape (the AV node has no overlay yet); no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "stimulation": {
+      "sinus": {"enabled": false},
+      "ventricular_foci": [
+        {
+          "name": "lv_septal_escape",
+          "chamber": "LV",
+          "wall": "septal",
+          "height": 0.5,
+          "angle_deg": 0,
+          "radius_mm": 6.0,
+          "period_s": 1.714,
+          "offset_s": 0.60
+        }
+      ]
+    }
+  },
+  "notes": ["A 2.4 s run (--steps 2400) holds the pause and two escape beats."],
+  "expected_signature": {"status": "experimental", "ventricular_rate_bpm_approx": 35, "p_waves": "absent"}
+}

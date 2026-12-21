@@ -1,0 +1,8 @@
+{
+  "format": "prepared-coronary-tree-v1",
+  "network": "cardiac/coronary-default/s0011-v9-coronary/network/vascular.json",
+  "network_sha256": "a8293bcc6be33ba6aa0cffc88591d2d385cacad8b2a97438cc8b98da2ac4100c",
+  "reference_sha256": "f122a0e68ddc5061ace469f5cb97c947e018182ae842cab72fa6307d87da384f",
+  "plaque": [],
+  "provenance": "Source-bound synthetic branched coronary tree with approximating B-spline motion and prepared perivascular fat. No coronary flow or wall mechanics."
+}

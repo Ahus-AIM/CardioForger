@@ -1,0 +1,16 @@
+{
+  "format": "fitted-anatomy-context-v1",
+  "name": "root12-s0011-pericardium-default",
+  "chest": "cardiac/pericardium-default/root12-chest",
+  "labels": "cardiac/pericardium-default/root12-labels",
+  "case": "data/main-root12-eef40541/prepared/mechanics/case.npz",
+  "provenance": "Pinned root12 fitted chest and labels, archived from main c01bce96; source geometry unchanged. For requested default continuous pericardial promotion.",
+  "identities": {
+    "case_fingerprint": "72a4020a794da62a877d586511436f7bac128b1c0c57fd06f859ad43e02b8056",
+    "chest_decoded_sha256": "b13f0ae77db5bc759127e96b613caaa66f6fc14bbebe2318e289366aae9adadc",
+    "labels_decoded_sha256": "35375915c51f9fe4db9ff160d2784c38b643f1e470c768f55e7c0e069544dd82",
+    "label_table_sha256": "85353f9b0bdd1a75c4f3af9785b48e94bca217a97b846e3ef6f55c5b8517ae7d",
+    "chest_manifest_sha256": "7f4282883f445b3f4696abf25aa6b5eb11fff1066dfb0cc655d8c717a85317ab",
+    "labels_manifest_sha256": "f81987c7c72d25d9a26692f399105e08f9355846ff805e4c45e0898206465e82"
+  }
+}

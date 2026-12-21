@@ -1,0 +1,13 @@
+{
+  "format": "ct-vessel-table-v1",
+  "vessels": [
+    {"name": "AO", "kind": "aorta", "cap": 176, "lumen": 175, "ring": [35, 31]},
+    {"name": "PA", "kind": "pulmonary_artery", "cap": 177, "lumen": 178, "ring": [34, 30]},
+    {"name": "SVC", "kind": "vein", "cap": 181, "lumen": 132},
+    {"name": "IVC", "kind": "vein", "cap": 182, "lumen": 132},
+    {"name": "PV1", "kind": "vein", "cap": 183, "lumen": 133},
+    {"name": "PV2", "kind": "vein", "cap": 184, "lumen": 133},
+    {"name": "PV3", "kind": "vein", "cap": 185, "lumen": 133},
+    {"name": "PV4", "kind": "vein", "cap": 186, "lumen": 133}
+  ]
+}

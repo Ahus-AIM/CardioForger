@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "provenance": "Illustrative proximal-conduction template on the fixed conduction_system_v1 graph: His1.08, bundle1.25, fascicle1.8 and distal3.0m/s calibration targets. Native one-case AV-node EP evidence gives AH80.71ms, HV36.19ms and RV-LV onset4.86ms with76.26ms total ventricular activation. These are template priors, not measured human class velocities or a patient fit. Clinical timing priors and the mammalian proximal/free-running distinction inform the experiment; retain the original measured cable calibration and explicit fixed-graph preparation.",
+  "class_velocity_m_s": {
+    "his": 1.08,
+    "bundle": 1.25,
+    "fascicle": 1.8,
+    "distal": 3.0
+  }
+}

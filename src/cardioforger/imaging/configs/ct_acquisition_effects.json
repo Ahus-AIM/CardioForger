@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source_to_isocenter_m": 0.6,
+  "source_to_detector_m": 1.1,
+  "isocenter_m": [
+    0.012,
+    -0.039,
+    -0.011
+  ],
+  "detector_rows": 64,
+  "detector_cols": 128,
+  "detector_pitch_m": [
+    0.002,
+    0.002
+  ],
+  "projections": 200,
+  "rotation_time_s": 0.28,
+  "start_time_s": 0.1,
+  "kvp": 120,
+  "photons_per_ray": 100000.0,
+  "noise": true,
+  "start_angle_rad": 0.0,
+  "scan": "short",
+  "sources": 1,
+  "spectrum": "poly",
+  "spectrum_bins": 10,
+  "filtration_mm_al": 6.0,
+  "water_correction": true,
+  "detector": {
+    "blur_sigma_px": 0.4,
+    "electronic_noise_counts": 5.0
+  },
+  "provenance": "EXPERIMENTAL assumed 120 kVp short-scan first approximations. Quadratic Al bowtie and Al-equivalent heel ramp, thickness-weighted two-Gaussian count-domain scatter, four midpoint samples over 0.5 ms. Not a calibrated scanner/anode/scatter model. Needs saved frames covering every exposure and explicit iodine materials for iodine.",
+  "scatter": {
+    "strength": 0.1,
+    "sigma_m": 0.02,
+    "thickness_scale_m": 0.1
+  },
+  "fluence_profile": {
+    "bowtie_mm_al": 4.0,
+    "heel_mm_al": 1.0
+  },
+  "exposure": {
+    "duration_s": 0.0005,
+    "samples": 4
+  }
+}

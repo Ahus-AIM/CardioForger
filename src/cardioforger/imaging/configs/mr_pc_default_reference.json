@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "sequence": "pc",
+  "field_t": 1.5,
+  "tr_ms": 3.0,
+  "te_ms": 1.5,
+  "flip_deg": 60.0,
+  "matrix": [
+    160,
+    160
+  ],
+  "fov_m": [
+    0.24,
+    0.24
+  ],
+  "slice_thickness_m": 0.008,
+  "slice_subsamples": 8,
+  "plane": null,
+  "phases": 25,
+  "start_time_s": 20.8,
+  "phase_duration_s": 0.032,
+  "views_per_segment": 160,
+  "noise_relative": 0.03,
+  "provenance": "Phase-contrast variant of the illustrative 1.5 T cine default (same timing, matrix and slab as mr_bssfp_cine_default.json; plane null). venc_m_s = 1.5 is an ASSUMED velocity-encoding range typical of aortic flow (speeds above it alias); direction through_plane encodes the slice-normal velocity. Eulerian blood (no flow block): the voxel velocity of the saved left-heart field sets the phase pi v / venc, magnitude uses the bSSFP steady-state stand-in. Add blood_model = lagrangian plus a lagrangian block to encode the velocity of advected particles at the readout instant instead. Instantaneous-velocity encoding: no gradient waveforms, acceleration or displacement during the encoding.",
+  "pc": {
+    "venc_m_s": 1.5,
+    "direction": "through_plane"
+  }
+}

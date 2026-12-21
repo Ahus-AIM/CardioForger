@@ -1,0 +1,47 @@
+{
+  "case": "{case}",
+  "inputs_sha256": {
+    "heart": null,
+    "bores_json": null,
+    "cs_stub_json": null,
+    "tree": null
+  },
+  "tree": null,
+  "resample_max_edge_mm": 0.3,
+  "seat_check": {
+    "anchors": {
+      "venous": [
+        2401
+      ],
+      "arterial": [
+        2401
+      ]
+    },
+    "pins": [
+      "venous"
+    ],
+    "pin_blend_mm": 6,
+    "pin_extra_radii": 2.0,
+    "max_curvature_x_radius": 0.5,
+    "hold_terminal_mm": 18.0
+  },
+  "registry_text": {
+    "label": "coronary trees case {case} (template route)",
+    "source_note": "Case {case}: atlas-generated trees on the heart fitted from the case 250 template, seated by coronary_seat_check; sinus_connection connect_or_trim",
+    "seated_on": "case {case} fitted mesh",
+    "cs_root_note": "the stub's free end ring; the sinus trunk is connected to it when the terminal rule accepts it, else delivered unconnected (sinus_connection in the record)",
+    "connections": {
+      "venous": {
+        "CS trunk": "stub end ring (passive CS stub, label 40), or withheld (see sinus_connection)",
+        "two small cardiac veins": "own bores through the RA wall (2401/187)"
+      },
+      "arterial": "today's seating, no ostia"
+    }
+  },
+  "inputs_note": "Inputs are derived per build (fitted heart, its bores.json and cs_stub.json, an atlas tree chosen by the QA gate): the chain records their sha256 in coronary-chain.json.",
+  "sinus_connection": "connect_or_trim",
+  "opening_field": {
+    "max_distance_mm": 30
+  },
+  "stub_ring_rule": "bounded_arc"
+}

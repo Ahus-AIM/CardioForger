@@ -1,0 +1,123 @@
+{
+  "coils": {
+    "count": 8,
+    "geometry": "loop",
+    "ring_radius_m": 0.3,
+    "ring_start_deg": 0.0,
+    "sigma_m": null,
+    "loop_radius_m": 0.08,
+    "b0_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "acceleration": 1,
+    "acs_lines": 0,
+    "shading_correction": 0.7
+  },
+  "off_resonance": {
+    "offset_hz": 70.0,
+    "linear_hz_per_m": [
+      26.666666666666668,
+      -13.333333333333334,
+      6.666666666666667
+    ],
+    "quadratic_hz_per_m2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "map_path": null
+  },
+  "chemical_shift": {
+    "enabled": true
+  },
+  "susceptibility": {
+    "role_ppm": {
+      "lung": 6.0,
+      "air": 9.0,
+      "fat": 0.4
+    },
+    "b0_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "coarse_factor": 2,
+    "padding_factor": 2
+  },
+  "excitation": {
+    "b1_scale": 0.9,
+    "linear_per_m": [
+      0.3,
+      -0.2,
+      0.1
+    ],
+    "minimum": 0.5,
+    "maximum": 1.5,
+    "slice_profile": "cosine"
+  },
+  "acquisition": {
+    "readout_duration_ms": 0.92
+  },
+  "pulmonary": {
+    "tree_directory": "@prepared",
+    "waveforms": "@record",
+    "distensibility_per_mmhg": [
+      0.01,
+      0.015
+    ],
+    "delay_s": [
+      0.0,
+      0.0
+    ],
+    "flow_scale": 1.0,
+    "excursion_limit": 0.25,
+    "interface_width_m": 7.5e-05,
+    "profile_exponent": 4.0,
+    "grow_tree": true,
+    "connected_vessels": true,
+    "connected_distensibility_per_mmhg": [
+      0.003,
+      0.02,
+      0.01,
+      0.015
+    ],
+    "caval_ivc_fraction": 0.65,
+    "connected_attachment_gap_m": 0.01,
+    "connected_min_component_voxels": 64,
+    "pulsatility_scale": 1.0,
+    "compliance_closure": "circulation"
+  },
+  "cine_history": {
+    "lines_per_segment": 14,
+    "startup_cycles": 2,
+    "source_step_s": 0.02,
+    "transport_margin_m": 0.006,
+    "block_pulses": 16,
+    "checkpoint_history": true
+  },
+  "schema": 1,
+  "sequence": "bssfp_flow",
+  "field_t": 1.5,
+  "tr_ms": 2.8,
+  "te_ms": 1.4,
+  "flip_deg": 60.0,
+  "matrix": [
+    160,
+    160
+  ],
+  "fov_m": [
+    0.28,
+    0.28
+  ],
+  "slice_thickness_m": 0.008,
+  "slice_subsamples": 8,
+  "plane": null,
+  "phases": 20,
+  "start_time_s": 0.004,
+  "phase_duration_s": 0.0399,
+  "views_per_segment": 160,
+  "noise_relative": 0.0791,
+  "provenance": "Declared clinical-timing variant of mr_cine_default.json (; the default is unchanged. Timing follows breath-hold 1.5 T bSSFP cine practice: TR 2.8 ms with TE = TR/2 (Campbell-Washburn et al., J Cardiovasc Magn Reson 2020, 'A comparison of cine CMR imaging at 0.55 T and 1.5 T', Table 1: 1.5 T TR 2.79 ms, TE 1.2 ms, flip 50, 1085 Hz/pixel, 8 mm slice, 28 ms temporal resolution); receiver bandwidth 1085 Hz/pixel = readout duration 0.92 ms for the sampling (default: 0.4 ms, 2.5 kHz/pixel); 14 lines per segment = 39.2 ms temporal resolution (SCMR 2020 protocols, Kramer et al., J Cardiovasc Magn Reson 22:17: 45 ms or better; 14 x 2.8 ms fits the 39.9 ms phase window), 12 acquisition beats; noise_relative scaled by sqrt(1085/2500) from the default 0.12 (white noise SD per sample goes with the square root of the bandwidth at fixed signal); flip angle 60 degrees, matrix, FOV, slice, phases, coils, B0, B1 and materials unchanged. Not set by the cited sources: flip angle, FOV, coil model. Selected continuous-history MR realism default (. Source-bound circulation and prepared vessel tree required. Noise0.12, blood PD0.93,70Hz shim,160x160 over280mm,8mm slice; analytic coils/B0/B1,chemical shift,susceptibility and finite-voxel vessel occupancy. Priors and periodic saved-window repetition remain uncalibrated; no clinical qualification. Selected stronger pulmonary pulsation (5 November): history-centred flow variation4x, distal/central sensitivity16x/64x,49% area bound; normal blood material. Imaging appearance prior, no circulation feedback."
+}

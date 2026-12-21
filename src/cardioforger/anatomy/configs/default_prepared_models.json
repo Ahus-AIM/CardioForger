@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "v1_reference": "main-root12",
+  "models": [
+    {
+      "name": "v2-root12-s090",
+      "model_version": 2,
+      "case_fingerprint": "4dddcb1d79ffed7d650562a548190475764a7716639116c46e3b893b0bdfb5b1",
+      "model": "cardiac/anatomy-v2-default/s0011-v2-intraventricular/model.json",
+      "artery_stations": {"aortic": 53.0, "pulmonary": 61.0},
+      "artery_collars_mm": {"pulmonary": 16.0},
+      "default": true
+    },
+    {
+      "name": "main-root12",
+      "model_version": 1,
+      "case_fingerprint": "72a4020a794da62a877d586511436f7bac128b1c0c57fd06f859ad43e02b8056",
+      "model": "cardiac/coronary-default/s0011-v10-intraventricular/model.json",
+      "default": false
+    },
+    {
+      "name": "main-root12-s0076-scale095",
+      "model_version": 1,
+      "case_fingerprint": "46dfaa8cc318d290007c84383fa46c3a9e3c13cfd8b93073c34572ac5fc8e5d6",
+      "model": "cardiac/coronary-default/s0076-v10-intraventricular/model.json",
+      "default": false
+    },
+    {
+      "name": "frozen-root11",
+      "model_version": 1,
+      "case_fingerprint": "08de49ce1d333f7ec78927840991203ba4e2520dce4e52aa85fbc2638b5680be",
+      "model": "cardiac/pericardium-default/root11-model-v6-intraventricular/model.json",
+      "default": false
+    }
+  ],
+  "provenance": "the default is the layered anatomical model v2 (fitted-anatomical-model-v2, docs/layered-anatomy.md): exact moving simulated heart at heart scale 1.0 in the s0011 chest scaled to fit (chest_scale auto, 0.80-1.20; the 0.90 heart of the 20 November promotion is the same similarity, 1/0.90 of the chest), the eight great vessels as tubes clamped to the heart, pericardium v2, no simulation placeholder classes. The registry default is the entry with default true; refit after a new simulation with `cardioforger fit-anatomy` (fit_defaults below), add the entry and move the flag here, nowhere else. The v1 entries remain for the exact native cases of historical galleries. Earlier history of the v1 default: Selected continuous pericardium. Live imaging now retains recorded per-triangle finite leaflet thickness; frozen prepared model metadata and arrays retain their original 1.5 mm policy. Exact matching native case required; no root11/root12 substitution. Original prepared models remain explicit path references. shared source-bounded connectivity, reduced trabeculae and saved-anchor subvalvular detail; current continuous-history MR defaults use source-bound waveforms. CT/MR partition has no acoustic qualification. regenerate shared CT/MR pulmonary background with only14mm growth, preserving native vessels and all other tissue classes; US volume retains its recorded anatomy. the same regeneration also carried into the CT/MR pericardial owner's copy of the volume codes, which had kept the retired fine branches around the heart and hila; volume identical. (model-v4): the volume's frozen copy of the native vein stubs/plugs takes its vein lumen, so pulmonary veins and cavae reach their open atrial mouths; 20735 voxels differ from model-v3. (model-v6, identity a701e583): built from model-v4 by reconstruct_anatomy.py prepare-model (vessel post-pass in both positions from one tree, chest remainder tissue, strict audit raw+effective); lumens face-connected, trunks >= 3 mm radius carry their own wall, no soft_tissue-role voxels. (model-v7, identity 2ae8b058): built from model-v4 by the same chain; surround rule 10 lets lung cover the lateral pericardium (pleural contact) except, in us, the probe-to-heart sector paths of the five named echo views (anatomy/configs/us_window_poses.json) grown by 5 mm. branched synthetic coronary tree with endpoint-constrained approximating spline motion, shared surrounding-tissue transport and prepared perivascular fat envelope; all six strict CT/MR and US anatomy audits pass across s0011/s0024/s0076. Each scanner protocol retains its own sampling. Source-bound historical models, captures, banks and checkpoints retain their identities. Continuous moving wall clearance and clinical coronary realism remain unqualified.",
+  "fit_defaults": {
+    "asset": "cardiac/anatomy-v2-cover/chest-asset",
+    "inherit_from": "bootstrap/fit-recipes-v1/inherit.json",
+    "heart_scale": 1.0,
+    "chest_scale": "auto"
+  }
+}

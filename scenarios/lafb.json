@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "lafb",
+  "title": "Left anterior fascicular block",
+  "description": "lbb_anterior disabled, including its LV distal seed connections; other fascicles retained. Axis/ECG phenotype requires integrated qualification.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/left-anterior-fascicle-block"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "lbb_anterior disabled, including its LV distal seed connections; other fascicles retained. Axis/ECG phenotype requires integrated qualification."
+  }
+}

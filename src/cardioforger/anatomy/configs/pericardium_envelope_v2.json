@@ -1,0 +1,104 @@
+{
+  "policy": "pericardium-composition-v2",
+  "schema": 2,
+  "status": "experimental",
+  "provenance": "Regional epicardial fat and pericoronary fat measured on 100 ImageCAS coronary CT angiography cases (tissue report artifacts/cardiac/anatomy-rework/tissue-composition/report.md, metrics.json; edge-corrected primary run). Caveats of that report apply: dilated annotations, 0.68 mm offset between mask surface and lumen edge, cardiac phase differs by case, no pericardium label (the ray reach counts contiguous extrapericardial fat). Regional thicknesses are used as ratios; the absolute fat volume is an input of the preparation. Fluid and sac thickness remain the illustrative priors of the default recipe.",
+  "evidence": "artifacts/cardiac/anatomy-rework/tissue-composition/metrics.json; artifacts/cardiac/anatomy-rework/composition/metrics.json",
+  "envelope": {
+    "fluid_volume_ml": 25.0,
+    "sac_mm": 0.9,
+    "closing_mm": 3.0,
+    "smoothing_mm": 0.7,
+    "integration_samples": 3
+  },
+  "fat": {
+    "region_thickness_mm": {
+      "av_groove": 7.05,
+      "iv_groove": 1.91,
+      "rv_free_wall": 15.26,
+      "lv_apex": 12.37,
+      "lv_lateral": 1.07,
+      "lv_anteroinferior": 0.75,
+      "atria": 4.73
+    },
+    "av_groove_sigma_mm": 5.0,
+    "av_locus_offset_mm": 7.0,
+    "iv_groove_sigma_mm": 3.5,
+    "apex_fraction_range": [
+      0.62,
+      0.88
+    ],
+    "lateral_cosine_range": [
+      0.2,
+      0.8
+    ],
+    "seed_smoothing_mm": 1.8,
+    "envelope_closing_mm": 6.0,
+    "volume": {
+      "default_target_ml": 66.0,
+      "tolerance": 0.02,
+      "reference_epicardial_area_cm2": 490.8,
+      "rule": "The fat volume is an explicit input of the preparation (the chest's own measurement: fat-window voxels inside the CT pericardium label, 66 mL for s0011, used as is for the 0.90 heart of that chest). A global gain on the regional thickness is solved so the volume of fat (epicardial layer plus pericoronary swellings) meets it within the tolerance; the regional values below are ratios between regions. The reference area scales only the fluid-film volume."
+    },
+    "targets_mm": {
+      "av_groove": 6.47,
+      "iv_groove": 6.85,
+      "rv_free_wall": 6.64,
+      "lv_apex": 5.52,
+      "lv_lateral": 1.92,
+      "lv_anteroinferior": 2.61,
+      "atria": 2.67
+    },
+    "targets_note": "targets_mm: ImageCAS median over 100 cases of the mean ray thickness per region (tissue report, edge-corrected); the report's ray reach counts contiguous extrapericardial fat and so overestimates label-confined fat about threefold. They are used as ratios between regions only. region_thickness_mm: nominal relative prior at the epicardium, tuned by fixed-point iteration so that the report's ray algorithm on the s0011 root12 heart at unit gain returns the target ratios (the ray regions overlap and the surface fields are smoothed). Absolute thickness follows from the volume target; it is not rescaled with the heart.",
+    "regional_pattern": "The regional distribution of the fat volume is an input of the preparation (regional_fat_share, a chest asset measures it on its own CT inside the pericardium, e.g. composition/fat_pattern_s0011.json). Without it the nominal region_thickness_mm below (ImageCAS ray-reach ratios) are the documented fallback; they were fitted for the earlier, thinner swellings and are not re-tuned."
+  },
+  "fluid": {
+    "scale_with_area": true,
+    "weight_base": 0.6,
+    "weight_gain": 0.8,
+    "weight_saturation_mm": 5.0
+  },
+  "coronary": {
+    "fat_fraction_by_path_mm": {
+      "edges": [
+        10.0,
+        30.0,
+        60.0
+      ],
+      "values": [
+        0.53,
+        0.59,
+        0.53,
+        0.44
+      ]
+    },
+    "fat_fraction_on_lv_myocardium": 0.25,
+    "fat_fraction_thin": 0.28,
+    "thin_lumen_radius_mm": 0.6,
+    "gap_to_myocardium_mm": {
+      "proximal": 3.0,
+      "lv_myocardium": 0.8,
+      "thin": 0.3
+    },
+    "proximal_path_mm": 100.0,
+    "margin_mm_per_fat_fraction": 4.5,
+    "margin_noise": 0.35,
+    "margin_noise_length_mm": 8.0,
+    "union_blend_mm": 2.5,
+    "lift_smoothing_mm": 6.0,
+    "ostium": {
+      "extension_mm": 5.0,
+      "exit_margin_mm": 3.0,
+      "wall_neighbourhood_mm": 4.0,
+      "radius_scale": 1.15
+    },
+    "max_lift_mm": 4.0,
+    "margin_min_mm": 0.6,
+    "bridge": {
+      "step_mm": 0.5,
+      "stride_mm": 2.0,
+      "extra_radius_mm": 0.0
+    }
+  },
+  "restoration": "Pinned source labels under the removed procedural layers, as the default recipe. Eligibility is the union of the source model's generic and procedural cells and the cells the fat, film and sac reach over lung or generic tissue."
+}

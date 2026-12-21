@@ -1,0 +1,92 @@
+{
+  "input_heart": "data/ct250-inputs/inputs/pressure-heart-original.npz",
+  "input_sha256": "7f807f45800b773ee332b88a147a13891048b97065defc178f0d495e0bfed92a",
+  "arch": "data/ct250-inputs/inputs/arch-250.json",
+  "arch_sha256": "e8153c93b3171f4346c64ba4f4f9ca0efa0cb4f8ac9b854bc1e7dab3d580b0a0",
+  "arch_wall": "data/ct250-inputs/inputs/arch-wall-250.npz",
+  "arch_wall_sha256": "0c8194863727a7754db9f9f32666a606277e575dd8c8e214f175d24af4a8441e",
+  "remesh": {
+    "size_scale": 1.7,
+    "hmin_mm": 0.6
+  },
+  "fill_pits": {},
+  "fit_on": "remesh",
+  "collar_s_mm": 76,
+  "tube": [
+    0.8,
+    0.5
+  ],
+  "aorta_env": {
+    "ROOT_T_SIGMA": "15",
+    "OUTER_WIDE": "4,20",
+    "OUTER_HAUSD": "0.25"
+  },
+  "rim_mm": 20,
+  "sliver_zone": {"centre_mm": [21.7, -164.5, 235.4], "radius_mm": 8.0},
+  "root": {
+    "fit_overreach_stations": 8,
+    "annulus_radius_reference_mm": 14.9368072329063,
+    "sinus_fade_mm": [22.0, 35.0],
+    "size_knots_mm": [0.0, 20.0, 40.0]
+  },
+  "stubs": [
+    "PA",
+    "IVC",
+    "SVC",
+    "PV1",
+    "PV2",
+    "PV3",
+    "PV4"
+  ],
+  "stub_repair_passes": 2,
+  "remesh_note": "RemeshParameters defaults: hausd_mm 0.3, ventricular exterior (labels 30, 31) at 0.1; size_scale/hmin as the first remesh",
+  "case": "250",
+  "volume_gate": {
+    "enforce": true
+  },
+  "bores": {
+    "sides_min": 8,
+    "sides_max": 10,
+    "zone_mm": 2.5,
+    "margin_mm": 0.15,
+    "host_web_mm": 2.0,
+    "valve_clearance_mm": 2.0,
+    "min_web_mm": 1.0,
+    "max_shift_mm": 0.1,
+    "min_vessel_clearance_mm": 0.05
+  },
+  "bores_note": "openings drilled by rule (openings.py) as regular N-gon prisms of the prescribed calibre: inscribed radius = the opening's outer radius + margin_mm, N = clamp(round(circumference / local target), 8, 10). Same gates as the v5 vein bores (named BoreGateError, no shrinking).",
+  "clearance_note": "passive aortic tube kept 3 mm (outer wall) from tissue it is not attached to: tapered, bend-averse centreline push applied to the built tube's nodes (vessel_clearance.morph_tube); 2 mm is the smallest sensible value",
+  "volume_repair": {
+    "max_cluster": 50,
+    "radius_mm": 3.0
+  },
+  "volume_repair_note": "clusters failing the volume gate are re-meshed locally at the local target (volume_gate.repair_clusters), bore walls fixed",
+  "clearance": {
+    "min_clearance_mm": 3.0,
+    "exempt_mm": 15.0,
+    "taper_mm": 25.0,
+    "sigma_mm": 12.0,
+    "max_bend": 0.7
+  },
+  "cap_gate": {},
+  "cap_gate_note": "cell-less cap disks 176, 177, 181-188: fail on q < 0.1, a reversed triangle or rim-to-plane deviation > 0.35 of the rim radius (cap_gate.CapGateParameters defaults; v3/v4 largest 0.207)",
+  "cs_stub": {
+    "margin_mm": 0.15,
+    "wall_mm": 1.0,
+    "max_curvature_x_radius": 0.5,
+    "groove_window_mm": 8.0,
+    "length_mm": [
+      10.0,
+      15.0
+    ],
+    "min_gap_mm": 0.3,
+    "gap_exempt_mm": 1.0
+  },
+  "cs_stub_note": "passive coronary sinus stub (cs_stub.py, label 40, group CS) on the largest vein-entry bore: circular arc of bend radius r_vessel / 0.5 from the wall normal to the groove tangent (tricuspid ring 36 within 8 mm, signed towards the mitral ring 37), lumen 10-gon continuing the bore polygon (inscribed r_vessel + 0.15), 1.0 mm wall, stations by rule, junction on the epicardial faces around the mouth; the bore wall 2401 and the stub lumen become RA cavity 132, the end ring is closed by the cell-less cap 187 (free end: 187 is no outlet cap). Gates (StubGateError): length 10-15 mm, outer wall >= 0.3 mm from the epicardium beyond outer radius + 1 mm, junction one annulus.",
+  "openings": {
+    "replace_input_bores": true,
+    "ostia": []
+  },
+  "openings_note": "ostia: [] = the two arterial ostia are not placed. They are implemented (openings.place_ostium) but no placement passes the bores stage's 2.0 mm host-web gate at the fused aortic root of this heart (best 0.84-1.49 mm); the gate is the owner's decision. Vein entries and the coronary sinus opening come by rule."
+}

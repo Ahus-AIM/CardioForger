@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "pvc-bigeminy-rvot",
+  "title": "Ventricular bigeminy from the RV outflow tract",
+  "description": "Ventricular bigeminy: a right ventricular outflow-tract focus (RV anterior free wall near the pulmonary ring, 6 mm disc) fires once per sinus cycle 0.55 s into each cycle, about 380 ms after the sinus QRS, so every sinus beat is followed by a premature ventricular complex.",
+  "clinical_intent": "Alternating narrow sinus QRS and wide LBBB-like, inferior-axis PVC with a compensatory pause; reduced stroke volume of the premature beat and post-extrasystolic potentiation of the next. Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "stimulation": {
+      "ventricular_foci": [
+        {
+          "name": "rvot_focus",
+          "chamber": "RV",
+          "wall": "free",
+          "height": 0.9,
+          "angle_deg": 60,
+          "radius_mm": 6.0,
+          "period_s": 0.8,
+          "offset_s": 0.55
+        }
+      ]
+    }
+  },
+  "notes": [
+    "The focus period equals the sinus period, so the coupling interval is fixed; the focus fires whether or not the tissue is excitable (a sinus beat landing in its refractory period simply fails to capture)."
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "rhythm": "sinus beat, PVC, sinus beat, PVC at 75 bpm sinus"
+  }
+}

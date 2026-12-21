@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "av-node-functional-v1",
+  "model": "atrial-triggered-av-restitution-v1",
+  "provenance": "Single functional forward pathway using human AV restitution equations from Karlsson et al. 2021 (https://pmc.ncbi.nlm.nih.gov/articles/PMC8584495/). Illustrative delay/recovery priors, not an identified human parameter fit. RA septal tissue nearest His is a Koch-region surrogate; exact nodal/CS/Todaro landmarks are absent. Existing His-Purkinje cable supplies HV propagation.",
+  "parameters": {
+    "threshold_v": -0.02,
+    "delay_min_s": 0.08,
+    "delay_delta_s": 0.10,
+    "delay_tau_s": 0.12,
+    "refractory_min_s": 0.22,
+    "refractory_delta_s": 0.10,
+    "refractory_tau_s": 0.25,
+    "blocked": false
+  },
+  "sensor": {"radius_mm": 2.0, "max_his_distance_mm": 20.0, "minimum_nodes": 8}
+}

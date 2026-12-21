@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "la-giant-noncontractile",
+  "title": "Giant, barely contracting left atrium",
+  "description": "Left atrium enlarged to 3 times its volume, conduction slowed by about 25 % and active tension reduced to a tenth, still in sinus rhythm.",
+  "clinical_intent": "Severely dilated left atrium with little contraction. Mechanics and imaging study: the P wave remains, so this is not atrial fibrillation. Unqualified: not calibrated to a disease or patient.",
+  "overlays": {
+    "shape": {
+      "la_volume_factor": 3.0,
+      "la_conductivity_factor": 0.5625
+    },
+    "settings": {
+      "Materials.Mat_33.Land17.Tref": {
+        "multiply": 0.1,
+        "unit": "kPa"
+      }
+    }
+  },
+  "notes": [
+    "Tref x0.1 is a chosen value for 'hardly contracts', not a measurement. It leaves the passive wall and the calcium model unchanged, and the electrical activation of the wall continues."
+  ]
+}

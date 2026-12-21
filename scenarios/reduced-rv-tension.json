@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "reduced-rv-tension",
+  "title": "Weakened RV contraction",
+  "description": "Land17 Tref and uncapped active tension at fixed calcium/stretch/history scale by 0.7 in RV myocardium (material 30) only; EF is not prescribed.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/rv-active-tension-down"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "Land17 Tref and uncapped active tension at fixed calcium/stretch/history scale by 0.7 in RV myocardium (material 30) only; EF is not prescribed."
+  }
+}

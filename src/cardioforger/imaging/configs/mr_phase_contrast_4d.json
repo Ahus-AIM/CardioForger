@@ -1,0 +1,223 @@
+{
+  "coils": {
+    "count": 8,
+    "geometry": "loop",
+    "ring_radius_m": 0.3,
+    "ring_start_deg": 0.0,
+    "sigma_m": null,
+    "loop_radius_m": 0.08,
+    "b0_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "acceleration": 1,
+    "acs_lines": 0,
+    "shading_correction": 0.7
+  },
+  "off_resonance": {
+    "offset_hz": 70.0,
+    "linear_hz_per_m": [
+      26.666666666666668,
+      -13.333333333333334,
+      6.666666666666667
+    ],
+    "quadratic_hz_per_m2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "map_path": null
+  },
+  "chemical_shift": {
+    "enabled": true
+  },
+  "susceptibility": {
+    "role_ppm": {
+      "lung": 6.0,
+      "air": 9.0,
+      "fat": 0.4
+    },
+    "b0_axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "coarse_factor": 2,
+    "padding_factor": 2
+  },
+  "excitation": {
+    "b1_scale": 0.9,
+    "linear_per_m": [
+      0.3,
+      -0.2,
+      0.1
+    ],
+    "minimum": 0.5,
+    "maximum": 1.5,
+    "slice_profile": "cosine"
+  },
+  "acquisition": {
+    "readout_duration_ms": 0.4
+  },
+  "pulmonary": {
+    "tree_directory": "@prepared",
+    "waveforms": "@record",
+    "distensibility_per_mmhg": [
+      0.01,
+      0.015
+    ],
+    "delay_s": [
+      0.0,
+      0.0
+    ],
+    "flow_scale": 1.0,
+    "excursion_limit": 0.25,
+    "interface_width_m": 7.5e-05,
+    "profile_exponent": 4.0,
+    "grow_tree": true,
+    "connected_vessels": true,
+    "connected_distensibility_per_mmhg": [
+      0.003,
+      0.02,
+      0.01,
+      0.015
+    ],
+    "caval_ivc_fraction": 0.65,
+    "connected_attachment_gap_m": 0.01,
+    "connected_min_component_voxels": 64,
+    "pulsatility_scale": 1.0,
+    "compliance_closure": "circulation"
+  },
+  "cine_history": {
+    "lines_per_segment": 1,
+    "startup_cycles": 0,
+    "source_step_s": 0.02,
+    "transport_margin_m": 0.006,
+    "block_pulses": 16,
+    "checkpoint_history": true
+  },
+  "schema": 1,
+  "sequence": "pulse",
+  "field_t": 1.5,
+  "tr_ms": 20,
+  "te_ms": 8,
+  "flip_deg": 30.0,
+  "matrix": [
+    112,
+    112
+  ],
+  "fov_m": [
+    0.28,
+    0.28
+  ],
+  "slice_thickness_m": 0.0025,
+  "slice_subsamples": 4,
+  "plane": null,
+  "phases": 24,
+  "start_time_s": 0.004,
+  "phase_duration_s": 0.03325,
+  "views_per_segment": 112,
+  "noise_relative": 0.0375,
+  "provenance": "Experimental time-resolved three-direction phase contrast (one slice of a 4D-flow stack) through the shared MR source/transport/receive pipeline: one reference without encoding gradients and three balanced bipolar encodings along the readout, phase and slice axes of the plane (VENC 1.5 m/s each), 2.5 mm in-plane and slice thickness, 24 phases. Receiver noise 0.0375 relative = the 0.12 of the 8 mm cine default scaled by the 2.5/8 slice thickness, an assumed prior that keeps the signal-to-noise ratio per voxel of the current default rather than a measured 4D-flow SNR. Current anatomy, materials, noise and field effects retained. Each row is a gated shot at the requested cardiac phase; explicit periodic source replay, minimum TR plus gating waits, ideal instantaneous RF and complete spoiling. Finite ADC motion, microscopic T2* dephasing/diffusion and clinical calibration are unqualified. Inflow retains nonselective preparation history through a clamped-material boundary reservoir. Mapping outputs are contrast series, not validated fitted parameter maps. Selected stronger pulmonary pulsation (5 November): history-centred flow variation4x, distal/central sensitivity16x/64x,49% area bound; normal blood material. Imaging appearance prior, no circulation feedback.",
+  "pulse_sequence": {
+    "schema": 1,
+    "name": "phase_contrast_4d",
+    "parameters": {
+      "encode_phase_t_m": 0.0,
+      "encode_readout_t_m": 0.0,
+      "encode_slice_t_m": 0.0,
+      "excitation_deg": 30.0,
+      "lobe_s": 0.0025,
+      "rewind_phase_t_m": 0.0,
+      "rewind_readout_t_m": 0.0,
+      "rewind_slice_t_m": 0.0,
+      "tail_s": 0.005
+    },
+    "events": [
+      {
+        "kind": "rf",
+        "flip_deg": "excitation_deg",
+        "phase_deg": 0.0,
+        "selective": true
+      },
+      {
+        "kind": "evolve",
+        "duration_s": "lobe_s",
+        "gradient_t_m": [
+          "encode_readout_t_m",
+          "encode_phase_t_m",
+          "encode_slice_t_m"
+        ]
+      },
+      {
+        "kind": "evolve",
+        "duration_s": "lobe_s",
+        "gradient_t_m": [
+          "rewind_readout_t_m",
+          "rewind_phase_t_m",
+          "rewind_slice_t_m"
+        ]
+      },
+      {
+        "kind": "evolve",
+        "duration_s": "tail_s",
+        "gradient_t_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "kind": "adc",
+        "phase_deg": 0.0
+      },
+      {
+        "kind": "spoil"
+      }
+    ],
+    "variants": [
+      {
+        "name": "reference",
+        "parameters": {}
+      },
+      {
+        "name": "encoded_readout",
+        "parameters": {
+          "encode_readout_t_m": -0.0012526184074236855,
+          "rewind_readout_t_m": 0.0012526184074236855
+        }
+      },
+      {
+        "name": "encoded_phase",
+        "parameters": {
+          "encode_phase_t_m": -0.0012526184074236855,
+          "rewind_phase_t_m": 0.0012526184074236855
+        }
+      },
+      {
+        "name": "encoded_slice",
+        "parameters": {
+          "encode_slice_t_m": -0.0012526184074236855,
+          "rewind_slice_t_m": 0.0012526184074236855
+        }
+      }
+    ],
+    "max_step_s": 0.02,
+    "phase_increment_deg": 0.0,
+    "velocity_encoding": {
+      "axes": [
+        "readout",
+        "phase",
+        "slice"
+      ],
+      "encoded": [
+        "encoded_readout",
+        "encoded_phase",
+        "encoded_slice"
+      ],
+      "reference": "reference",
+      "venc_m_s": 1.5
+    }
+  }
+}

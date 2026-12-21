@@ -1,0 +1,32 @@
+{
+ "schema": "mr-cine-request-template-v1",
+ "provenance": "The request of the accepted case 375 beat-5 MR cines (mr-default-beats/c375/b5-acquisition/<view>/request.json), itself the 3 December t375-whole-model-mr-cines request with only the source, anatomy, scene, plane, name and output replaced. Everything below is that request's content; per-heart fields (source, scenes, views, name, output, start time, device) are composed by cohort_imaging.compose_request.",
+ "request_schema": 1,
+ "job": {
+  "modality": "mr",
+  "scene": "body",
+  "raster": {
+   "spacing_m": 0.0015,
+   "background_role": "air"
+  },
+  "output": {
+   "previews": true
+  },
+  "seed": 31,
+  "preset": "realism"
+ },
+ "phases": 20,
+ "materials": {
+  "file": "imaging/configs/mr_materials_default.json",
+  "sha256": "5c2dc18c087686d7c86a8230214ea08fe40ad526ea0adaa6b103b4bf5472e64e"
+ },
+ "roles": {
+  "file": "mr-cine-roles-v1.json",
+  "sha256": "b11cee16712cf5777c16dbc8c42fce194ecacec2331ebcc8dd55afe684ae2f10"
+ },
+ "execution": {
+  "device_memory_limit_bytes": 16000000000,
+  "workspace_reserve_bytes": 1500000000
+ },
+ "scene_key": "body"
+}

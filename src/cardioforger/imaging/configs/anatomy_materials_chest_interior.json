@@ -1,0 +1,455 @@
+{
+ "schema": 1,
+ "status": "literature_informed_priors_not_calibrated",
+ "reference_conditions": {
+  "ct_kvp": 120,
+  "mr_field_t": 1.5,
+  "ct_contrast": "unenhanced; absent iodine_mg_ml means no additive iodine",
+  "us_frequency_unit": "MHz",
+  "us_attenuation_law": "alpha_db_per_cm(f) = attenuation_db_cm_at_1mhz * (f / 1 MHz)^attenuation_power"
+ },
+ "scope": "Supplement of anatomy_materials_default.json for the chest interior overlay (anatomy/chest_interior.py): materials and labels that exist only when an anatomy layer declares chest_interior. Existing materials are referenced by name from the default catalog; this file never redefines one.",
+ "evidence_policy": "Every material is a prior. Provenance within each modality distinguishes literature values, inherited priors and assumed surrogates. All US diffuse amplitudes, new-organ MR PD and T2* are uncalibrated. No fitting or population-average claim.",
+ "integration_notes": [
+  "Merged into the default catalog by the anatomy layer; the default catalog file and its sha256 are unchanged.",
+  "Marrow and cartilage values are assumed priors with a literature range (see each provenance); lung PD is derived from measured CT density."
+ ],
+ "sources": {
+  "nist_icru44": {
+   "title": "NIST X-ray mass attenuation: ICRU-44 material compositions, Table 2",
+   "url": "https://pml.nist.gov/PhysRefData/XrayMassCoef/tab2.html",
+   "use": "Elemental mass fractions and nominal composition-reference density; organ substitutions are declared, not organ-specific measurements."
+  },
+  "de_bazelaire_2004": {
+   "title": "de Bazelaire et al., Radiology 230:652-659 (2004), Tables 1-2",
+   "url": "https://doi.org/10.1148/radiol.2303021331",
+   "full_text_url": "https://dash.harvard.edu/bitstreams/40e213b7-1731-479f-b6c3-1224f9b5c4da/download",
+   "use": "In-vivo 1.5 T T1/T2 means for abdominal tissues; small healthy cohort. PD and T2* are not supplied by these tables."
+  },
+  "stanisz_2005": {
+   "title": "Stanisz et al., Magn Reson Med 54:507-512 (2005)",
+   "url": "https://doi.org/10.1002/mrm.20605",
+   "use": "Existing cardiac material priors; includes animal/ex-vivo tissues and human blood, not a universal in-vivo human atlas."
+  },
+  "existing_priors": {
+   "title": "Frozen existing renderer priors at main 122db2f",
+   "paths": [
+    "src/cardioforger/imaging/configs/ct_materials_default.json",
+    "src/cardioforger/imaging/configs/mr_materials_default.json",
+    "src/cardioforger/imaging/configs/acoustic_materials_realism.json"
+   ],
+   "use": "Preserved input conventions and explicitly uncalibrated cardiac/thorax priors; appearance values are assumptions."
+  }
+ },
+ "compositions": {
+  "soft_tissue": {
+   "density_kg_m3": 1060,
+   "element_mass_fractions": {
+    "H": 0.102,
+    "C": 0.143,
+    "N": 0.034,
+    "O": 0.708,
+    "Na": 0.002,
+    "P": 0.003,
+    "S": 0.003,
+    "Cl": 0.002,
+    "K": 0.003
+   },
+   "source_id": "nist_icru44"
+  },
+  "adipose": {
+   "density_kg_m3": 950,
+   "element_mass_fractions": {
+    "H": 0.114,
+    "C": 0.598,
+    "N": 0.007,
+    "O": 0.278,
+    "Na": 0.001,
+    "S": 0.001,
+    "Cl": 0.001
+   },
+   "source_id": "nist_icru44"
+  },
+  "lung_parenchyma": {
+   "density_kg_m3": 1050,
+   "element_mass_fractions": {
+    "H": 0.103,
+    "C": 0.105,
+    "N": 0.031,
+    "O": 0.749,
+    "Na": 0.002,
+    "P": 0.002,
+    "S": 0.003,
+    "Cl": 0.003,
+    "K": 0.002
+   },
+   "source_id": "nist_icru44"
+  }
+ },
+ "materials": {
+  "marrow_water_rich": {
+   "composition_id": "soft_tissue",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors",
+    "de_bazelaire_2004"
+   ],
+   "ct": {
+    "hu": 150,
+    "provenance": "ASSUMED effective value tied to the MEASURED interior CT of this subject's vertebral bodies (median 143-151 HU at 3-4.5 mm depth, 1.5 mm CT); includes trabecular mineral; not a composition model."
+   },
+   "mr": {
+    "pd_relative": 0.75,
+    "t1_ms": 850,
+    "t2_ms": 50,
+    "t2star_ms": 15,
+    "provenance": "PRIOR, assumed single-compartment effective value for water-rich (red/hematopoietic) marrow, about 30% fat fraction: water T1 about 870-1000 ms and T2 about 32-65 ms at 1.5 T in lumbar vertebrae (Biffar; Traber; Schick; Ruschke 2021, NMR Biomed, doi 10.1002/nbm.4439; Le Ster 2016, J Magn Reson Imaging, doi 10.1002/jmri.25205); PD 0.75 and T2* 15 ms assumed. Not an exact Bloch mixture of the fat and water compartments."
+   },
+   "us": {
+    "density_kg_m3": 1000,
+    "sound_speed_m_s": 1500,
+    "attenuation_db_cm_at_1mhz": 0.6,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.3,
+    "provenance": "INHERITED from the catalog material bone_marrow (Assumed fatty marrow effective prior, not cortical bone; diffuse scattering uncalibrated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "Effective single-compartment surrogate for water-rich marrow; trabecular bone volume fraction and the fat part are folded into one T1/T2. US inherits the catalog bone_marrow block unchanged."
+  },
+  "marrow_fatty": {
+   "composition_id": "adipose",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": 10,
+    "provenance": "ASSUMED effective value tied to the MEASURED interior CT of this subject's sternum (median 12 HU at 3 mm depth) and rib cores (median 31-60 HU); not a composition model."
+   },
+   "mr": {
+    "pd_relative": 0.85,
+    "t1_ms": 340,
+    "t2_ms": 80,
+    "t2star_ms": 20,
+    "provenance": "PRIOR, assumed value for fat-rich (yellow) marrow, about 80% fat fraction: marrow fat T1 about 300-400 ms and T2 about 60-110 ms at 1.5 T (Karampinos 2018, J Magn Reson Imaging, doi 10.1002/jmri.25769, review of quantitative marrow MRI; Le Ster 2016, doi 10.1002/jmri.25205); PD 0.85 (trabecular volume lowers it from 0.9 of subcutaneous fat) and T2* 20 ms assumed. Fat chemical shift -3.4 ppm is applied by the engine.",
+    "chemical_shift_ppm": -3.4
+   },
+   "us": {
+    "density_kg_m3": 1000,
+    "sound_speed_m_s": 1500,
+    "attenuation_db_cm_at_1mhz": 0.6,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.3,
+    "provenance": "INHERITED from the catalog material bone_marrow (Assumed fatty marrow effective prior, not cortical bone; diffuse scattering uncalibrated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "Effective single-compartment surrogate for fat-rich marrow; trabecular bone and the water part are folded into one T1/T2. US inherits the catalog bone_marrow block unchanged."
+  },
+  "costal_cartilage": {
+   "composition_id": "soft_tissue",
+   "source_ids": [
+    "nist_icru44",
+    "stanisz_2005",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": 100,
+    "provenance": "ASSUMED: unenhanced uncalcified hyaline (costal) cartilage about 80-130 HU at 120 kVp; the proxy rule of the overlay selects 80-220 HU next to the ribs and the sternum."
+   },
+   "mr": {
+    "pd_relative": 0.7,
+    "t1_ms": 1050,
+    "t2_ms": 35,
+    "t2star_ms": 15,
+    "provenance": "PRIOR, assumed for hyaline cartilage at 1.5 T: T1 about 1000-1100 ms and T2 about 25-45 ms (order of magnitude after Stanisz et al., MRM 54:507 (2005) bovine articular cartilage, whose exact 1.5 T table values were NOT verified here); PD about 0.7 (water content 65-80%) and T2* 15 ms assumed."
+   },
+   "us": {
+    "density_kg_m3": 1100,
+    "sound_speed_m_s": 1600,
+    "attenuation_db_cm_at_1mhz": 0.6,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.15,
+    "provenance": "INHERITED from the catalog material connective (Unmeasured mediastinal connective-tissue surrogate from the sibling catalog.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "Costal cartilage is not segmented by CADS: the overlay marks a CT-value-and-adjacency proxy; US inherits connective tissue."
+  },
+  "lung_density_0": {
+   "composition_id": "lung_parenchyma",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": -925.0,
+    "provenance": "MEASURED level of this subject's lung CT: centre -925 HU of the bin -950..-900 HU (parenchyma only: vessel-like voxels above -500 HU are excluded and filled from the parenchyma around them)."
+   },
+   "mr": {
+    "pd_relative": 0.075,
+    "t1_ms": 1200,
+    "t2_ms": 30,
+    "t2star_ms": 2.0,
+    "provenance": "PD relative to water = 1 + HU/1000 (the physical density relation of aerated lung: HU = 1000 (rho - 1), rho in g/mL, tissue water-equivalent) at the bin centre -925 HU; T1 1200 ms and T2 30 ms inherited from the catalog lung role; T2* 2 ms."
+   },
+   "us": {
+    "density_kg_m3": 300,
+    "sound_speed_m_s": 600,
+    "attenuation_db_cm_at_1mhz": 8.0,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.01,
+    "provenance": "INHERITED from the catalog material lung (Illustrative effective aerated-lung settings from the sibling catalog; not validated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "PD from the CT density of the smoothed parenchyma; relaxation values are the catalog's unchanged priors."
+  },
+  "lung_density_1": {
+   "composition_id": "lung_parenchyma",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": -885.0,
+    "provenance": "MEASURED level of this subject's lung CT: centre -885 HU of the bin -900..-870 HU (parenchyma only: vessel-like voxels above -500 HU are excluded and filled from the parenchyma around them)."
+   },
+   "mr": {
+    "pd_relative": 0.115,
+    "t1_ms": 1200,
+    "t2_ms": 30,
+    "t2star_ms": 2.0,
+    "provenance": "PD relative to water = 1 + HU/1000 (the physical density relation of aerated lung: HU = 1000 (rho - 1), rho in g/mL, tissue water-equivalent) at the bin centre -885 HU; T1 1200 ms and T2 30 ms inherited from the catalog lung role; T2* 2 ms."
+   },
+   "us": {
+    "density_kg_m3": 300,
+    "sound_speed_m_s": 600,
+    "attenuation_db_cm_at_1mhz": 8.0,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.01,
+    "provenance": "INHERITED from the catalog material lung (Illustrative effective aerated-lung settings from the sibling catalog; not validated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "PD from the CT density of the smoothed parenchyma; relaxation values are the catalog's unchanged priors."
+  },
+  "lung_density_2": {
+   "composition_id": "lung_parenchyma",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": -855.0,
+    "provenance": "MEASURED level of this subject's lung CT: centre -855 HU of the bin -870..-840 HU (parenchyma only: vessel-like voxels above -500 HU are excluded and filled from the parenchyma around them)."
+   },
+   "mr": {
+    "pd_relative": 0.145,
+    "t1_ms": 1200,
+    "t2_ms": 30,
+    "t2star_ms": 2.0,
+    "provenance": "PD relative to water = 1 + HU/1000 (the physical density relation of aerated lung: HU = 1000 (rho - 1), rho in g/mL, tissue water-equivalent) at the bin centre -855 HU; T1 1200 ms and T2 30 ms inherited from the catalog lung role; T2* 2 ms."
+   },
+   "us": {
+    "density_kg_m3": 300,
+    "sound_speed_m_s": 600,
+    "attenuation_db_cm_at_1mhz": 8.0,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.01,
+    "provenance": "INHERITED from the catalog material lung (Illustrative effective aerated-lung settings from the sibling catalog; not validated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "PD from the CT density of the smoothed parenchyma; relaxation values are the catalog's unchanged priors."
+  },
+  "lung_density_3": {
+   "composition_id": "lung_parenchyma",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": -825.0,
+    "provenance": "MEASURED level of this subject's lung CT: centre -825 HU of the bin -840..-810 HU (parenchyma only: vessel-like voxels above -500 HU are excluded and filled from the parenchyma around them)."
+   },
+   "mr": {
+    "pd_relative": 0.175,
+    "t1_ms": 1200,
+    "t2_ms": 30,
+    "t2star_ms": 2.0,
+    "provenance": "PD relative to water = 1 + HU/1000 (the physical density relation of aerated lung: HU = 1000 (rho - 1), rho in g/mL, tissue water-equivalent) at the bin centre -825 HU; T1 1200 ms and T2 30 ms inherited from the catalog lung role; T2* 2 ms."
+   },
+   "us": {
+    "density_kg_m3": 300,
+    "sound_speed_m_s": 600,
+    "attenuation_db_cm_at_1mhz": 8.0,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.01,
+    "provenance": "INHERITED from the catalog material lung (Illustrative effective aerated-lung settings from the sibling catalog; not validated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "PD from the CT density of the smoothed parenchyma; relaxation values are the catalog's unchanged priors."
+  },
+  "lung_density_4": {
+   "composition_id": "lung_parenchyma",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": -790.0,
+    "provenance": "MEASURED level of this subject's lung CT: centre -790 HU of the bin -810..-770 HU (parenchyma only: vessel-like voxels above -500 HU are excluded and filled from the parenchyma around them)."
+   },
+   "mr": {
+    "pd_relative": 0.21,
+    "t1_ms": 1200,
+    "t2_ms": 30,
+    "t2star_ms": 2.0,
+    "provenance": "PD relative to water = 1 + HU/1000 (the physical density relation of aerated lung: HU = 1000 (rho - 1), rho in g/mL, tissue water-equivalent) at the bin centre -790 HU; T1 1200 ms and T2 30 ms inherited from the catalog lung role; T2* 2 ms."
+   },
+   "us": {
+    "density_kg_m3": 300,
+    "sound_speed_m_s": 600,
+    "attenuation_db_cm_at_1mhz": 8.0,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.01,
+    "provenance": "INHERITED from the catalog material lung (Illustrative effective aerated-lung settings from the sibling catalog; not validated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "PD from the CT density of the smoothed parenchyma; relaxation values are the catalog's unchanged priors."
+  },
+  "lung_density_5": {
+   "composition_id": "lung_parenchyma",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": -745.0,
+    "provenance": "MEASURED level of this subject's lung CT: centre -745 HU of the bin -770..-720 HU (parenchyma only: vessel-like voxels above -500 HU are excluded and filled from the parenchyma around them)."
+   },
+   "mr": {
+    "pd_relative": 0.255,
+    "t1_ms": 1200,
+    "t2_ms": 30,
+    "t2star_ms": 2.0,
+    "provenance": "PD relative to water = 1 + HU/1000 (the physical density relation of aerated lung: HU = 1000 (rho - 1), rho in g/mL, tissue water-equivalent) at the bin centre -745 HU; T1 1200 ms and T2 30 ms inherited from the catalog lung role; T2* 2 ms."
+   },
+   "us": {
+    "density_kg_m3": 300,
+    "sound_speed_m_s": 600,
+    "attenuation_db_cm_at_1mhz": 8.0,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.01,
+    "provenance": "INHERITED from the catalog material lung (Illustrative effective aerated-lung settings from the sibling catalog; not validated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "PD from the CT density of the smoothed parenchyma; relaxation values are the catalog's unchanged priors."
+  },
+  "lung_density_6": {
+   "composition_id": "lung_parenchyma",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": -680.0,
+    "provenance": "MEASURED level of this subject's lung CT: centre -680 HU of the bin -720..-640 HU (parenchyma only: vessel-like voxels above -500 HU are excluded and filled from the parenchyma around them)."
+   },
+   "mr": {
+    "pd_relative": 0.32,
+    "t1_ms": 1200,
+    "t2_ms": 30,
+    "t2star_ms": 2.0,
+    "provenance": "PD relative to water = 1 + HU/1000 (the physical density relation of aerated lung: HU = 1000 (rho - 1), rho in g/mL, tissue water-equivalent) at the bin centre -680 HU; T1 1200 ms and T2 30 ms inherited from the catalog lung role; T2* 2 ms."
+   },
+   "us": {
+    "density_kg_m3": 300,
+    "sound_speed_m_s": 600,
+    "attenuation_db_cm_at_1mhz": 8.0,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.01,
+    "provenance": "INHERITED from the catalog material lung (Illustrative effective aerated-lung settings from the sibling catalog; not validated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "PD from the CT density of the smoothed parenchyma; relaxation values are the catalog's unchanged priors."
+  },
+  "lung_density_7": {
+   "composition_id": "lung_parenchyma",
+   "source_ids": [
+    "nist_icru44",
+    "existing_priors"
+   ],
+   "ct": {
+    "hu": -570.0,
+    "provenance": "MEASURED level of this subject's lung CT: centre -570 HU of the bin -640..-500 HU (parenchyma only: vessel-like voxels above -500 HU are excluded and filled from the parenchyma around them)."
+   },
+   "mr": {
+    "pd_relative": 0.43,
+    "t1_ms": 1200,
+    "t2_ms": 30,
+    "t2star_ms": 2.0,
+    "provenance": "PD relative to water = 1 + HU/1000 (the physical density relation of aerated lung: HU = 1000 (rho - 1), rho in g/mL, tissue water-equivalent) at the bin centre -570 HU; T1 1200 ms and T2 30 ms inherited from the catalog lung role; T2* 2 ms."
+   },
+   "us": {
+    "density_kg_m3": 300,
+    "sound_speed_m_s": 600,
+    "attenuation_db_cm_at_1mhz": 8.0,
+    "attenuation_power": 1.0,
+    "diffuse_rms_relative": 0.01,
+    "provenance": "INHERITED from the catalog material lung (Illustrative effective aerated-lung settings from the sibling catalog; not validated.)",
+    "backscatter_anisotropy_db": 0.0
+   },
+   "limits": "PD from the CT density of the smoothed parenchyma; relaxation values are the catalog's unchanged priors."
+  }
+ },
+ "labels": {
+  "scene:chest_interior:bone_cortex": {
+   "material": "bone_cortex"
+  },
+  "scene:chest_interior:marrow_water_rich": {
+   "material": "marrow_water_rich"
+  },
+  "scene:chest_interior:marrow_mixed": {
+   "material": "bone_marrow"
+  },
+  "scene:chest_interior:marrow_fatty": {
+   "material": "marrow_fatty"
+  },
+  "scene:chest_interior:wall_fat": {
+   "material": "fat"
+  },
+  "scene:chest_interior:costal_cartilage": {
+   "material": "costal_cartilage"
+  },
+  "scene:chest_interior:bowel_gas": {
+   "material": "air"
+  },
+  "scene:chest_interior:portal_splenic_lumen": {
+   "material": "blood"
+  },
+  "scene:chest_interior:intrahepatic_lumen": {
+   "material": "blood"
+  },
+  "scene:chest_interior:lung_density_0": {
+   "material": "lung_density_0"
+  },
+  "scene:chest_interior:lung_density_1": {
+   "material": "lung_density_1"
+  },
+  "scene:chest_interior:lung_density_2": {
+   "material": "lung_density_2"
+  },
+  "scene:chest_interior:lung_density_3": {
+   "material": "lung_density_3"
+  },
+  "scene:chest_interior:lung_density_4": {
+   "material": "lung_density_4"
+  },
+  "scene:chest_interior:lung_density_5": {
+   "material": "lung_density_5"
+  },
+  "scene:chest_interior:lung_density_6": {
+   "material": "lung_density_6"
+  },
+  "scene:chest_interior:lung_density_7": {
+   "material": "lung_density_7"
+  }
+ }
+}

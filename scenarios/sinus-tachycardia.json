@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "sinus-tachycardia",
+  "title": "Sinus tachycardia, 120 bpm",
+  "description": "Sinus rate 120 bpm: the sinus-node stimulus period is 0.5 s instead of 0.8 s; everything else unchanged, so AV node and His-Purkinje conduct each beat.",
+  "clinical_intent": "Narrow QRS at 120 bpm with shortened diastole and filling. Reduced mechanism experiment: no autonomic shortening of AV delay, action potential or calcium handling; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "stimulation": {
+      "sinus": {"period_s": 0.5}
+    }
+  },
+  "expected_signature": {
+    "status": "experimental",
+    "heart_rate_bpm": 120
+  }
+}

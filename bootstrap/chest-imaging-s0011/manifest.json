@@ -1,0 +1,556 @@
+{
+ "attribution": "Derived from the CADS dataset, subset 0037_totalsegmentator (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Cite CADS (Xu et al., https://github.com/murong-xu/CADS) and TotalSegmentator (Wasserthal et al., https://doi.org/10.1148/ryai.230024). Changes: label fields resampled and repainted, vessel graphs and bodies extracted, rib and sternum point sets and an air-depth lattice derived for ultrasound. Derived arrays and tables only; no CT image. The heart-facing parts follow the reference heart model (Zenodo 10526554, CC BY-NC 4.0; see ../licenses).",
+ "chest": "s0011",
+ "chunk_bytes": 33554432,
+ "components": {
+  "asset": {
+   "artifact_path": "cardiac/anatomy-v2-cover/chest-asset",
+   "directory": "asset",
+   "format": "chest-asset-v1",
+   "manifest_sha256": "06fce7cd243cf2d3feccb28297d373d5b105a42818d793b34fdebf7ea90dd29c",
+   "omitted": []
+  },
+  "field": {
+   "decoded_sha256": "778f9837c17f1ef7bce6469b962f687dd89a35434015fa605864f8944652ec04",
+   "directory": "field",
+   "format": "chest-field-v1",
+   "manifest_sha256": "4c7960015f2b65a169a8d08e76ea0dd9a246b5322684eeed750f7f7ff531afc3",
+   "recorded_directory": "not recorded in the release pack"
+  },
+  "interior": {
+   "artifact_path": "cardiac/mr-chest-structure/interior-v1",
+   "directory": "interior",
+   "format": "chest-interior-v1",
+   "manifest_sha256": "991f1c42bf1593c24abf508f0fea1af082035e79bf0237c21e5737accd8a9848",
+   "overlay_sha256": "7e5dff310eda09c97ac41d6838f4945436639c41f3c17fe714ff09dbdd6ed276"
+  }
+ },
+ "contents": "the imaging inputs of the chest for CT, MR and ultrasound: asset, chest field and interior overlay; derived arrays and tables, no CT image",
+ "files": [
+  {
+   "bytes": 44019818,
+   "chunks": [
+    {
+     "bytes": 1419588,
+     "file": "payload/asset/bodies/aorta.npy.000.xz",
+     "sha256": "6f6e2689ec2a53c5f1aaba2a0f4b204a59df2f8ebf157bb0f030c13bcbade683"
+    },
+    {
+     "bytes": 54684,
+     "file": "payload/asset/bodies/aorta.npy.001.xz",
+     "sha256": "5c638faae1bacd81f824a2e6601c4f746c672d463866216130d867c3e356b4d2"
+    }
+   ],
+   "name": "asset/bodies/aorta.npy",
+   "sha256": "7fa801b4d74fcb5e413c0de1afa1421ba7e43668df3f974625242f0cbf1c94df"
+  },
+  {
+   "bytes": 1481086,
+   "chunks": [
+    {
+     "bytes": 272272,
+     "file": "payload/asset/bodies/ivc.npy.000.xz",
+     "sha256": "8cbd2ac43a276b47512bd7c5cc2ee0a7922e87ef99e488ef15dd5cacc81e23d9"
+    }
+   ],
+   "name": "asset/bodies/ivc.npy",
+   "sha256": "2a964d0d1e680353f1d4e8f2ffc33ac8837e8080392b31257dfc86b02a90aa77"
+  },
+  {
+   "bytes": 17856770,
+   "chunks": [
+    {
+     "bytes": 1248952,
+     "file": "payload/asset/bodies/pulmonary_artery.npy.000.xz",
+     "sha256": "807bee334853b4455205b3663d7faab7350b7895f86fd3c5b46c90ba238b4799"
+    }
+   ],
+   "name": "asset/bodies/pulmonary_artery.npy",
+   "sha256": "5ccb4bfd3c18612a3943f4092de08f112722ea695268ff9b8f72d5a2902d2e1b"
+  },
+  {
+   "bytes": 16468490,
+   "chunks": [
+    {
+     "bytes": 852976,
+     "file": "payload/asset/bodies/pulmonary_vein.npy.000.xz",
+     "sha256": "1e4168c6606497a0ed77336611b4237306098cf3012d0256125ece3aa8b3d033"
+    }
+   ],
+   "name": "asset/bodies/pulmonary_vein.npy",
+   "sha256": "a06495fcdbade108b0c67b29ca224d122a15bebdeebf9a0f737651e7a9cf2cbe"
+  },
+  {
+   "bytes": 32626,
+   "chunks": [
+    {
+     "bytes": 24920,
+     "file": "payload/asset/bodies/support.npz.000.xz",
+     "sha256": "638005d5684690c85ecb32b2cdf58c6ff4f15580dc86c0286635fe1233ed7068"
+    }
+   ],
+   "name": "asset/bodies/support.npz",
+   "sha256": "22c3692753ee39afc6d7e49394acd593d7c4bdfea1eae71ccd3549434e2787a9"
+  },
+  {
+   "bytes": 4287250,
+   "chunks": [
+    {
+     "bytes": 468020,
+     "file": "payload/asset/bodies/svc.npy.000.xz",
+     "sha256": "c4e1dea3bf944822fd82b57c85586bdfd7532a98e48dde2379730ec6aca3702d"
+    }
+   ],
+   "name": "asset/bodies/svc.npy",
+   "sha256": "6d3d1ea163cdd6b860ee30332a751956996334322fa9bdf4cb8adcafd94eca3c"
+  },
+  {
+   "bytes": 5910,
+   "chunks": [
+    {
+     "bytes": 1480,
+     "file": "payload/asset/bodies/vessel-body.json.000.xz",
+     "sha256": "4d3c0e67b5b696495cb3c205bf33168753b463cdcb54db82d2686d289f2695df"
+    }
+   ],
+   "name": "asset/bodies/vessel-body.json",
+   "sha256": "a472ceceb742332f351660e8820d0a2d5371c88d3937f38c810c143d06d39dce"
+  },
+  {
+   "bytes": 33137,
+   "chunks": [
+    {
+     "bytes": 4040,
+     "file": "payload/asset/classes.json.000.xz",
+     "sha256": "2340768e696cdde83332eeefe8a8dbadfd2c987d617eb086ffe4d08e08c4d0f0"
+    }
+   ],
+   "name": "asset/classes.json",
+   "sha256": "a671ffb77d54d29c1699bfeaaf2d1dd1e7247f0e99cd6b1d8d3d7645e729748d"
+  },
+  {
+   "bytes": 2341684,
+   "chunks": [
+    {
+     "bytes": 337100,
+     "file": "payload/asset/ct_heart.npz.000.xz",
+     "sha256": "048c18346ad3cd3136c507dd4986d39a32c2928d50a240c26b7d95159700c5f9"
+    }
+   ],
+   "name": "asset/ct_heart.npz",
+   "sha256": "2433262f92fa7e8cfb2c2d2bfca28eff13dd7f4df35985a4c50e6ff6907b650d"
+  },
+  {
+   "bytes": 413,
+   "chunks": [
+    {
+     "bytes": 352,
+     "file": "payload/asset/fat_pattern.json.000.xz",
+     "sha256": "cef9af4abc6b3e81ee6f00eed7b0c5594f24cee131f7ab5ec23d614d23cf050d"
+    }
+   ],
+   "name": "asset/fat_pattern.json",
+   "sha256": "52d81a7d2f49561fd8e08d0a76cee92b17e3c098d418635d8cfd2cea5df5c759"
+  },
+  {
+   "bytes": 7816,
+   "chunks": [
+    {
+     "bytes": 852,
+     "file": "payload/asset/graph/component-cleaning.json.000.xz",
+     "sha256": "5a9a7c40921c2a9c8769a87261f9bc6ebec5cae3b636a9df68731a376d0130f8"
+    }
+   ],
+   "name": "asset/graph/component-cleaning.json",
+   "sha256": "a21800ad84461a4bb1ec732dd602a90981ecf1ff2f582c31bb3f0bcb8bf2c792"
+  },
+  {
+   "bytes": 323025,
+   "chunks": [
+    {
+     "bytes": 45784,
+     "file": "payload/asset/graph/vessel-graph.json.000.xz",
+     "sha256": "8090ab2e59282215fe428f2761d3099d63833781ad1e112f137c315378e133c7"
+    }
+   ],
+   "name": "asset/graph/vessel-graph.json",
+   "sha256": "b4cb9d8d39d34f2aa1976f26f30fea649f085d4ef46ea6fa3cbfa6a996cde87a"
+  },
+  {
+   "bytes": 146334,
+   "chunks": [
+    {
+     "bytes": 139184,
+     "file": "payload/asset/graph/vessel-graph.npz.000.xz",
+     "sha256": "7af06d0956905afce09c0160945d875deb7f624f9ea82f3178c2a445a18e0424"
+    }
+   ],
+   "name": "asset/graph/vessel-graph.npz",
+   "sha256": "c40f2e2eb94444ba1c64fe3517460e76e01ae12c81a54d78eac1ea65ffbc2a50"
+  },
+  {
+   "bytes": 706,
+   "chunks": [
+    {
+     "bytes": 368,
+     "file": "payload/asset/landmarks.json.000.xz",
+     "sha256": "83e6859ccb4f9ad15203a96f2c41c10c9b41f3e99f087f7afca10255f1c2c8b2"
+    }
+   ],
+   "name": "asset/landmarks.json",
+   "sha256": "c27e7efc4259bc79603c2c568b425f4a9b02bc078b912310f36e8bea32d87924"
+  },
+  {
+   "bytes": 6729,
+   "chunks": [
+    {
+     "bytes": 2584,
+     "file": "payload/asset/manifest.json.000.xz",
+     "sha256": "d44eaefb5bfd0ef78fc64db26d2588107037b2cd1a0d77d79642765e04fe5bb0"
+    }
+   ],
+   "name": "asset/manifest.json",
+   "sha256": "06fce7cd243cf2d3feccb28297d373d5b105a42818d793b34fdebf7ea90dd29c"
+  },
+  {
+   "bytes": 225894870,
+   "chunks": [
+    {
+     "bytes": 4778888,
+     "file": "payload/asset/obstacles.npz.000.xz",
+     "sha256": "81d314238ffce20e95de83167df2cec4f5f8af8ea6cd3af6e81a3bfe83fb34f4"
+    },
+    {
+     "bytes": 4713736,
+     "file": "payload/asset/obstacles.npz.001.xz",
+     "sha256": "d8133bf7f2bd18692fb6ee056510c4c171868e03ef8e2efc548279e537875372"
+    },
+    {
+     "bytes": 5009652,
+     "file": "payload/asset/obstacles.npz.002.xz",
+     "sha256": "3b9d10f855eeb42635f5320284661cb7c39f33a9569cdf42cb6b9209df0332d2"
+    },
+    {
+     "bytes": 5180096,
+     "file": "payload/asset/obstacles.npz.003.xz",
+     "sha256": "7881001d06e5ab067d24942467350ea5e3c86d42a6efdd71ca3dd5f5063d9cae"
+    },
+    {
+     "bytes": 5314660,
+     "file": "payload/asset/obstacles.npz.004.xz",
+     "sha256": "34c45920fd570a42a46bbce54036384f05008fec89ad9224e838501bea4ceaea"
+    },
+    {
+     "bytes": 4370792,
+     "file": "payload/asset/obstacles.npz.005.xz",
+     "sha256": "260353ffbff62670cf29b5f5378161c5191a85c276fc786a70ab66fe20f1a9b9"
+    },
+    {
+     "bytes": 3308984,
+     "file": "payload/asset/obstacles.npz.006.xz",
+     "sha256": "2ed5d29b6f098673f0007b507a73fe0438f88fb9a87dbbbd2ef93ae48fa530e3"
+    }
+   ],
+   "name": "asset/obstacles.npz",
+   "sha256": "b3e92a0d0245e2fa0c1232bd385df8a68c4113b8b04eb7581136b0a7e173feca"
+  },
+  {
+   "bytes": 216683,
+   "chunks": [
+    {
+     "bytes": 57924,
+     "file": "payload/asset/patient/patient.json.000.xz",
+     "sha256": "a9aa8e49ec75c7e58a270fa055fcf99f59816d0c9d90c67b32a4d36a26ac8762"
+    }
+   ],
+   "name": "asset/patient/patient.json",
+   "sha256": "e567b5767ae3ec0b85fa7f65e06e57eddc6cafc34f2f1c00f2d0e49afeaeeab0"
+  },
+  {
+   "bytes": 199997226,
+   "chunks": [
+    {
+     "bytes": 4597052,
+     "file": "payload/asset/patient/patient.npz.000.xz",
+     "sha256": "4aaf2bf7a64292b80ea58d9f6261b5b6996aa32ccbe94414d9a24e7d0892eba6"
+    },
+    {
+     "bytes": 4479296,
+     "file": "payload/asset/patient/patient.npz.001.xz",
+     "sha256": "c2d229b05ec5b344cab7e3465361849471b39ce2471d2d9acbdc8cb19057733b"
+    },
+    {
+     "bytes": 7312076,
+     "file": "payload/asset/patient/patient.npz.002.xz",
+     "sha256": "60996c760ee9db8bd53670879ef4ef3dd1159615bc7be717aa76cd7ef8f4a278"
+    },
+    {
+     "bytes": 807584,
+     "file": "payload/asset/patient/patient.npz.003.xz",
+     "sha256": "3680581e44cfbcc5ed8d14b9d8270cd29402dd22bfb1587c295fe6e78ab6a907"
+    },
+    {
+     "bytes": 4349092,
+     "file": "payload/asset/patient/patient.npz.004.xz",
+     "sha256": "76ea0faa6633c6da4f1222a43b2c2dd96543b4b78d2c7c21ae0b897582c27f0d"
+    },
+    {
+     "bytes": 5052516,
+     "file": "payload/asset/patient/patient.npz.005.xz",
+     "sha256": "b6440f2a4ec4452f76413e680d6d6b1cd9cc5455ec6c30bab1750e860cd22d57"
+    }
+   ],
+   "name": "asset/patient/patient.npz",
+   "sha256": "7766e50dd8e9f7a825bfe9bcdc4789993c1425733185a1aa531d71c51ca06109"
+  },
+  {
+   "bytes": 2350,
+   "chunks": [
+    {
+     "bytes": 808,
+     "file": "payload/asset/probe_windows.json.000.xz",
+     "sha256": "486e78f86920041f9c2b81c8f801898ebdd242365d6854d5e48a5a84bf7bbcea"
+    }
+   ],
+   "name": "asset/probe_windows.json",
+   "sha256": "b2b3fb54ef3bbd8a1a8b8818aea5a02632550bdba28977778a6742901c685533"
+  },
+  {
+   "bytes": 17140,
+   "chunks": [
+    {
+     "bytes": 4184,
+     "file": "payload/asset/us_map_reference.json.000.xz",
+     "sha256": "8c0a94e5ad452f1172da4af578bf5dd402c641e178cc28dc55ee4fcf2654781b"
+    }
+   ],
+   "name": "asset/us_map_reference.json",
+   "sha256": "21340d4153eed0221b4bbba7dd9468dff3f919f7797646ddd3611fdb97da62e1"
+  },
+  {
+   "bytes": 233851345,
+   "chunks": [
+    {
+     "bytes": 1806780,
+     "file": "payload/asset/us_prep.npz.000.xz",
+     "sha256": "2a9af4f61dc8a2092e765c96e7e01a999a6d91cf5c6d9461557f067fc1557532"
+    },
+    {
+     "bytes": 208068,
+     "file": "payload/asset/us_prep.npz.001.xz",
+     "sha256": "bd904b35893d5c15a395894e7033e5ab248aedff9628d4990550acb59e753b40"
+    },
+    {
+     "bytes": 1329408,
+     "file": "payload/asset/us_prep.npz.002.xz",
+     "sha256": "dc6530c94a113669a81c79a2d673f93e7a5c29b2049fae1cbf1c6db582158bb1"
+    },
+    {
+     "bytes": 1320208,
+     "file": "payload/asset/us_prep.npz.003.xz",
+     "sha256": "d418733fdc043a71f0cef61996a316ca693d9841a26d3ea60b25f96c9e2c5616"
+    },
+    {
+     "bytes": 375376,
+     "file": "payload/asset/us_prep.npz.004.xz",
+     "sha256": "dd05c842bb4d7bbf6fecf32b03bee0e4d9efb36193c779219182536eb5248ff1"
+    },
+    {
+     "bytes": 6520196,
+     "file": "payload/asset/us_prep.npz.005.xz",
+     "sha256": "dcb30a493a864e805387f4e61183aa56ef503caf45d0744bf75c1263fb50bf1e"
+    },
+    {
+     "bytes": 151136,
+     "file": "payload/asset/us_prep.npz.006.xz",
+     "sha256": "e6e01738ead28284179d5fd544670c0100fc8550cfe8fa73b6d0738df7350c5e"
+    }
+   ],
+   "name": "asset/us_prep.npz",
+   "sha256": "e51105c431eadb4829a919f4e66b02ac6fc37d887b96e63b61dab66a21ec3a9a"
+  },
+  {
+   "bytes": 257777536,
+   "chunks": [
+    {
+     "bytes": 11160,
+     "file": "payload/field/class.npy.000.xz",
+     "sha256": "15347a9672d37949e30ef74b9054e1cc08a875a8b40b355a5abcf560af39cd71"
+    },
+    {
+     "bytes": 136844,
+     "file": "payload/field/class.npy.001.xz",
+     "sha256": "81764d5f040601085085b58b20f487eb3e37726a614321eae8f0eea8706e43d5"
+    },
+    {
+     "bytes": 392340,
+     "file": "payload/field/class.npy.002.xz",
+     "sha256": "a8c753404f8f81cd32a481335106f3ede96911d6f70040d886f14dc989ba59b0"
+    },
+    {
+     "bytes": 572464,
+     "file": "payload/field/class.npy.003.xz",
+     "sha256": "18caa3f84a07360c73c7605dd6c9698df803623219491fee4dc7463e981c72b6"
+    },
+    {
+     "bytes": 444404,
+     "file": "payload/field/class.npy.004.xz",
+     "sha256": "ed5a9f0e33e3421ec2bc8c7c3d2891c56554234b7ce6103a810a5c4e5aed20e8"
+    },
+    {
+     "bytes": 298976,
+     "file": "payload/field/class.npy.005.xz",
+     "sha256": "ae010cebf34837f23e3ba49811883e803e1dc4a64ecc55fed07e1e1c02ea4f32"
+    },
+    {
+     "bytes": 45036,
+     "file": "payload/field/class.npy.006.xz",
+     "sha256": "42986c41a2967ef4c380152cf0e67c9abf549d29b06a672712de4042e457ff2e"
+    },
+    {
+     "bytes": 3456,
+     "file": "payload/field/class.npy.007.xz",
+     "sha256": "76950d95b23220d0c6eef9090e342b708b5ee13b048bec09f3e891f23662474c"
+    }
+   ],
+   "name": "field/class.npy",
+   "sha256": "95f767813988b754c7b0160caba3e97d4a08f2ee8439c070a8cee6a1dd9d5458"
+  },
+  {
+   "bytes": 4204,
+   "chunks": [
+    {
+     "bytes": 1652,
+     "file": "payload/field/manifest.json.000.xz",
+     "sha256": "58da050ab3314b3ba1f25302b2823174c154a014cf1b64e3d6e34359dd5ba7d5"
+    }
+   ],
+   "name": "field/manifest.json",
+   "sha256": "4c7960015f2b65a169a8d08e76ea0dd9a246b5322684eeed750f7f7ff531afc3"
+  },
+  {
+   "bytes": 128888832,
+   "chunks": [
+    {
+     "bytes": 21040,
+     "file": "payload/field/provenance.npy.000.xz",
+     "sha256": "7efa84a478ff6e3afae5c91bfd2fd6b6841316bcfe81ed992cf4126edc14e5c5"
+    },
+    {
+     "bytes": 198200,
+     "file": "payload/field/provenance.npy.001.xz",
+     "sha256": "381fe13ca648b56723006ef527e7bb4790ef3547979b5a377039bea5d07ed1cc"
+    },
+    {
+     "bytes": 140872,
+     "file": "payload/field/provenance.npy.002.xz",
+     "sha256": "a8d4361d27d83aa6d06097970861a4d8e753657b47923e3853c19b91dde0c1ca"
+    },
+    {
+     "bytes": 8100,
+     "file": "payload/field/provenance.npy.003.xz",
+     "sha256": "cf2cf7575eeb9ca3210b644146bf50ff759e30f2f85379afdde17f9852ee148f"
+    }
+   ],
+   "name": "field/provenance.npy",
+   "sha256": "bddd620108ca3d55e24e6d34fa7b4d47bcbccb2ea83ef96137c162e5e87641d4"
+  },
+  {
+   "bytes": 257777536,
+   "chunks": [
+    {
+     "bytes": 42948,
+     "file": "payload/field/weight.npy.000.xz",
+     "sha256": "7838e13dd152a3e1de6785c232b8f6752937a271cd0a4985d15b6dee2d5699e3"
+    },
+    {
+     "bytes": 776228,
+     "file": "payload/field/weight.npy.001.xz",
+     "sha256": "950998fb39144115ef8863a226aec652a8e11784c3679939cf86197a8bdf2b43"
+    },
+    {
+     "bytes": 2272552,
+     "file": "payload/field/weight.npy.002.xz",
+     "sha256": "806ef3d6ffbc98575cbd2fab2f5563cdae84dac7fbed0418c899279bf6b0e81d"
+    },
+    {
+     "bytes": 3575544,
+     "file": "payload/field/weight.npy.003.xz",
+     "sha256": "4601ea81c7ed95be69da9b978b587178750d239aedfbaea7ece3c5bf6faa06ce"
+    },
+    {
+     "bytes": 2587112,
+     "file": "payload/field/weight.npy.004.xz",
+     "sha256": "3b58c7e7d718e52f14523164a3ee78d9e734cdf669e7643d693ffaa8dbf2a41e"
+    },
+    {
+     "bytes": 1763160,
+     "file": "payload/field/weight.npy.005.xz",
+     "sha256": "132d2d78f9170724c5f04cd29f0efd49eaf426995f0d4c30bb0ce13e41bc0f20"
+    },
+    {
+     "bytes": 263784,
+     "file": "payload/field/weight.npy.006.xz",
+     "sha256": "67fc6e08c8804693cd6388c3615ac0105bae36f0df48d062ba91f2a0574f147f"
+    },
+    {
+     "bytes": 3456,
+     "file": "payload/field/weight.npy.007.xz",
+     "sha256": "2e698dae0593adea9f9dd0d05dd3d8476c5492dea30145258c6aba409fbbd967"
+    }
+   ],
+   "name": "field/weight.npy",
+   "sha256": "77bf3cdcece4ff0400382797be39734908db1aaf876a18e05f9a2c5bb9eb3cf4"
+  },
+  {
+   "bytes": 5396,
+   "chunks": [
+    {
+     "bytes": 1908,
+     "file": "payload/interior/manifest.json.000.xz",
+     "sha256": "de076d3d89e8846d2c55f4525c1032ff84c024581c730864668df11291887c34"
+    }
+   ],
+   "name": "interior/manifest.json",
+   "sha256": "991f1c42bf1593c24abf508f0fea1af082035e79bf0237c21e5737accd8a9848"
+  },
+  {
+   "bytes": 75424708,
+   "chunks": [
+    {
+     "bytes": 436656,
+     "file": "payload/interior/overlay.npy.000.xz",
+     "sha256": "8519080e785073eae9cdf75fd38c3418596aba8197bd222edf134b9fd3507f8c"
+    },
+    {
+     "bytes": 555604,
+     "file": "payload/interior/overlay.npy.001.xz",
+     "sha256": "1a7134eac4c0bf897679504b562847b65f86f2bd94871e0d6023be26d5173b9a"
+    },
+    {
+     "bytes": 4484,
+     "file": "payload/interior/overlay.npy.002.xz",
+     "sha256": "0fc8c361a22b388b144206e5bcbb97914d6700892d63a04d528b836e1001078a"
+    }
+   ],
+   "name": "interior/overlay.npy",
+   "sha256": "7e5dff310eda09c97ac41d6838f4945436639c41f3c17fe714ff09dbdd6ed276"
+  }
+ ],
+ "format": "chest-imaging-pack-v1",
+ "omits": "nothing",
+ "registry": {
+  "asset": "cardiac/anatomy-v2-cover/chest-asset",
+  "descriptors": {
+   "chest_depth_mm": 268.5,
+   "chest_width_mm": 376.5,
+   "heart_ml": 515.1,
+   "lungs_ml": 5281,
+   "subcutaneous_fat_mm": 19.7
+  },
+  "overlay": "cardiac/mr-chest-structure/interior-v1",
+  "verdict": "accepted"
+ },
+ "version": "chest-imaging-s0011-release-1",
+ "xz_preset": 6
+}

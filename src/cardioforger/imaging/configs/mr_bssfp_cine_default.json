@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "sequence": "bssfp",
+  "field_t": 1.5,
+  "tr_ms": 3.0,
+  "te_ms": 1.5,
+  "flip_deg": 60.0,
+  "matrix": [
+    160,
+    160
+  ],
+  "fov_m": [
+    0.24,
+    0.24
+  ],
+  "slice_thickness_m": 0.008,
+  "slice_subsamples": 8,
+  "plane": null,
+  "phases": 25,
+  "start_time_s": 20.8,
+  "phase_duration_s": 0.032,
+  "views_per_segment": 160,
+  "noise_relative": 0.03,
+  "provenance": "Typical 1.5 T 2D cine bSSFP values (TR about 3 ms, TE about 1.5 ms, flip 60 deg, 8 mm slice, 1.5 mm in-plane) chosen as an illustrative default, not a scanner protocol. The plane is null: supply one or use --short-axis-fraction. All ny lines of a phase are placed in phase_duration_s (not a real segmented multi-beat timeline). Full-effects default: eight analytic Biot-Savart receive loops, independent complex Gaussian channel noise, prescribed B0, tissue susceptibility, chemical shift and bounded B1/cosine slice excitation. All field/coil coefficients are illustrative priors, not scanner calibration. The *_reference.json preset retains the prior acquisition unchanged.",
+  "coils": {
+    "count": 8,
+    "geometry": "loop",
+    "ring_radius_m": 0.18,
+    "loop_radius_m": 0.08
+  },
+  "off_resonance": {
+    "offset_hz": 12.0,
+    "linear_hz_per_m": [
+      80.0,
+      -40.0,
+      20.0
+    ]
+  },
+  "chemical_shift": {
+    "enabled": true
+  },
+  "susceptibility": {
+    "role_ppm": {
+      "lung": 6.0,
+      "air": 9.0,
+      "fat": 0.4
+    },
+    "b0_axis": [
+      0,
+      0,
+      1
+    ],
+    "coarse_factor": 2,
+    "padding_factor": 2
+  },
+  "excitation": {
+    "b1_scale": 0.9,
+    "linear_per_m": [
+      0.3,
+      -0.2,
+      0.1
+    ],
+    "minimum": 0.5,
+    "maximum": 1.5,
+    "slice_profile": "cosine"
+  }
+}

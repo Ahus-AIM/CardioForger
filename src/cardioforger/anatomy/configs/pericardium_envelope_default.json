@@ -1,0 +1,28 @@
+{
+  "policy": "normal-envelope-v1",
+  "maximum_visible_restoration_mm": 20.0,
+  "provenance": "Selected default static normal-reference anatomy. Regional fat and 25mL fluid are illustrative priors, not patient measurements. Microscopic serosa are boundaries. Mechanics and scanner acquisition/material values unchanged.",
+  "envelope": {
+    "fluid_volume_ml": 25.0,
+    "sac_mm": 0.9,
+    "closing_mm": 3.0,
+    "smoothing_mm": 0.7,
+    "integration_samples": 3
+  },
+  "fat_prior": {
+    "schema": 1,
+    "provenance": "Restrained regional fat prior; native myocardial epicardial surface only.",
+    "fat_base_m": 0.0006,
+    "fat_rv_m": 0.0024,
+    "fat_atria_m": 0.0005,
+    "fat_av_groove_m": 0.005,
+    "fat_iv_groove_m": 0.004,
+    "av_groove_sigma_m": 0.008,
+    "iv_groove_sigma_m": 0.006,
+    "av_locus_offset_m": 0.007,
+    "fluid_m": 0.0005,
+    "shell_m": 0.0009,
+    "connective_m": 0.0
+  },
+  "restoration": "Pinned CT source labels where available; otherwise bounded nearest declared lung/chest-material continuation. US replays the exact saved first-position source soft layer and Gaussian inverse. Inferred cells and source distances remain recorded; no patient-measured tissue claim."
+}

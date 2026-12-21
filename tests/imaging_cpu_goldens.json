@@ -1,0 +1,35 @@
+{
+  "reference_commit": "4255eff15a7fe8d564ee0c76418b57e1eb1cff47",
+  "scope": "Tiny synthetic CPU fixtures rerun on historical pre-change producer4255eff; original platform references remain in test source. No numerical tolerances changed.",
+  "environment": {
+    "torch": "2.10.0+cu128",
+    "numpy": "2.5.4",
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "values": {
+    "torch": "2.10.0+cu128",
+    "numpy": "2.5.4",
+    "particles_sum": 61.45433374121785,
+    "attenuation_sum": 60.373104095458984,
+    "attenuation_pixels": {
+      "(60, 20)": 0.0021213742438703775,
+      "(100, 24)": 0.01599603332579136,
+      "(140, 30)": 0.0029362959321588278
+    },
+    "fundamental": {
+      "sum": 9889.043931815424,
+      "pixels": {
+        "(0, 60, 20)": 1.7313096523284912,
+        "(1, 100, 24)": 1.0690522193908691
+      }
+    },
+    "tissue_harmonic": {
+      "sum": 1133.9168884889077,
+      "pixels": {
+        "(0, 60, 20)": 0.07903139293193817,
+        "(1, 100, 24)": 0.07934870570898056
+      }
+    }
+  }
+}

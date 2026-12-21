@@ -1,0 +1,84 @@
+{
+ "note": "Anatomical ostial calibres of the six veins that enter the heart (mm), the mesh rework's literature table. The tube step uses diameter/2 as the lumen radius at the entry.",
+ "ostia": {
+  "pv_rs": {
+   "diameter_mm": 17.6,
+   "range_mm": [
+    11.4,
+    17.6
+   ],
+   "status": "summary",
+   "sources": [
+    "plos2018",
+    "acadrad2007",
+    "kim2005"
+   ]
+  },
+  "pv_ri": {
+   "diameter_mm": 17.1,
+   "range_mm": [
+    12.3,
+    17.1
+   ],
+   "status": "summary; circj2017 14 +- 3 mm",
+   "sources": [
+    "circj2017",
+    "plos2018",
+    "acadrad2007",
+    "kim2005"
+   ]
+  },
+  "pv_ls": {
+   "diameter_mm": 16.6,
+   "range_mm": [
+    9.6,
+    16.6
+   ],
+   "status": "summary",
+   "sources": [
+    "plos2018",
+    "acadrad2007",
+    "kim2005"
+   ]
+  },
+  "pv_li": {
+   "diameter_mm": 14.8,
+   "range_mm": [
+    9.0,
+    14.8
+   ],
+   "status": "summary; circj2017 12 +- 2 mm",
+   "sources": [
+    "circj2017",
+    "plos2018",
+    "acadrad2007",
+    "kim2005"
+   ]
+  },
+  "svc": {
+   "diameter_mm": 19.45268086139518,
+   "range_mm": [
+    11.726460285670077,
+    23.722813466638858
+   ],
+   "status": "summary",
+   "sources": [
+    "svc_ct",
+    "acadrad2009",
+    "recalled"
+   ]
+  },
+  "ivc": {
+   "diameter_mm": 21.04233827311024,
+   "range_mm": [
+    17.596022277776303,
+    24.47406790870696
+   ],
+   "status": "summary",
+   "sources": [
+    "ivc_india2022",
+    "recalled"
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "lv-dilated",
+  "title": "Dilated left ventricle",
+  "description": "LV cavity enlarged to 1.5 times its volume with the wall at 0.8 times its thickness, geometry only.",
+  "clinical_intent": "Anatomical variation for imaging and signal studies; no change of material, cell or loading. Unqualified: not calibrated to a disease.",
+  "overlays": {
+    "shape": {
+      "lv_wall_factor": 0.8,
+      "lv_volume_factor": 1.5
+    }
+  }
+}

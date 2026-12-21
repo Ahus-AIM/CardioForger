@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "durrer-root-sites-v1",
+  "provenance": "Early endocardial sites after Durrer et al. 1970 (Circulation 41:899): LV mid-septum, high anterior paraseptal and posterior paraseptal (about one third from the apex) at 0-5 ms, RV septum and RV anterior free wall near the moderator band about 10 ms later. Positions are anatomical (LV long axis, septal angle), not fitted to an ECG. Delays are relative to the first upstream ventricular stimulus, so atrioventricular timing is unchanged.",
+  "endocardial_distance_mm": 1.0,
+  "septal_distance_mm": 15.0,
+  "sites": [
+    {"name": "lv_mid_septal", "chamber": "LV", "wall": "septal", "height": 0.5, "angle_deg": 0, "radius_mm": 6.0, "delay_ms": 0},
+    {"name": "lv_anterior_paraseptal_high", "chamber": "LV", "wall": "free", "height": 0.7, "angle_deg": 70, "radius_mm": 6.0, "delay_ms": 0},
+    {"name": "lv_posterior_paraseptal", "chamber": "LV", "wall": "free", "height": 0.35, "angle_deg": -70, "radius_mm": 6.0, "delay_ms": 5},
+    {"name": "rv_mid_septal", "chamber": "RV", "wall": "septal", "height": 0.45, "angle_deg": 0, "radius_mm": 6.0, "delay_ms": 10},
+    {"name": "rv_anterior_free_wall", "chamber": "RV", "wall": "free", "height": 0.35, "angle_deg": 20, "radius_mm": 6.0, "delay_ms": 10}
+  ]
+}

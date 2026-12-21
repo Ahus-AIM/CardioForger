@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "name": "healthy",
+  "title": "Healthy heart",
+  "description": "The default model unchanged: the empty overlay. Resolves to exactly the default launch identity.",
+  "clinical_intent": "Reference beat for every other scenario.",
+  "overlays": {},
+  "expected_signature": {}
+}

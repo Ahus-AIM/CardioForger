@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "systemic-resistance-down",
+  "description": "At fixed pressure gradient systemic peripheral flow scales by 1/0.7; reduced vasodilated loading only.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "settings": {
+      "Plugins.Circulation.Circs.Circ_1.CircParameters.SysPerResist": {
+        "multiply": 0.7,
+        "unit": "mmHg*s/ml"
+      }
+    }
+  },
+  "notes": [
+    "Illustrative positive factor, not patient fitted. Applied to the actual selected source settings, including fresh seed; no checkpoint volume transplant."
+  ],
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9682304/",
+    "src/cardioforger/coupling/circulation.py"
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/root",
+  "$defs": {
+    "root": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "name": {},
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "window": {
+          "$ref": "#/$defs/window"
+        },
+        "roles": {},
+        "scenes": {},
+        "views": {},
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "jobs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/job"
+          }
+        },
+        "output": {
+          "$ref": "#/$defs/output"
+        }
+      },
+      "required": [
+        "schema",
+        "name",
+        "source",
+        "roles",
+        "jobs",
+        "output"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "simulation_run": {},
+        "run": {},
+        "case": {},
+        "flow": {},
+        "flow_provenance": {},
+        "anatomy": {},
+        "vessel_flow": {}
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start_s": {},
+        "end_s": {}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "device": {},
+        "cache_budget_bytes": {},
+        "device_memory_limit_bytes": {},
+        "workspace_reserve_bytes": {}
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "directory": {},
+        "playback_speed": {}
+      }
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {},
+        "modality": {
+          "enum": [
+            "ct",
+            "mr",
+            "us"
+          ]
+        },
+        "scene": {},
+        "view": {},
+        "seed": {},
+        "timing": {
+          "$ref": "#/$defs/timing"
+        },
+        "execution": {
+          "$ref": "#/$defs/job_execution"
+        },
+        "output": {
+          "$ref": "#/$defs/job_output"
+        },
+        "acquisition": {},
+        "protocol": {},
+        "materials": {},
+        "raster": {
+          "$ref": "#/$defs/raster"
+        },
+        "reconstruction": {
+          "$ref": "#/$defs/reconstruction"
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mode"
+          }
+        },
+        "effects": {},
+        "gating": {
+          "$ref": "#/$defs/gating"
+        },
+        "property_refinement": {},
+        "volume": {},
+        "preset": {}
+      },
+      "required": [
+        "id",
+        "modality",
+        "materials"
+      ]
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start_s": {},
+        "frames": {},
+        "phases": {},
+        "volumes": {},
+        "frame_interval_s": {},
+        "phase_schedule": {},
+        "source_padding_s": {},
+        "phase_duration_s": {}
+      }
+    },
+    "raster": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spacing_m": {},
+        "bounds_m": {},
+        "roi_margin_m": {},
+        "background_role": {}
+      }
+    },
+    "reconstruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "weights": {},
+        "slabs": {},
+        "projection_dtype": {},
+        "projector_backend": {},
+        "reconstruction_bounds_m": {},
+        "reconstruction_spacing_m": {}
+      }
+    },
+    "job_execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "deposit_backend": {},
+        "reference_blood_motion": {},
+        "blood_without_flow": {},
+        "no_shell_leaflets": {},
+        "shell_min_thickness_mm": {},
+        "shell_thickness_mm_by_valve": {}
+      }
+    },
+    "job_output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "previews": {},
+        "rf_directory": {}
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "centres_s": {},
+        "start_s": {},
+        "end_s": {},
+        "step_s": {},
+        "placement": {}
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {},
+        "acquisition_end_s": {},
+        "end_guard_s": {},
+        "round_digits": {},
+        "source_padding_s": {}
+      }
+    },
+    "gating": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "r_peaks_s": {},
+        "phase_window": {},
+        "prospective_phase": {}
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "origin_m": {},
+        "axis": {},
+        "lateral_axis": {},
+        "center_m": {},
+        "normal": {},
+        "readout_axis": {},
+        "kind": {},
+        "fraction": {}
+      }
+    },
+    "mode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "bmode"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

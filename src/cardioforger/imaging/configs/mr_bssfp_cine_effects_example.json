@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "sequence": "bssfp",
+  "field_t": 1.5,
+  "tr_ms": 3.0,
+  "te_ms": 1.5,
+  "flip_deg": 60.0,
+  "matrix": [
+    32,
+    96
+  ],
+  "fov_m": [
+    0.24,
+    0.24
+  ],
+  "slice_thickness_m": 0.008,
+  "slice_subsamples": 9,
+  "plane": null,
+  "phases": 8,
+  "start_time_s": 20.8,
+  "phase_duration_s": 0.096,
+  "views_per_segment": 32,
+  "noise_relative": 0.03,
+  "provenance": "EXPERIMENTAL effects-first example, not a calibrated scanner protocol. Assumed single-peak fat, SI susceptibility contrasts relative to exterior, bounded analytic B1/cosine RF. Eight single-line-per-TR phases need at least 0.767 s saved geometry; no segmented/repeated beats or gradient-resolved readout. Original default remains unchanged; DLR 3T GRE is anatomy/sampling context only.",
+  "chemical_shift": {
+    "enabled": true
+  },
+  "susceptibility": {
+    "role_ppm": {
+      "lung": 6.0,
+      "air": 9.0,
+      "fat": 0.4
+    },
+    "b0_axis": [
+      0,
+      0,
+      1
+    ],
+    "coarse_factor": 2,
+    "padding_factor": 2
+  },
+  "excitation": {
+    "b1_scale": 0.9,
+    "linear_per_m": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "minimum": 0.5,
+    "maximum": 1.5,
+    "slice_profile": "cosine"
+  },
+  "acquisition": {
+    "readout_duration_ms": 1.0
+  }
+}

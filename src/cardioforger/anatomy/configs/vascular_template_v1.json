@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "name": "registered-major-vessels-v2",
+  "provenance": "Synthetic coronary template registered to native heart landmarks, with acute marginal on the right lateral ventricular margin and modelled posterolateral extent on the lower LV lateral wall. No patient-specific vessel segmentation or measured supply map is available. Prepared imaging uses only the coronary tree; the native great-vessel scaffold remains a separate offline diagnostic.",
+  "dominance": "right",
+  "control_step_m": 0.001,
+  "epicardial_clearance_m": 0.0002,
+  "fat_centre_fraction": 0.5,
+  "wall_m": 0.0003,
+  "left_main_candidate_radius_m": 0.02,
+  "left_main_max_length_m": 0.035,
+  "nondominant_rca_length_fraction": 0.8,
+  "left_dominant_radii_m": {
+    "circumflex": [
+      0.0019,
+      0.0013
+    ],
+    "rca": [
+      0.00135,
+      0.0007
+    ]
+  },
+  "radii_m": {
+    "left_main": [
+      0.00225,
+      0.002
+    ],
+    "lad": [
+      0.00185,
+      0.00095
+    ],
+    "circumflex": [
+      0.0016,
+      0.0007
+    ],
+    "rca": [
+      0.002,
+      0.0012
+    ],
+    "diagonal_1": [
+      0.001,
+      0.00045
+    ],
+    "diagonal_2": [
+      0.0008,
+      0.00035
+    ],
+    "obtuse_marginal_1": [
+      0.001,
+      0.0005
+    ],
+    "acute_marginal": [
+      0.0009,
+      0.0004
+    ],
+    "pda": [
+      0.0011,
+      0.00045
+    ],
+    "posterolateral": [
+      0.0009,
+      0.0004
+    ]
+  },
+  "references": [
+    {
+      "id": "Dodge1992",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1535570/",
+      "use": "Population coronary lumen dimensions; these values are template priors, not measurements of this case."
+    },
+    {
+      "id": "Vieweg1976",
+      "url": "https://doi.org/10.1002/ccd.1810020304",
+      "use": "Normal coronary calibre and distribution by right/mixed/left inferior emphasis; supports explicit dominance-dependent template diameter priors."
+    },
+    {
+      "id": "Cademartiri2008",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2270369/",
+      "use": "CT-observed variation in dominance, diagonal/marginal counts and left-main length. The chosen two diagonals and one marginal are explicit template choices."
+    },
+    {
+      "id": "AHA2002",
+      "url": "https://doi.org/10.1161/hc0402.102975",
+      "use": "Myocardial region naming and the warning that coronary supply varies. Qualitative associations here are not a segmented AHA perfusion map."
+    },
+    {
+      "id": "Javadi2010",
+      "url": "https://jnm.snmjournals.org/content/51/2/198",
+      "use": "Individual coronary anatomy changes supply assignments; downstream geometry must not be equated with a fixed ischemic territory."
+    }
+  ],
+  "posterolateral_length_fraction": 0.6
+}

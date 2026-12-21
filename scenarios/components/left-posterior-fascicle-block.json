@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "left-posterior-fascicle-block",
+  "description": "lbb_posterior disabled, including its LV distal seed connections; other fascicles retained. Axis/ECG phenotype requires integrated qualification.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "conduction": {
+      "branches": {
+        "lbb_posterior": {
+          "enabled": false
+        }
+      },
+      "distal": {
+        "LV": {
+          "exclude_seed_branches": [
+            "lbb_posterior"
+          ]
+        }
+      }
+    }
+  },
+  "notes": [
+    "Distal forest is rebuilt from remaining seeds and may cover the vacated territory. This is loss of a proximal route, not regional inexcitability."
+  ],
+  "sources": [
+    "src/cardioforger/electrical/conduction.py"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "purpose": "Named MR toggle sets for acquisition and explicit composition. The default preset is `default_preset` (realism); the preset literally named `default` is not the default: it is the historical all-off recipe (an empty spec on the base protocol).",
+ "default_preset": "realism",
+ "overlay_directory": "cardiac/mr-chest-structure/interior-v1",
+ "known_overlay_directories": ["cardiac/mr-chest-structure/interior-v1"],
+ "provenance": "Parameter values: wrap-around extent 0.06 m and both sides as the artifact study (docs/mr-artifacts.md); tone 76.25 kHz with phase jitter 3 rad, amplitude 1 sigma, seed 5, and rhythm sd 0.08 with one ectopic beat as its difficult-scan record; mild rhythm sd 0.03 is an assumed resting-HRV prior, not a measurement.",
+ "presets": {
+  "default": {},
+  "realism": {
+   "base": "clinical",
+   "chest_interior": ["bone", "wall", "lung"],
+   "b0_map": {"shim_order": 2},
+   "phase_fold": {"extent_m": 0.06, "sides": [-1, 1]},
+   "rhythm": {"rr_sd_fraction": 0.03, "gating": "retrospective", "seed": 1}
+  },
+  "abdominal-realism": {
+   "base": "clinical",
+   "chest_interior": ["bone", "wall", "bowel", "lung"],
+   "b0_map": {"shim_order": 2},
+   "phase_fold": {"extent_m": 0.06, "sides": [-1, 1]},
+   "rhythm": {"rr_sd_fraction": 0.03, "gating": "retrospective", "seed": 1}
+  },
+  "difficult": {
+   "base": "clinical",
+   "chest_interior": ["bone", "wall", "bowel", "lung"],
+   "b0_map": {"shim_order": 1},
+   "phase_fold": {"extent_m": 0.06, "sides": [-1, 1]},
+   "rf_interference": {"frequency_hz": 76250.0, "amplitude_sigma": 1.0, "phase_jitter_rad": 3.0, "seed": 5},
+   "rhythm": {"rr_sd_fraction": 0.08, "ectopic_beats": [6], "ectopic_coupling": 0.6, "gating": "retrospective", "seed": 3}
+  },
+  "only-chest-interior": {"chest_interior": ["bone", "wall", "bowel", "lung"]},
+  "only-b0-map": {"b0_map": {"shim_order": 2}},
+  "only-phase-fold": {"phase_fold": {"extent_m": 0.06, "sides": [-1, 1]}},
+  "only-rf-interference": {"rf_interference": {"frequency_hz": 76250.0, "amplitude_sigma": 1.0, "phase_jitter_rad": 3.0, "seed": 5}},
+  "only-rhythm": {"rhythm": {"rr_sd_fraction": 0.08, "ectopic_beats": [6], "ectopic_coupling": 0.6, "gating": "retrospective", "seed": 3}},
+  "only-clinical-timing": {"base": "clinical"},
+  "only-fat-spectrum": {"fat_spectrum": {"config": "mr_fat_spectrum_triglyceride.json"}},
+  "clinical-fat-spectrum": {"base": "clinical", "fat_spectrum": {"config": "mr_fat_spectrum_triglyceride.json"}}
+ }
+}

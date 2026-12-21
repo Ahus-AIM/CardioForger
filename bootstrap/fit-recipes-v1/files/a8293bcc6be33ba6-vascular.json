@@ -1,0 +1,823 @@
+{
+  "schema": "cardiac-vascular-1",
+  "units": "metres",
+  "flow_direction": "upstream junction -> downstream junction; includes venous return",
+  "geometry": "geometry.npz",
+  "geometry_sha256": "ee5d3ba499f02a782fc3b3c41494579f2ff4c20d34bcfcf06b155d6f0a92d0d6",
+  "junctions": [
+    {
+      "id": "left_ostium",
+      "position_m": [
+        0.0042017911196859286,
+        -0.024786798319055885,
+        0.03156780509855245
+      ],
+      "label": "left ostium",
+      "boundary": null
+    },
+    {
+      "id": "left_bifurcation",
+      "position_m": [
+        0.008090798242241005,
+        -0.041042777569786415,
+        0.03604065817685777
+      ],
+      "label": "left bifurcation",
+      "boundary": null
+    },
+    {
+      "id": "lad_d1",
+      "position_m": [
+        0.038742452931036904,
+        -0.0606481236291863,
+        0.026222776943116265
+      ],
+      "label": "lad d1",
+      "boundary": null
+    },
+    {
+      "id": "lad_d2",
+      "position_m": [
+        0.04778133068964215,
+        -0.08401690966661746,
+        -0.008321261009898613
+      ],
+      "label": "lad d2",
+      "boundary": null
+    },
+    {
+      "id": "lad_terminal",
+      "position_m": [
+        0.04767213568235092,
+        -0.06820378553269264,
+        -0.07057076103994066
+      ],
+      "label": "lad terminal",
+      "boundary": null
+    },
+    {
+      "id": "lcx_om1",
+      "position_m": [
+        0.03187669916444575,
+        -0.004339030461864411,
+        0.026305881782867267
+      ],
+      "label": "lcx om1",
+      "boundary": null
+    },
+    {
+      "id": "lcx_terminal",
+      "position_m": [
+        0.026714025844932727,
+        0.015122286125822943,
+        0.0034492137233188246
+      ],
+      "label": "lcx terminal",
+      "boundary": null
+    },
+    {
+      "id": "right_ostium",
+      "position_m": [
+        -0.012418884833248678,
+        -0.03483466329769114,
+        0.024327207393648943
+      ],
+      "label": "right ostium",
+      "boundary": null
+    },
+    {
+      "id": "rca_am",
+      "position_m": [
+        -0.025388685999706874,
+        -0.0771002422115044,
+        0.013296891965555568
+      ],
+      "label": "rca am",
+      "boundary": null
+    },
+    {
+      "id": "rca_terminal",
+      "position_m": [
+        -0.005334329753063334,
+        -0.01981728230460239,
+        -0.030324282502704
+      ],
+      "label": "rca terminal",
+      "boundary": null
+    },
+    {
+      "id": "diagonal_1_terminal",
+      "position_m": [
+        0.06811654131640135,
+        -0.0599108625575222,
+        -0.004323058844211357
+      ],
+      "label": "diagonal 1 terminal",
+      "boundary": null
+    },
+    {
+      "id": "diagonal_2_terminal",
+      "position_m": [
+        0.08209666788377538,
+        -0.06263245504916531,
+        -0.03392334379486021
+      ],
+      "label": "diagonal 2 terminal",
+      "boundary": null
+    },
+    {
+      "id": "obtuse_marginal_1_terminal",
+      "position_m": [
+        0.07700204580630439,
+        -0.038294793333045134,
+        -0.02656649658556328
+      ],
+      "label": "obtuse marginal 1 terminal",
+      "boundary": null
+    },
+    {
+      "id": "acute_marginal_terminal",
+      "position_m": [
+        -0.04113342078585485,
+        -0.056242127571435686,
+        -0.04787469455200429
+      ],
+      "label": "acute marginal terminal",
+      "boundary": null
+    },
+    {
+      "id": "pda_terminal",
+      "position_m": [
+        0.0046862670257143725,
+        -0.024387794986161282,
+        -0.04812348268992843
+      ],
+      "label": "pda terminal",
+      "boundary": null
+    },
+    {
+      "id": "posterolateral_terminal",
+      "position_m": [
+        0.04402635440448005,
+        -0.014453372946604245,
+        -0.04072535851858236
+      ],
+      "label": "posterolateral terminal",
+      "boundary": null
+    }
+  ],
+  "segments": [
+    {
+      "id": "left_main",
+      "vessel": "left_main",
+      "label": "Left main coronary artery",
+      "kind": "coronary_artery",
+      "upstream": "left_ostium",
+      "downstream": "left_bifurcation",
+      "wall_m": 0.0003,
+      "source": "local_extramyocardial_ostial_template",
+      "territories": [],
+      "start_m": 0.0,
+      "array_index": 0,
+      "length_m": 0.018225981184314344
+    },
+    {
+      "id": "lad.1",
+      "vessel": "lad",
+      "label": "Left anterior descending artery (LAD)",
+      "kind": "coronary_artery",
+      "upstream": "left_bifurcation",
+      "downstream": "lad_d1",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "LV anterior wall and anterior septum; septal perforators unresolved"
+      ],
+      "start_m": 0.0,
+      "array_index": 1,
+      "length_m": 0.04730868215144211
+    },
+    {
+      "id": "lad.2",
+      "vessel": "lad",
+      "label": "Left anterior descending artery (LAD)",
+      "kind": "coronary_artery",
+      "upstream": "lad_d1",
+      "downstream": "lad_d2",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "LV anterior wall and anterior septum; septal perforators unresolved"
+      ],
+      "start_m": 0.04730868215144209,
+      "array_index": 2,
+      "length_m": 0.04561908636031916
+    },
+    {
+      "id": "lad.3",
+      "vessel": "lad",
+      "label": "Left anterior descending artery (LAD)",
+      "kind": "coronary_artery",
+      "upstream": "lad_d2",
+      "downstream": "lad_terminal",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "LV anterior wall and anterior septum; septal perforators unresolved"
+      ],
+      "start_m": 0.09292776851176125,
+      "array_index": 3,
+      "length_m": 0.07603181060053185
+    },
+    {
+      "id": "circumflex.1",
+      "vessel": "circumflex",
+      "label": "Left circumflex artery (LCx)",
+      "kind": "coronary_artery",
+      "upstream": "left_bifurcation",
+      "downstream": "lcx_om1",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "LV lateral wall and left atrial branches; branch coverage incomplete"
+      ],
+      "start_m": 0.0,
+      "array_index": 4,
+      "length_m": 0.05481582638807122
+    },
+    {
+      "id": "circumflex.2",
+      "vessel": "circumflex",
+      "label": "Left circumflex artery (LCx)",
+      "kind": "coronary_artery",
+      "upstream": "lcx_om1",
+      "downstream": "lcx_terminal",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "LV lateral wall and left atrial branches; branch coverage incomplete"
+      ],
+      "start_m": 0.05481582638807121,
+      "array_index": 5,
+      "length_m": 0.03654388425871416
+    },
+    {
+      "id": "rca.1",
+      "vessel": "rca",
+      "label": "Right coronary artery (RCA)",
+      "kind": "coronary_artery",
+      "upstream": "right_ostium",
+      "downstream": "rca_am",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "RV free wall and right atrial branches; branch coverage incomplete"
+      ],
+      "start_m": 0.0,
+      "array_index": 6,
+      "length_m": 0.12461085356065806
+    },
+    {
+      "id": "rca.2",
+      "vessel": "rca",
+      "label": "Right coronary artery (RCA)",
+      "kind": "coronary_artery",
+      "upstream": "rca_am",
+      "downstream": "rca_terminal",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "RV free wall and right atrial branches; branch coverage incomplete"
+      ],
+      "start_m": 0.12461085356065799,
+      "array_index": 7,
+      "length_m": 0.1523021543519152
+    },
+    {
+      "id": "diagonal_1",
+      "vessel": "diagonal_1",
+      "label": "First diagonal branch (D1)",
+      "kind": "coronary_artery",
+      "upstream": "lad_d1",
+      "downstream": "diagonal_1_terminal",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "LV basal/mid anterolateral wall; variable overlap with LCx"
+      ],
+      "start_m": 0.0,
+      "array_index": 8,
+      "length_m": 0.04546021143403216
+    },
+    {
+      "id": "diagonal_2",
+      "vessel": "diagonal_2",
+      "label": "Second diagonal branch (D2)",
+      "kind": "coronary_artery",
+      "upstream": "lad_d2",
+      "downstream": "diagonal_2_terminal",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "LV mid/apical anterolateral wall; variable extent"
+      ],
+      "start_m": 0.0,
+      "array_index": 9,
+      "length_m": 0.06005297102241032
+    },
+    {
+      "id": "obtuse_marginal_1",
+      "vessel": "obtuse_marginal_1",
+      "label": "First obtuse marginal branch (OM1)",
+      "kind": "coronary_artery",
+      "upstream": "lcx_om1",
+      "downstream": "obtuse_marginal_1_terminal",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "LV lateral free wall; variable extent"
+      ],
+      "start_m": 0.0,
+      "array_index": 10,
+      "length_m": 0.0913703051171834
+    },
+    {
+      "id": "acute_marginal",
+      "vessel": "acute_marginal",
+      "label": "Acute marginal branch",
+      "kind": "coronary_artery",
+      "upstream": "rca_am",
+      "downstream": "acute_marginal_terminal",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "RV free wall"
+      ],
+      "start_m": 0.0,
+      "array_index": 11,
+      "length_m": 0.07367817183414209
+    },
+    {
+      "id": "pda",
+      "vessel": "pda",
+      "label": "Posterior descending / inferior interventricular artery",
+      "kind": "coronary_artery",
+      "upstream": "rca_terminal",
+      "downstream": "pda_terminal",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "Inferior interventricular septum and adjacent inferior ventricular walls"
+      ],
+      "start_m": 0.0,
+      "array_index": 12,
+      "length_m": 0.022374754454882184
+    },
+    {
+      "id": "posterolateral",
+      "vessel": "posterolateral",
+      "label": "Posterolateral ventricular branch",
+      "kind": "coronary_artery",
+      "upstream": "rca_terminal",
+      "downstream": "posterolateral_terminal",
+      "wall_m": 0.0003,
+      "source": "epicardial_template",
+      "territories": [
+        "LV inferolateral wall; variable overlap with LCx"
+      ],
+      "start_m": 0.0,
+      "array_index": 13,
+      "length_m": 0.05944643784673082
+    }
+  ],
+  "metadata": {
+    "status": "experimental_anatomical_template",
+    "model_effect": "prepared imaging attachment",
+    "mesh_identity": "d6068d549b2d01a98ecb34faf2cf7e6b141947d5abc808183196abe3b5823d23",
+    "configuration": {
+      "schema": 1,
+      "name": "registered-major-vessels-v2",
+      "provenance": "Synthetic coronary template registered to native heart landmarks, with acute marginal on the right lateral ventricular margin and modelled posterolateral extent on the lower LV lateral wall. No patient-specific vessel segmentation or measured supply map is available. Prepared imaging uses only the coronary tree; the native great-vessel scaffold remains a separate offline diagnostic.",
+      "dominance": "right",
+      "control_step_m": 0.001,
+      "epicardial_clearance_m": 0.0002,
+      "fat_centre_fraction": 0.5,
+      "wall_m": 0.0003,
+      "left_main_candidate_radius_m": 0.02,
+      "left_main_max_length_m": 0.035,
+      "nondominant_rca_length_fraction": 0.8,
+      "left_dominant_radii_m": {
+        "circumflex": [
+          0.0019,
+          0.0013
+        ],
+        "rca": [
+          0.00135,
+          0.0007
+        ]
+      },
+      "radii_m": {
+        "left_main": [
+          0.00225,
+          0.002
+        ],
+        "lad": [
+          0.00185,
+          0.00095
+        ],
+        "circumflex": [
+          0.0016,
+          0.0007
+        ],
+        "rca": [
+          0.002,
+          0.0012
+        ],
+        "diagonal_1": [
+          0.001,
+          0.00045
+        ],
+        "diagonal_2": [
+          0.0008,
+          0.00035
+        ],
+        "obtuse_marginal_1": [
+          0.001,
+          0.0005
+        ],
+        "acute_marginal": [
+          0.0009,
+          0.0004
+        ],
+        "pda": [
+          0.0011,
+          0.00045
+        ],
+        "posterolateral": [
+          0.0009,
+          0.0004
+        ]
+      },
+      "references": [
+        {
+          "id": "Dodge1992",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1535570/",
+          "use": "Population coronary lumen dimensions; these values are template priors, not measurements of this case."
+        },
+        {
+          "id": "Vieweg1976",
+          "url": "https://doi.org/10.1002/ccd.1810020304",
+          "use": "Normal coronary calibre and distribution by right/mixed/left inferior emphasis; supports explicit dominance-dependent template diameter priors."
+        },
+        {
+          "id": "Cademartiri2008",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2270369/",
+          "use": "CT-observed variation in dominance, diagonal/marginal counts and left-main length. The chosen two diagonals and one marginal are explicit template choices."
+        },
+        {
+          "id": "AHA2002",
+          "url": "https://doi.org/10.1161/hc0402.102975",
+          "use": "Myocardial region naming and the warning that coronary supply varies. Qualitative associations here are not a segmented AHA perfusion map."
+        },
+        {
+          "id": "Javadi2010",
+          "url": "https://jnm.snmjournals.org/content/51/2/198",
+          "use": "Individual coronary anatomy changes supply assignments; downstream geometry must not be equated with a fixed ischemic territory."
+        }
+      ],
+      "posterolateral_length_fraction": 0.6,
+      "source_sha256": "b34ab6bf31dae20e8145c1862e8f0b97c10ae2c7a548effc89ed82907e89c1cd"
+    },
+    "dominance": "right",
+    "directions": "arteries away from heart, veins toward heart; geometry stored in flow order",
+    "anatomical_basis": "Native cavity/stub anchors, epicardial triangle routes, AV/IV groove surrogates; no segmented coronary centreline input",
+    "clearance_preparation": [
+      {
+        "controls": 38,
+        "bounded_search_controls": 0,
+        "max_correction_m": 0.0,
+        "max_reference_control_distance_m": 0.0004926913970006504
+      },
+      {
+        "controls": 38,
+        "bounded_search_controls": 0,
+        "max_correction_m": 0.0
+      },
+      {
+        "controls": 339,
+        "bounded_search_controls": 0,
+        "max_correction_m": 0.0007158276398265526,
+        "max_reference_control_distance_m": 0.0011687355789653131
+      },
+      {
+        "controls": 340,
+        "bounded_search_controls": 0,
+        "max_correction_m": 1.901159117838017e-05
+      },
+      {
+        "controls": 183,
+        "bounded_search_controls": 22,
+        "max_correction_m": 0.0015000000000000013,
+        "max_reference_control_distance_m": 0.001582245883312525
+      },
+      {
+        "controls": 187,
+        "bounded_search_controls": 0,
+        "max_correction_m": 4.801921078687278e-05
+      },
+      {
+        "controls": 524,
+        "bounded_search_controls": 86,
+        "max_correction_m": 0.007499999999999999,
+        "max_reference_control_distance_m": 0.0060182184430125595
+      },
+      {
+        "controls": 567,
+        "bounded_search_controls": 0,
+        "max_correction_m": 0.0003786298313060482
+      },
+      {
+        "controls": 93,
+        "bounded_search_controls": 0,
+        "max_correction_m": 2.1215508022126658e-05,
+        "max_reference_control_distance_m": 0.0004982582246188901
+      },
+      {
+        "controls": 93,
+        "bounded_search_controls": 0,
+        "max_correction_m": 6.420311585811525e-06
+      },
+      {
+        "controls": 122,
+        "bounded_search_controls": 0,
+        "max_correction_m": 4.228293116723334e-05,
+        "max_reference_control_distance_m": 0.0005154244210098244
+      },
+      {
+        "controls": 122,
+        "bounded_search_controls": 0,
+        "max_correction_m": 8.292978806192849e-07
+      },
+      {
+        "controls": 185,
+        "bounded_search_controls": 0,
+        "max_correction_m": 0.0005193279652437234,
+        "max_reference_control_distance_m": 0.0006546049372737134
+      },
+      {
+        "controls": 184,
+        "bounded_search_controls": 0,
+        "max_correction_m": 1.6670646177467262e-06
+      },
+      {
+        "controls": 149,
+        "bounded_search_controls": 0,
+        "max_correction_m": 4.794392482707277e-07,
+        "max_reference_control_distance_m": 0.0005281007978983862
+      },
+      {
+        "controls": 149,
+        "bounded_search_controls": 0,
+        "max_correction_m": 0.0
+      },
+      {
+        "controls": 47,
+        "bounded_search_controls": 0,
+        "max_correction_m": 0.0,
+        "max_reference_control_distance_m": 0.0005061322398272241
+      },
+      {
+        "controls": 46,
+        "bounded_search_controls": 0,
+        "max_correction_m": 0.0
+      },
+      {
+        "controls": 200,
+        "bounded_search_controls": 0,
+        "max_correction_m": 7.367621321521419e-05,
+        "max_reference_control_distance_m": 0.0005521759635527078
+      },
+      {
+        "controls": 200,
+        "bounded_search_controls": 0,
+        "max_correction_m": 1.8434530169120346e-05
+      }
+    ],
+    "native_vessel_ports": {},
+    "native_radius_policy": "Native equivalent outer radius minus declared proxy wall; not segmented lumen measurements",
+    "thoracic_extensions": "withheld: generic arch/pulmonary/venous extrapolations intersect; not exported or rendered",
+    "left_main_length_m": 0.018225981184314344,
+    "left_main_legacy_length_m": 0.04000539936560125,
+    "landmarks_m": {
+      "bifurcation": [
+        0.016922794373,
+        -0.043297014753,
+        0.03950498847
+      ],
+      "apex": [
+        0.044961421719,
+        -0.066447887909,
+        -0.068127628543
+      ],
+      "left_av_posterior": [
+        0.023833935994,
+        0.013963788173,
+        0.003866282451
+      ],
+      "right_av_anterior": [
+        -0.018623895054,
+        -0.039024732459,
+        0.019763122606
+      ],
+      "crux": [
+        -0.00605889,
+        -0.020193000000000003,
+        -0.0269624
+      ],
+      "pda_end": [
+        0.0067572896560000005,
+        -0.026533024585,
+        -0.048217093406
+      ]
+    },
+    "ostia_m": {
+      "left_ostium": [
+        0.0042017911196859286,
+        -0.024786798319055885,
+        0.03156780509855245
+      ],
+      "right_ostium": [
+        -0.012418884833248678,
+        -0.03483466329769114,
+        0.024327207393648943
+      ]
+    },
+    "axes": {
+      "posterior": [
+        0.08562407733548366,
+        0.9947751532817047,
+        0.055595969222672875
+      ],
+      "left": [
+        0.989886251366246,
+        -0.0912728384585208,
+        0.1086023863264804
+      ],
+      "superior": [
+        -0.11310935742248923,
+        -0.04573470643926822,
+        0.9925294000131109
+      ]
+    },
+    "coverage": {
+      "coronary_arteries": "LM, LAD, LCx, RCA, two diagonals, one OM, acute marginal, PDA, posterolateral; small atrial/septal branches unresolved",
+      "great_vessels": "Native aortic/pulmonary stubs, two cavae and four pulmonary-vein stubs; all thoracic and peripheral continuations unresolved",
+      "coronary_veins": "unresolved; great veins are represented, no coronary venous or capillary connection is invented",
+      "territories": "qualitative branch associations, not a measured or voxelwise supply map",
+      "collaterals": "not represented; no collateral-flow or ischemic-extent claim"
+    },
+    "limitations": [
+      "Registered template; no patient-specific segmentation or clinical anatomy validation",
+      "Geometric groove surrogates; exact coronary sinus/ostial histology unavailable",
+      "Right/left dominance is declared, not inferred from this unsegmented heart",
+      "PDA and peripheral vessels terminate at explicitly incomplete template cuts",
+      "Overlapping tube junctions; no watertight lumen union or fluid mesh supplied",
+      "Static native initial pose only; no vessel mechanics, flow, perfusion or ischemia"
+    ],
+    "display_context": "Native myocardium and solid vessel-stub proxies; stub surfaces are not resolved lumen walls",
+    "geometry_screen": {
+      "status": "verified_limited",
+      "sample_step_m": 0.0005,
+      "signed_distance_policy": "closest-feature pseudonormal; edge sums and angle-weighted vertices",
+      "coronary_centreline_samples": 1837,
+      "inside_chamber_samples": {
+        "LV": 0,
+        "RV": 0,
+        "LA": 0,
+        "RA": 0
+      },
+      "inside_native_myocardium_samples": 0,
+      "minimum_signed_epicardial_face_gap_m": 0.0007518965525607453,
+      "minimum_epicardial_wall_clearance_m": 0.0001816213104710905,
+      "wall_clearance_minima": {
+        "left_main": {
+          "clearance_m": 0.00020000000000000004,
+          "point_m": [
+            0.008090798242241005,
+            -0.041042777569786415,
+            0.03604065817685777
+          ]
+        },
+        "lad.1": {
+          "clearance_m": 0.00019887861877129282,
+          "point_m": [
+            0.015738832797210466,
+            -0.04566028417246842,
+            0.04021186233380922
+          ]
+        },
+        "lad.2": {
+          "clearance_m": 0.00023470937024234437,
+          "point_m": [
+            0.04803129488067056,
+            -0.07956306216822237,
+            0.003322667420799931
+          ]
+        },
+        "lad.3": {
+          "clearance_m": 0.00037605247040392104,
+          "point_m": [
+            0.04702814601420019,
+            -0.08559429301102428,
+            -0.014874555013340066
+          ]
+        },
+        "circumflex.1": {
+          "clearance_m": 0.0001816213104710905,
+          "point_m": [
+            0.02060359752170115,
+            -0.016202758832592177,
+            0.0351467293575198
+          ]
+        },
+        "circumflex.2": {
+          "clearance_m": 0.00019838816736025068,
+          "point_m": [
+            0.03230583766135218,
+            -0.0017235243038790408,
+            0.02352833100570843
+          ]
+        },
+        "rca.1": {
+          "clearance_m": 0.0001859943381728988,
+          "point_m": [
+            0.005717799138774654,
+            -0.07628269035388356,
+            0.02448506162274563
+          ]
+        },
+        "rca.2": {
+          "clearance_m": 0.00018438509712023911,
+          "point_m": [
+            -0.053686401937427394,
+            -0.06585773948570889,
+            -0.010878651295665783
+          ]
+        },
+        "diagonal_1": {
+          "clearance_m": 0.00019107230229781252,
+          "point_m": [
+            0.05076128504319619,
+            -0.05602649332736935,
+            0.01879602862555803
+          ]
+        },
+        "diagonal_2": {
+          "clearance_m": 0.00019990269141223607,
+          "point_m": [
+            0.061064939439348084,
+            -0.07638587930884436,
+            -0.009913665241826967
+          ]
+        },
+        "obtuse_marginal_1": {
+          "clearance_m": 0.0001983066083924287,
+          "point_m": [
+            0.04741894961061872,
+            -0.0009475552681348573,
+            0.011062599961789486
+          ]
+        },
+        "acute_marginal": {
+          "clearance_m": 0.00020000000000000177,
+          "point_m": [
+            -0.025432332251677025,
+            -0.07640122420943997,
+            0.012722955322985056
+          ]
+        },
+        "pda": {
+          "clearance_m": 0.0003000000000000001,
+          "point_m": [
+            -0.005334329753063334,
+            -0.01981728230460239,
+            -0.030324282502704
+          ]
+        },
+        "posterolateral": {
+          "clearance_m": 0.00023529529616135814,
+          "point_m": [
+            0.0010248296764023834,
+            -0.01528405066364533,
+            -0.03824888162686404
+          ]
+        }
+      },
+      "samples_more_than_0_2mm_inside_epicardium": 0,
+      "nonjunction_near_centreline_crossings": [],
+      "junction_max_gap_m": 0.0,
+      "scope": "0.5 mm centreline samples, native myocardial cells, exact cavity triangles and local epicardial face signs and sampled wall clearance; gross routing screen only. Continuous wall intersections, clinical course and fluid-ready lumen unions remain unqualified."
+    },
+    "surrounding_clearance_mm": 2.5
+  }
+}

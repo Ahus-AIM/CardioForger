@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "name": "current-three-modalities-v1",
+  "source": {
+    "simulation_run": {
+      "artifact": "cardiac/current-heart/simulation"
+    }
+  },
+  "roles": {
+    "config": "roles_karlsruhe_default.json"
+  },
+  "scenes": {
+    "body": {
+      "config": "scene_full_default.json"
+    },
+    "echo": {
+      "config": "scene_full_echo_close.json"
+    }
+  },
+  "views": {
+    "a4c": {
+      "kind": "a4c",
+      "fraction": 0.5
+    },
+    "apical": {
+      "kind": "apical"
+    }
+  },
+  "execution": {
+    "cache_budget_bytes": 2147483648,
+    "device_memory_limit_bytes": 20000000000,
+    "workspace_reserve_bytes": 1073741824
+  },
+  "jobs": [
+    {
+      "id": "ct",
+      "modality": "ct",
+      "scene": "body",
+      "seed": 7,
+      "acquisition": {
+        "config": "ct_acquisition_video_v1.json"
+      },
+      "materials": {
+        "config": "ct_materials_default.json"
+      },
+      "raster": {
+        "spacing_m": 0.001
+      },
+      "reconstruction": {
+        "weights": "parker"
+      },
+      "timing": {
+        "phase_schedule": {
+          "start_s": 0.25,
+          "end_s": 0.55,
+          "step_s": 0.05,
+          "placement": {
+            "kind": "centred",
+            "source_padding_s": 0.002
+          }
+        }
+      }
+    },
+    {
+      "id": "mr-a4c",
+      "modality": "mr",
+      "scene": "body",
+      "view": "a4c",
+      "seed": 7,
+      "protocol": {
+        "config": "mr_cine_default.json"
+      },
+      "materials": {
+        "config": "mr_materials_default.json"
+      },
+      "raster": {
+        "spacing_m": 0.0015,
+        "background_role": "air"
+      },
+      "timing": {
+        "start_s": 0.004,
+        "phases": 20
+      }
+    },
+    {
+      "id": "us-a4c",
+      "modality": "us",
+      "scene": "echo",
+      "view": "apical",
+      "seed": 7,
+      "protocol": {
+        "config": "us_realism_default.json"
+      },
+      "materials": {
+        "config": "acoustic_materials_realism.json"
+      },
+      "timing": {
+        "start_s": 0.004,
+        "frames": 24
+      },
+      "modes": [
+        {
+          "kind": "bmode"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "directory": {
+      "artifact": "imaging/current-three-modalities-v1"
+    },
+    "playback_speed": 1
+  }
+}

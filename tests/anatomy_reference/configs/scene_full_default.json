@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "provenance": "Full added-anatomy scene: pericardial region, great vessels, coronary arteries, thorax and the myocardial texture. Order matters: the coronaries overwrite the epicardial fat and are built from the pericardial layer, so they follow it; the great vessels and the thorax write background/surround voxels only; the texture paints nothing (it modulates the textured roles in every modality). All layer specs are the packaged defaults (illustrative, not patient specific).",
+  "layers": [
+    {"layer": "pericardium", "spec": "scene_pericardium_default.json"},
+    {"layer": "great_vessels", "spec": "scene_vessels_default.json"},
+    {"layer": "coronary_arteries", "spec": "scene_coronaries_default.json"},
+    {"layer": "thorax", "spec": "scene_thorax_default.json"},
+    {"layer": "texture", "spec": "scene_texture_default.json"}
+  ]
+}

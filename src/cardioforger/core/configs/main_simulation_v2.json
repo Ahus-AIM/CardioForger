@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "coupled-conduction-shell-flow-v2",
+  "description": "Same physical/numerical profile as v1 with explicit fused scalar cable PCG execution; fixed cable reference remains in v1. Experimental until whole-main qualification.",
+  "seed_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped"
+  },
+  "run_options": {
+    "linear-iterations": 240,
+    "newmark-mode": "damped",
+    "shell-valves": "both",
+    "shell-valve-preset": "v2",
+    "shell-mitral-modulus-factor": 0.1,
+    "export-every": 4,
+    "checkpoint-every": 100,
+    "purkinje-solver": "conditional_fused_scalar"
+  },
+  "run_flags": [
+    "allow-newmark-policy-change",
+    "allow-activation-sequence-change"
+  ]
+}

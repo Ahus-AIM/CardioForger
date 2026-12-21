@@ -1,0 +1,3215 @@
+{
+ "cads": {
+  "repo": "mrmrx/CADS-dataset",
+  "revision": "75418e434eac9e6fcd1fc939030665213b8c1240",
+  "licence": "subset 0037_totalsegmentator: CC BY 4.0; cite CADS (Xu et al.) and TotalSegmentator (Wasserthal et al., https://doi.org/10.1148/ryai.230024). The Hugging Face dataset is gated: accept its terms and use an access token."
+ },
+ "labelmap": {
+  "url": "https://raw.githubusercontent.com/murong-xu/CADS/a7abd8d4f9270ee75391143b802d3988fb40232d/resources/info/labelmap.md",
+  "sha256": "ed2e8e4056f4e75837d7d712f6fe34be14925f1e4405289ed52faad8bf3927cb"
+ },
+ "crop": {
+  "rule": "z range of the lung labels plus margin_mm on both sides, clipped to the volume; full x/y",
+  "part": 551,
+  "labels": [
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "margin_mm": 20.0
+ },
+ "scene_from_heart": {
+  "convention": "p_scene_mm = (initial_position_m * 1e3) @ rotation + translation_mm",
+  "rotation": [
+   [
+    -0.9990615361782552,
+    -0.04197379504206617,
+    0.010688660295306523
+   ],
+   [
+    0.0410531948922144,
+    -0.9963175680197781,
+    -0.07527243083823433
+   ],
+   [
+    0.013808769615130115,
+    -0.07476298673087552,
+    0.9971057184154539
+   ]
+  ],
+  "translation_mm": [
+   -6.85812077995527,
+   163.79959772246306,
+   404.83411086165705
+  ],
+  "source": "cads-torso-fit/context-warp-v2/native-heart.npz (rigid placement of the native heart in the scene)"
+ },
+ "subjects": {
+  "s0011": {
+   "case": "CADS s0011 (subset 0037_totalsegmentator), chest of the main-root9 fit",
+   "files": {
+    "s0011_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0011_0000.nii.gz",
+     "bytes": 58738850,
+     "sha256": "d4e4a3ac1c6bbd81fdb812252abc7ce2f81852496e8e10f73d2fb80be00f886b"
+    },
+    "s0011_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0011/s0011_part_551.nii.gz",
+     "bytes": 506504,
+     "sha256": "cc15433b5951458684ab577803316b9f208742d7e06999d3cf054d37dc4cbaa3"
+    },
+    "s0011_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0011/s0011_part_552.nii.gz",
+     "bytes": 261794,
+     "sha256": "633c2a30456ff6fed56deaa8e108680b54a04559c19a553223711c633bcc6c46"
+    },
+    "s0011_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0011/s0011_part_553.nii.gz",
+     "bytes": 382548,
+     "sha256": "b5b89f3d15e075cafd672295c8e77ea742055f526d289697434ac84a6c2ce298"
+    },
+    "s0011_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0011/s0011_part_554.nii.gz",
+     "bytes": 540970,
+     "sha256": "b87d61c09b6b8b7fe7361678e3458b29bffd88b02daf5af7bbdc114a3b74305c"
+    },
+    "s0011_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0011/s0011_part_555.nii.gz",
+     "bytes": 276820,
+     "sha256": "1711fe2e65f545b8d6326a4f5be22bb879b8e47ba9c76c8c89832a0f8548bf1b"
+    },
+    "s0011_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0011/s0011_part_556.nii.gz",
+     "bytes": 394638,
+     "sha256": "48ab50c0285d98d57b2c143b4a6f7d470f0105c67846c88d2a71d068468e5c7e"
+    },
+    "s0011_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0011/s0011_part_557.nii.gz",
+     "bytes": 182152,
+     "sha256": "9f8afced25e0fb191dbe5d058c5c883d1c4d3ed4d6b8910cc7b9ecf8d1ac0b08"
+    },
+    "s0011_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0011/s0011_part_558.nii.gz",
+     "bytes": 185609,
+     "sha256": "b1ad0e300c293338f7eceb7622da061cf457f3421efc69d670e024b06a5c9105"
+    },
+    "s0011_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0011/s0011_part_559.nii.gz",
+     "bytes": 1512627,
+     "sha256": "33dde6594d34bc7f3c0125b5a64d7121bf3af2ba5802751f899c4a6903afeb52"
+    }
+   },
+   "expected_z": [
+    208,
+    431
+   ],
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9998165496455982,
+      -0.006480983128671953,
+      -0.01802398159277705
+     ],
+     [
+      0.007051712919265239,
+      0.9994698891385089,
+      0.031783864622805066
+     ],
+     [
+      0.017808436193983014,
+      -0.03190513380543014,
+      0.9993322380655906
+     ]
+    ],
+    "translation_mm": [
+     -5.5661353561423415,
+     11.255608194190813,
+     -8.533726710996177
+    ],
+    "source": "cads-torso-fit/anatomy-rigid-fit-v1/rigid-transform.json (balanced rigid ICP of the CADS organs onto the fixed scene)"
+   },
+   "blood_hu": [
+    125.0,
+    45.0
+   ],
+   "blood_hu_source": "hand-set from the CT PA / aorta label medians 127 / 119 HU (lung_vessels/pv_paths.py, root9 fit)",
+   "body_mask": "bundle",
+   "bundle": {
+    "path": "bootstrap/chest-s0011/chest-fit-inputs-s0011-v1.zip",
+    "repo": "Ahus-AIM/CardioForger",
+    "tag": "chest-fit-inputs-s0011-v1",
+    "asset": "chest-fit-inputs-s0011-v1.zip",
+    "sha256": "59bdc5416879bacef4e6f042bf32c065c5fea98a1bc0f8a6c6ad52202c7a9f96",
+    "contents": "body_mask.npy and the stage meshes (warped_mm, triangles) read by build_labels.py and export_native.py; their producing scripts are not in Git (see README)"
+   }
+  },
+  "s0024": {
+   "files": {
+    "s0024_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0024_0000.nii.gz",
+     "bytes": 60738949,
+     "sha256": "a082fee18d7971a5356cab0faab5b5129372b6d7d438b895c3dbfafcbbf20920"
+    },
+    "s0024_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0024/s0024_part_551.nii.gz",
+     "bytes": 573708,
+     "sha256": "f7bb4af0ed84d0909840f46a3ae2a0fb65b0a1e70013bd1d33d72d62aec4b912"
+    },
+    "s0024_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0024/s0024_part_552.nii.gz",
+     "bytes": 269023,
+     "sha256": "7b9f791c47f5e9853e12dbde128125b2fd0bfb41a3afeb88cc8d9f5ce30c03e0"
+    },
+    "s0024_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0024/s0024_part_553.nii.gz",
+     "bytes": 413702,
+     "sha256": "3b282b249f831eb2d560deae1531db4cce38e0ce111ae006270db4b25d55d47f"
+    },
+    "s0024_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0024/s0024_part_554.nii.gz",
+     "bytes": 596323,
+     "sha256": "c848ffc71429801b46aed270d8639ebbb88574e8c0c8b164f478f7475140a3cc"
+    },
+    "s0024_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0024/s0024_part_555.nii.gz",
+     "bytes": 277492,
+     "sha256": "0b08652c5f7d331aeda9d41c890e491ad553bc5cf23f1fb1b07d184575548c37"
+    },
+    "s0024_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0024/s0024_part_556.nii.gz",
+     "bytes": 416400,
+     "sha256": "387f6c2d65da17ece35ecb036a192685a7d2d59d76234138d5c19de62de226a9"
+    },
+    "s0024_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0024/s0024_part_557.nii.gz",
+     "bytes": 182532,
+     "sha256": "55714ec82fd6151441db8fa9fb46fbfd7d4fe10c32bdcbde6a385987d400d17e"
+    },
+    "s0024_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0024/s0024_part_558.nii.gz",
+     "bytes": 181752,
+     "sha256": "0dd1f6f7cad0c04fb6f847af0534dd2f66904c1ff16040ff4f720f3a279d0c70"
+    },
+    "s0024_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0024/s0024_part_559.nii.gz",
+     "bytes": 1746840,
+     "sha256": "d9f8cb181671a4f7722df206ff9a448a75350f2c5e6e73f987787f5163984555"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    247,
+    480
+   ],
+   "blood_hu": [
+    292.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 326 / 259 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9637916412968103,
+      -0.08249958867634463,
+      0.25357344110658536
+     ],
+     [
+      0.144454760597752,
+      0.9608482274530179,
+      -0.23643922250980248
+     ],
+     [
+      -0.22413945281241138,
+      0.26450803705866416,
+      0.9379749485057296
+     ]
+    ],
+    "translation_mm": [
+     -82.16406483565936,
+     62.555135807425586,
+     735.2852844079332
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9741976234741595,
+      -0.07529463922040974,
+      0.212766791868394
+     ],
+     [
+      0.12960668719820012,
+      0.9584106374552986,
+      -0.25426591719307695
+     ],
+     [
+      -0.18477309612280698,
+      0.27528125129982417,
+      0.9434400540744466
+     ]
+    ],
+    "initial_translation_mm": [
+     -66.12674150179944,
+     65.65342004996549,
+     739.3965406554069
+    ],
+    "icp_rms_history_mm": [
+     7.893556117294963,
+     7.8696392157820485,
+     7.853285305109384,
+     7.843036677891994,
+     7.835982334988181,
+     7.831277598233969,
+     7.828100623004837,
+     7.825912396867786,
+     7.8243885893851495,
+     7.823422049072644,
+     7.8226808158943815,
+     7.822174931774135,
+     7.821852793000805,
+     7.821624380215841,
+     7.8214413089540535,
+     7.821311496990424,
+     7.821219489166048
+    ],
+    "centroid_residuals_mm": {
+     "LV": 8.308785764142504,
+     "RV": 4.613604426982235,
+     "LA": 5.5504932806938525,
+     "RA": 10.260070750270824
+    },
+    "rotation_degrees": 21.36045813469483
+   }
+  },
+  "s1362": {
+   "files": {
+    "s1362_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s1362_0000.nii.gz",
+     "bytes": 50303901,
+     "sha256": "796ec467490a00dc05b89a5e4f8b26af094454805e29728682bf5c0a15ebed09"
+    },
+    "s1362_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1362/s1362_part_551.nii.gz",
+     "bytes": 517303,
+     "sha256": "1a6d68d71a4f59cbdd4af276508d9690180869972089610320443cdf51e65574"
+    },
+    "s1362_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1362/s1362_part_552.nii.gz",
+     "bytes": 243282,
+     "sha256": "d1be56b532090b66d8d1607731fa346eca1bf8a287d94c7b52203bb7bb9c844e"
+    },
+    "s1362_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1362/s1362_part_553.nii.gz",
+     "bytes": 374509,
+     "sha256": "bbce77e16d96258ce7843bd904f7e587e272d1282f3bd269842bfc0ee6544cc8"
+    },
+    "s1362_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1362/s1362_part_554.nii.gz",
+     "bytes": 460304,
+     "sha256": "70ccc45a3633b1bbe4ae16c68faa44768bc293bb9fab43484653e0ae19f17a08"
+    },
+    "s1362_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1362/s1362_part_555.nii.gz",
+     "bytes": 251909,
+     "sha256": "a983df49b0326c65d503f9f40e07ed50d993a5e3a9031e4929f90c98e2a7c9ec"
+    },
+    "s1362_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1362/s1362_part_556.nii.gz",
+     "bytes": 352736,
+     "sha256": "ba4600999b5f16f6af81e068c8ff9f9de0f6bd10a851dd22b81547b78181c702"
+    },
+    "s1362_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1362/s1362_part_557.nii.gz",
+     "bytes": 154602,
+     "sha256": "741bcdcc12faf3612910f0e4cf80cf15f0819dd45485fff2b95130d6877bd445"
+    },
+    "s1362_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1362/s1362_part_558.nii.gz",
+     "bytes": 150965,
+     "sha256": "d60045842fa9e10744d14819df7d0cf6034ed9188f4a91920a90662d5c60acb2"
+    },
+    "s1362_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1362/s1362_part_559.nii.gz",
+     "bytes": 1518362,
+     "sha256": "391a280939c4b88a8689e5d4a16804deddb88ca2f6b068e06b42751f67269ab5"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    187,
+    403
+   ],
+   "blood_hu": [
+    216.0,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 108 / 324 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9269279413970413,
+      -0.3422335633600013,
+      0.15388560545859997
+     ],
+     [
+      0.35903387528197206,
+      0.9281036011206225,
+      -0.09858185424784187
+     ],
+     [
+      -0.10908376532487876,
+      0.14662842049496866,
+      0.9831586028946182
+     ]
+    ],
+    "translation_mm": [
+     10.45193314316442,
+     -86.05648373755278,
+     -61.154987062892985
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9312259921359144,
+      -0.32879645109884065,
+      0.15719747235655362
+     ],
+     [
+      0.34569109357206745,
+      0.9334920481309261,
+      -0.09534287546154747
+     ],
+     [
+      -0.11539419134180835,
+      0.1431275299204725,
+      0.9829540634146817
+     ]
+    ],
+    "initial_translation_mm": [
+     17.339073769344214,
+     -84.31366212901105,
+     -61.81200554137416
+    ],
+    "icp_rms_history_mm": [
+     7.151681088780647,
+     7.141283276810623,
+     7.135739541638638,
+     7.13280688802542,
+     7.13135741292975,
+     7.130469765868155,
+     7.129917823778022,
+     7.1295286066996315,
+     7.129227215235323,
+     7.129019692931627,
+     7.128880912681569,
+     7.128781623641995
+    ],
+    "centroid_residuals_mm": {
+     "LV": 4.84271058896693,
+     "RV": 4.706067230513021,
+     "LA": 6.181104368184332,
+     "RA": 7.11950199635407
+    },
+    "rotation_degrees": 23.205855757481668
+   }
+  },
+  "s0692": {
+   "files": {
+    "s0692_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0692_0000.nii.gz",
+     "bytes": 67487960,
+     "sha256": "7360030a5bc3d73cdac46cd82d4018edc0932a554ea6d2339b5338b5602af5b4"
+    },
+    "s0692_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0692/s0692_part_551.nii.gz",
+     "bytes": 588761,
+     "sha256": "d44b24bf1c6e80efc431fe196dd5663aa156b71e86ddd4997fd79ea364b4f5d2"
+    },
+    "s0692_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0692/s0692_part_552.nii.gz",
+     "bytes": 319470,
+     "sha256": "120daf48b206fe617f3964d291107972a10003cad7d9324a5362034002cb1239"
+    },
+    "s0692_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0692/s0692_part_553.nii.gz",
+     "bytes": 466379,
+     "sha256": "a788905f57ebc2390dfbe0092b1089a970b5656d0af5d1cd88ef1997f0f20cad"
+    },
+    "s0692_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0692/s0692_part_554.nii.gz",
+     "bytes": 603846,
+     "sha256": "3b569c5fc5a120c7d92cfe016fc42e806261a84a649513dd7666ae2190bb9989"
+    },
+    "s0692_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0692/s0692_part_555.nii.gz",
+     "bytes": 311788,
+     "sha256": "ec8ecb4101b63e1a01a3822aa1c6caa523804697aca355c0f6af53f59831cd1b"
+    },
+    "s0692_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0692/s0692_part_556.nii.gz",
+     "bytes": 504217,
+     "sha256": "0903a5f9a629675eb4b181e01a4d8d52355ef40ba49c6cc9232157649d3afc34"
+    },
+    "s0692_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0692/s0692_part_557.nii.gz",
+     "bytes": 217994,
+     "sha256": "7b2b363ef1460a32c4dd90b311f9626bd89383061d3ad8060b174bfb1190c995"
+    },
+    "s0692_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0692/s0692_part_558.nii.gz",
+     "bytes": 221623,
+     "sha256": "ddea08dcdbf4643944c2cfa2ae32715ffd8ff2791ac762d6a041d945025d3d8f"
+    },
+    "s0692_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0692/s0692_part_559.nii.gz",
+     "bytes": 1790176,
+     "sha256": "e77258ba3fb2ce593bcb9bf58d2a0e74cf60b5bec81810b132790589e3086a92"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    198,
+    436
+   ],
+   "blood_hu": [
+    197.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 208 / 187 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9170853297611007,
+      -0.22506161010043055,
+      0.329092342050032
+     ],
+     [
+      0.22666649152741972,
+      0.9733779204322334,
+      0.03402536750238083
+     ],
+     [
+      -0.3279890235291778,
+      0.04339004118485825,
+      0.9436845366807451
+     ]
+    ],
+    "translation_mm": [
+     129.3951239572766,
+     -13.604471501334132,
+     -13.471294005899892
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9381431134991456,
+      -0.17795370699918459,
+      0.2970184788180313
+     ],
+     [
+      0.20332963284710268,
+      0.9774738048896562,
+      -0.056586404381270265
+     ],
+     [
+      -0.28025802218739687,
+      0.11347880383484198,
+      0.9531935805909635
+     ]
+    ],
+    "initial_translation_mm": [
+     114.26062024937227,
+     -43.82464198873819,
+     -2.4792699134115423
+    ],
+    "icp_rms_history_mm": [
+     7.54238799217322,
+     7.468824563886111,
+     7.419292266238115,
+     7.385627209279114,
+     7.361856865466371,
+     7.345701459637787,
+     7.33444784053801,
+     7.326786328263845,
+     7.321537847392199,
+     7.31795589657147,
+     7.31539802824905,
+     7.313247985926629,
+     7.311709874432955,
+     7.310485543910996,
+     7.309499390774141,
+     7.308809456947192,
+     7.308249103570978,
+     7.307819313318384,
+     7.307486198835855,
+     7.307238943994794,
+     7.307051579557585,
+     7.306914372061254,
+     7.306807253168673,
+     7.306738093016694
+    ],
+    "centroid_residuals_mm": {
+     "LV": 7.769658690488675,
+     "RV": 9.21015914302732,
+     "LA": 6.91837024228101,
+     "RA": 8.546247220496076
+    },
+    "rotation_degrees": 23.498014277726217
+   }
+  },
+  "s1143": {
+   "files": {
+    "s1143_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s1143_0000.nii.gz",
+     "bytes": 48839476,
+     "sha256": "a4533b1de3eabc2db93130c7b115c5d44eeec2e84d4d32d38a63e71250b6f55b"
+    },
+    "s1143_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1143/s1143_part_551.nii.gz",
+     "bytes": 481013,
+     "sha256": "3227c5191a2bc20bf563f2c0e9da808421ca1d9add0a3299187c7115a2adff63"
+    },
+    "s1143_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1143/s1143_part_552.nii.gz",
+     "bytes": 247215,
+     "sha256": "ccd332081b9425794d4c7ba09a417f1d541504d1ed96a427e32dc9ec8a6cb917"
+    },
+    "s1143_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1143/s1143_part_553.nii.gz",
+     "bytes": 375760,
+     "sha256": "b39567604ad05fdb70fb97dac290c0975dba901a30e540bd24da22527c272f58"
+    },
+    "s1143_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1143/s1143_part_554.nii.gz",
+     "bytes": 533402,
+     "sha256": "d300e1c1b6dbd993a02c99a79d2d24de5331a3c44cb822066bc4999d510fa8ff"
+    },
+    "s1143_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1143/s1143_part_555.nii.gz",
+     "bytes": 270237,
+     "sha256": "eed1a5e1dc9d08ebaca45e998a0b36a03b86085b511b0ee9c7f423fa7d9b1cd5"
+    },
+    "s1143_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1143/s1143_part_556.nii.gz",
+     "bytes": 383944,
+     "sha256": "e768e55c80162f2fe82ea0d292a72d73ea4a7d41cce3f5543f61c9338bc6cc3d"
+    },
+    "s1143_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1143/s1143_part_557.nii.gz",
+     "bytes": 148034,
+     "sha256": "1dc119bf618a9cec2c52088369c0b1e67a3f53b5e5b729c0de002ffa5b9cf828"
+    },
+    "s1143_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1143/s1143_part_558.nii.gz",
+     "bytes": 152317,
+     "sha256": "552576af089946d33bba9a7b993db5c1c27be277d7209ac2e4b78f6915e85da7"
+    },
+    "s1143_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1143/s1143_part_559.nii.gz",
+     "bytes": 1511513,
+     "sha256": "f639b2b34017ae32ca6155f372f872329d8a1febbea73b8d332fa944786325c6"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    264,
+    477
+   ],
+   "blood_hu": [
+    124.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 126 / 123 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9800655478005024,
+      -0.15667728180632146,
+      0.12216280686151008
+     ],
+     [
+      0.1522049412756758,
+      0.9873158319882517,
+      0.045178576301330625
+     ],
+     [
+      -0.12769172982526406,
+      -0.025684183287182694,
+      0.9914812882062387
+     ]
+    ],
+    "translation_mm": [
+     -11.882423098087527,
+     153.58833912432357,
+     618.2806542485347
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9839915913864206,
+      -0.11560161340994526,
+      0.13563485930186786
+     ],
+     [
+      0.12059462374695228,
+      0.9922733392980526,
+      -0.029164307665758338
+     ],
+     [
+      -0.13121541374454018,
+      0.04505426833619189,
+      0.9903295552999212
+     ]
+    ],
+    "initial_translation_mm": [
+     -10.738673887594551,
+     171.2319697507075,
+     621.1399464103556
+    ],
+    "icp_rms_history_mm": [
+     5.9513879839606325,
+     5.84554108671748,
+     5.782158728071941,
+     5.743089249744284,
+     5.718568095569022,
+     5.7027551494621616,
+     5.692196670856249,
+     5.685377189868263,
+     5.681058903085216,
+     5.67837096258239,
+     5.676577570237418,
+     5.675294019007748,
+     5.674362961243517,
+     5.673708310141383,
+     5.673254106335845,
+     5.672977430641008,
+     5.67281105924638,
+     5.67269720520811,
+     5.672600704527173
+    ],
+    "centroid_residuals_mm": {
+     "LV": 2.788460072483309,
+     "RV": 7.714790468214115,
+     "LA": 4.2362856574919725,
+     "RA": 6.328332906957562
+    },
+    "rotation_degrees": 11.64093652765096
+   }
+  },
+  "s0076": {
+   "files": {
+    "s0076_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0076_0000.nii.gz",
+     "bytes": 66253519,
+     "sha256": "e8a7860ade941ac09bd4827f8fba7a41cedb488fbc90dfeb43aa99e4446fd0c2"
+    },
+    "s0076_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0076/s0076_part_551.nii.gz",
+     "bytes": 493986,
+     "sha256": "49c041d93b587b8eb92fcd3b93e3471f2774e1696214152cd8760371de6c8735"
+    },
+    "s0076_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0076/s0076_part_552.nii.gz",
+     "bytes": 296013,
+     "sha256": "d77d1568435f1bc12812d23dc76b24ff994fd4a5fbbecda038c83a2aa56daaeb"
+    },
+    "s0076_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0076/s0076_part_553.nii.gz",
+     "bytes": 397995,
+     "sha256": "9a5339d8844acd19967dae4913618395b23872d6eac3d3948f2026ab9eb5db53"
+    },
+    "s0076_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0076/s0076_part_554.nii.gz",
+     "bytes": 546429,
+     "sha256": "f808a01f1e3adae4fbfd694c96392e88f3e56af2dc278797b3375a6ea168f6e6"
+    },
+    "s0076_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0076/s0076_part_555.nii.gz",
+     "bytes": 294996,
+     "sha256": "ffb969264b886a4e04e23ee9ecdec94130e66dea47fa3850bb328399aad54ed5"
+    },
+    "s0076_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0076/s0076_part_556.nii.gz",
+     "bytes": 406035,
+     "sha256": "20316805f3bee36923eb5c2bf2630af3cda369a60807295924b10dd3fb289e8d"
+    },
+    "s0076_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0076/s0076_part_557.nii.gz",
+     "bytes": 195955,
+     "sha256": "28ceb74458896360e447bc2e3999aa83181de715e7b9ead3321879bcf6ea117a"
+    },
+    "s0076_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0076/s0076_part_558.nii.gz",
+     "bytes": 200418,
+     "sha256": "c2936b1c69807fd5a5b866fa540df1febb1f74a597c455ddf77ca6bb2521f78c"
+    },
+    "s0076_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0076/s0076_part_559.nii.gz",
+     "bytes": 1508590,
+     "sha256": "258d3276bf047da6daca2f16fa757b2c4dd31d3fab481c6537175fd5b9f0e78b"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    247,
+    441
+   ],
+   "blood_hu": [
+    171.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 121 / 222 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9687546294552221,
+      -0.19996375944431272,
+      0.14672751213719848
+     ],
+     [
+      0.19148118114233686,
+      0.9789992681319212,
+      0.06996706557729522
+     ],
+     [
+      -0.15763700446725762,
+      -0.03968536135729431,
+      0.9866993700801325
+     ]
+    ],
+    "translation_mm": [
+     67.0093616241655,
+     38.120894182557606,
+     -111.99221324788249
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9692384918786245,
+      -0.16302662592123013,
+      0.18438835402917592
+     ],
+     [
+      0.16307866484374,
+      0.9864992264552759,
+      0.014987503992490261
+     ],
+     [
+      -0.18434233082402038,
+      0.015543340821106753,
+      0.9827391869781555
+     ]
+    ],
+    "initial_translation_mm": [
+     85.57007729691838,
+     11.262002600910051,
+     -98.79284643595099
+    ],
+    "icp_rms_history_mm": [
+     5.200220037008359,
+     5.066386235768874,
+     4.992262755875048,
+     4.951597744077101,
+     4.9273409269597375,
+     4.9124206096799305,
+     4.90291264020133,
+     4.89719199354124,
+     4.89350690210858,
+     4.8908120531803965,
+     4.889137933824327,
+     4.888073654768109,
+     4.887372888551689,
+     4.88695848299134,
+     4.886710144847953,
+     4.886537055906221,
+     4.886417369221207,
+     4.88633523616298
+    ],
+    "centroid_residuals_mm": {
+     "LV": 4.485272325608218,
+     "RV": 8.456362121717289,
+     "LA": 4.561129834390015,
+     "RA": 7.510975672930363
+    },
+    "rotation_degrees": 14.709281343787
+   }
+  },
+  "s1340": {
+   "files": {
+    "s1340_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s1340_0000.nii.gz",
+     "bytes": 46548232,
+     "sha256": "74df952483f41dfa97191c2a1f5e5389140c96a5200763b232eaa459814e16d5"
+    },
+    "s1340_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1340/s1340_part_551.nii.gz",
+     "bytes": 486449,
+     "sha256": "acefd899a1358e87420d1481167194d9cb82aaf75745f8c75694ae1b6963d571"
+    },
+    "s1340_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1340/s1340_part_552.nii.gz",
+     "bytes": 235841,
+     "sha256": "a38157d6fb4b9a5f5e0ac460715915f82d7144d4ff105a804025f8d77ad1c07b"
+    },
+    "s1340_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1340/s1340_part_553.nii.gz",
+     "bytes": 326261,
+     "sha256": "d870c086dd7b5adf70cb56647462fb8a7b8fb0b7671220f79fead2ec8fdcf81e"
+    },
+    "s1340_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1340/s1340_part_554.nii.gz",
+     "bytes": 469891,
+     "sha256": "5e9f55fa530c50c9e94c19e3ebdde9e3229b17d5c4986b6a357611ba43b10fcb"
+    },
+    "s1340_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1340/s1340_part_555.nii.gz",
+     "bytes": 238213,
+     "sha256": "7b6f43a1fb125e7ade28a6f72eea6cb72133355e6804da228eaf95d2ab519520"
+    },
+    "s1340_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1340/s1340_part_556.nii.gz",
+     "bytes": 321829,
+     "sha256": "19695641a44e8c110fe24852d7939657b0d33786bab53b7fdc9793948c6eac71"
+    },
+    "s1340_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1340/s1340_part_557.nii.gz",
+     "bytes": 143212,
+     "sha256": "3999bd86cc412e11f806b28a60e0868e89bc2121735b7fcd616e8c3f551f16f8"
+    },
+    "s1340_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1340/s1340_part_558.nii.gz",
+     "bytes": 146309,
+     "sha256": "ea5f7d314e22a8753c0ecbb139f273a9e12caa97f56fc2cdbc36ce51358248a3"
+    },
+    "s1340_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1340/s1340_part_559.nii.gz",
+     "bytes": 1328324,
+     "sha256": "94b18a9f39898522ffef800f7528309519051db164d77b2d11fedcdc76333d4c"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    214,
+    431
+   ],
+   "blood_hu": [
+    122.0,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 125 / 119 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9706728295906527,
+      -0.21799953024024554,
+      0.1013432913887633
+     ],
+     [
+      0.21643570974417983,
+      0.9759422072915503,
+      0.02631333453649751
+     ],
+     [
+      -0.10464149006015147,
+      -0.0036073316909689857,
+      0.994503466920082
+     ]
+    ],
+    "translation_mm": [
+     -15.770075641057119,
+     160.58706251885278,
+     595.9753224735636
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9720143203435281,
+      -0.19283307454382126,
+      0.13417736921361414
+     ],
+     [
+      0.1919760622179358,
+      0.9812074414255675,
+      0.019420309636763878
+     ],
+     [
+      -0.13540071115915409,
+      0.006882023907951939,
+      0.9907670186095854
+     ]
+    ],
+    "initial_translation_mm": [
+     -21.135849939717815,
+     164.24455739268132,
+     596.0423756506407
+    ],
+    "icp_rms_history_mm": [
+     5.95953125665622,
+     5.9189099784608965,
+     5.89567806810023,
+     5.882618319772374,
+     5.87495083174015,
+     5.870557038923915,
+     5.867809214911171,
+     5.866151102165558,
+     5.865021457174467,
+     5.8642461893646916,
+     5.863723700634298,
+     5.863362044577338,
+     5.863099956124065,
+     5.862904489391995,
+     5.862770432611956,
+     5.862675254160076
+    ],
+    "centroid_residuals_mm": {
+     "LV": 3.9230326673666616,
+     "RV": 7.5554370747809045,
+     "LA": 5.20801892246401,
+     "RA": 4.206407848230088
+    },
+    "rotation_degrees": 13.937450733286843
+   }
+  },
+  "s0720": {
+   "files": {
+    "s0720_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0720_0000.nii.gz",
+     "bytes": 59378065,
+     "sha256": "3dc0214e6986b414032e7c57d7d416189a7df540ba6f2d7ea0896030fdf0991c"
+    },
+    "s0720_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0720/s0720_part_551.nii.gz",
+     "bytes": 537213,
+     "sha256": "246f8ba00f772b6a607989ba60230ba79952a841870bcec1326c33b739554abf"
+    },
+    "s0720_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0720/s0720_part_552.nii.gz",
+     "bytes": 266962,
+     "sha256": "eff48d30060c1197d54f754cb1fbcc41e371cedddb514bfc000478eb05f4436e"
+    },
+    "s0720_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0720/s0720_part_553.nii.gz",
+     "bytes": 398106,
+     "sha256": "9c479f74b5d07991a03a824907ad6fc5be59b4ebedacc3c5b0d726f32cad2799"
+    },
+    "s0720_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0720/s0720_part_554.nii.gz",
+     "bytes": 565036,
+     "sha256": "2e74f863057eceecccb5a54c034728bc66b3477bf5599bed2fef0cef78802742"
+    },
+    "s0720_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0720/s0720_part_555.nii.gz",
+     "bytes": 273596,
+     "sha256": "1c845dda380fd4eb3283ee9751ddbffdc87fea485a8a3ce4c20902af63f28bc4"
+    },
+    "s0720_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0720/s0720_part_556.nii.gz",
+     "bytes": 513693,
+     "sha256": "756fea343b3c199b6e94a0de1d3bed97b89edf97bb541e3c5bdaefd633273822"
+    },
+    "s0720_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0720/s0720_part_557.nii.gz",
+     "bytes": 193861,
+     "sha256": "affd9a50f889c97326c814f27cf7c87d306c66e2d4ea73f8a0e5e05ec0504f66"
+    },
+    "s0720_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0720/s0720_part_558.nii.gz",
+     "bytes": 187844,
+     "sha256": "9471b3b8d192e88b1788c09e89306381b40cc58c0e1df93c04eca5681f195a70"
+    },
+    "s0720_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0720/s0720_part_559.nii.gz",
+     "bytes": 1692742,
+     "sha256": "05fb27a4d0e3d80e6419514a50f393724b536b9f4aed6342cd96d5b0472e5700"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    233,
+    444
+   ],
+   "blood_hu": [
+    112.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 104 / 121 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9774091350699566,
+      -0.12900730882304773,
+      0.16741713458315316
+     ],
+     [
+      0.15901707902011883,
+      0.9706525335426962,
+      -0.18040850231364744
+     ],
+     [
+      -0.139229850469316,
+      0.2029551019249799,
+      0.9692390186847168
+     ]
+    ],
+    "translation_mm": [
+     85.70791560988835,
+     -131.5538109239126,
+     -178.6550440099047
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9758697944207583,
+      -0.09045421572372268,
+      0.1987364566328816
+     ],
+     [
+      0.13191589034674667,
+      0.9695167022452613,
+      -0.20648380551873308
+     ],
+     [
+      -0.174000983362773,
+      0.22771780546386608,
+      0.9580544133103861
+     ]
+    ],
+    "initial_translation_mm": [
+     112.27404905444686,
+     -143.71782327875172,
+     -164.92535349177132
+    ],
+    "icp_rms_history_mm": [
+     5.735974640428654,
+     5.616675568632223,
+     5.5520016667317345,
+     5.516966606259692,
+     5.496610130788981,
+     5.484873365375002,
+     5.478324424685558,
+     5.474339772864143,
+     5.471985433933306,
+     5.470552520478532,
+     5.46967382207528,
+     5.4690759833575875,
+     5.468731185808488,
+     5.468524369867657,
+     5.468399168651861,
+     5.468314413431405
+    ],
+    "centroid_residuals_mm": {
+     "LV": 6.5792721011669535,
+     "RV": 5.523324738803436,
+     "LA": 5.4149297879717215,
+     "RA": 6.858314096060932
+    },
+    "rotation_degrees": 16.53413777316746
+   }
+  },
+  "s0029": {
+   "files": {
+    "s0029_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0029_0000.nii.gz",
+     "bytes": 50625289,
+     "sha256": "e9b7ea553245f269bb8288599aa5ba337b45404ceafc86edfef125f229db8c78"
+    },
+    "s0029_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0029/s0029_part_551.nii.gz",
+     "bytes": 523290,
+     "sha256": "207e53bc4e7751d382c862a17b7a616453c0394be8a60a3c10acdc7a252ecdcb"
+    },
+    "s0029_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0029/s0029_part_552.nii.gz",
+     "bytes": 247399,
+     "sha256": "c5b67e338394878719c48dbde94d66bfe6b2a745c71102276660ff3b082743c6"
+    },
+    "s0029_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0029/s0029_part_553.nii.gz",
+     "bytes": 359052,
+     "sha256": "f7af16a386ac826d426a8c45dc7a44c040dc01d054e06e1e9c042db21db31a7b"
+    },
+    "s0029_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0029/s0029_part_554.nii.gz",
+     "bytes": 492327,
+     "sha256": "e54db49ee429f893d79166a1fd43a9cec05b4622cc2799e15e1d9dc845bf974f"
+    },
+    "s0029_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0029/s0029_part_555.nii.gz",
+     "bytes": 270398,
+     "sha256": "22831cbe2fd9ebccf7ffd321194982e5118f09404b4ec411082ab826187454a4"
+    },
+    "s0029_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0029/s0029_part_556.nii.gz",
+     "bytes": 353742,
+     "sha256": "9171582cff46c97467ae42ca722acfd251110f572761dd82e9d1171da490ae0e"
+    },
+    "s0029_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0029/s0029_part_557.nii.gz",
+     "bytes": 165854,
+     "sha256": "7950cfb3c612042e202003fb43cb4b21f13126254fc3fb1380f9ca63ca11f203"
+    },
+    "s0029_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0029/s0029_part_558.nii.gz",
+     "bytes": 169293,
+     "sha256": "f7ac4453e3de5fbf0beea71a308691cba253f1ee08ddbf6ed1ace1e572ffed2d"
+    },
+    "s0029_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0029/s0029_part_559.nii.gz",
+     "bytes": 1430950,
+     "sha256": "c574483de3c7ff59d6300f16e3fbc94679ff7e1b75d9ccd62ff875c59defc972"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    224,
+    422
+   ],
+   "blood_hu": [
+    139.0,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 116 / 162 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9753533239433777,
+      -0.029334769258101263,
+      0.2186901113109096
+     ],
+     [
+      0.019707427988788103,
+      0.9987435539790886,
+      0.04607527175487123
+     ],
+     [
+      -0.21976694645617373,
+      -0.040629849837187856,
+      0.9747059579932486
+     ]
+    ],
+    "translation_mm": [
+     38.46438017053496,
+     5.8093008374267185,
+     251.44366198091325
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.973393406824309,
+      -0.007370545940258735,
+      0.22902172517800054
+     ],
+     [
+      -0.00033549018804131584,
+      0.9994356242252186,
+      0.03359048192392056
+     ],
+     [
+      -0.22914005105458723,
+      -0.0327735881784408,
+      0.9728415744203223
+     ]
+    ],
+    "initial_translation_mm": [
+     43.69918370432662,
+     6.050642745288883,
+     254.4621714626014
+    ],
+    "icp_rms_history_mm": [
+     5.799600257568083,
+     5.7732133232494744,
+     5.759197165993474,
+     5.751853660201949,
+     5.747491268914635,
+     5.7448487849014915,
+     5.743250858052139,
+     5.74225173313768,
+     5.741674673582159,
+     5.741308135882501,
+     5.741068801492321,
+     5.740942521706175,
+     5.740853876184851
+    ],
+    "centroid_residuals_mm": {
+     "LV": 3.684209391661736,
+     "RV": 5.347225532108808,
+     "LA": 2.038433779020294,
+     "RA": 4.73571228445025
+    },
+    "rotation_degrees": 12.992011830932793
+   }
+  },
+  "s0163": {
+   "files": {
+    "s0163_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0163_0000.nii.gz",
+     "bytes": 50452537,
+     "sha256": "779db5bacd78e8ba99d5d193f32b1c55b907aac2ee022312f2d25bd47225ec76"
+    },
+    "s0163_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0163/s0163_part_551.nii.gz",
+     "bytes": 496109,
+     "sha256": "e35d8c0135c8623932574233d380136d2e48ccbe64b10de4f3ef2912f943d768"
+    },
+    "s0163_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0163/s0163_part_552.nii.gz",
+     "bytes": 243272,
+     "sha256": "ae9fc9931abfb4ea3d2f07dbd283b0f68e99f5f965de5c80465aeb3f5cd95e74"
+    },
+    "s0163_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0163/s0163_part_553.nii.gz",
+     "bytes": 356170,
+     "sha256": "39a542bb9c831e6cadf8bdf14a88e7fe77d3e8ba7929d0239211b14cecc6555d"
+    },
+    "s0163_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0163/s0163_part_554.nii.gz",
+     "bytes": 486532,
+     "sha256": "ef15cced68feeff208a403e0efe8f1449e33deba8df532714ed16b45ce403d9c"
+    },
+    "s0163_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0163/s0163_part_555.nii.gz",
+     "bytes": 247632,
+     "sha256": "11633983f6be09ddeafe461866fb9b80f223be1329839bcdc3a0ea412b872d5b"
+    },
+    "s0163_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0163/s0163_part_556.nii.gz",
+     "bytes": 416923,
+     "sha256": "ff3ed26bae903fac8dbba81b50a72fcd7ed69aaefe3ebfd4341eaa977683daa7"
+    },
+    "s0163_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0163/s0163_part_557.nii.gz",
+     "bytes": 162725,
+     "sha256": "733f9407080de1e7f8f21d20bfedcc0c986420ee02439ebf14a5c9926618ed44"
+    },
+    "s0163_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0163/s0163_part_558.nii.gz",
+     "bytes": 165241,
+     "sha256": "8e3224738a707aafc73debc61fc9975b335c89db9daa54d5c935766ba9e46d3f"
+    },
+    "s0163_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0163/s0163_part_559.nii.gz",
+     "bytes": 1362669,
+     "sha256": "537b19b855ac68639a42df5d4dc0d43a1f090d27f8990e8db36499a99b59e9d8"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    202,
+    440
+   ],
+   "blood_hu": [
+    124.0,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 108 / 140 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.999788455177251,
+      0.015483162350267397,
+      -0.013539445258980761
+     ],
+     [
+      -0.013015864264672843,
+      0.9859735070955503,
+      0.16639360138882864
+     ],
+     [
+      0.015925833470474247,
+      -0.1661821741022061,
+      0.9859664562442957
+     ]
+    ],
+    "translation_mm": [
+     -6.180186901052454,
+     123.41935301828494,
+     -239.95985949568757
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9938378868076635,
+      0.07057770528753234,
+      0.08546953996614412
+     ],
+     [
+      -0.07856752755113933,
+      0.9924633629422183,
+      0.09404050633596006
+     ],
+     [
+      -0.07818822392265384,
+      -0.10017614852732679,
+      0.9918928071651957
+     ]
+    ],
+    "initial_translation_mm": [
+     63.22758689728011,
+     83.68130639756058,
+     -229.57903583257286
+    ],
+    "icp_rms_history_mm": [
+     7.773916358277027,
+     7.609062371515996,
+     7.507028185328851,
+     7.444340295457927,
+     7.405639015983186,
+     7.38059743202787,
+     7.364336130033006,
+     7.353713748932845,
+     7.346528478777255,
+     7.341624598989343,
+     7.337955090052801,
+     7.3350718596073,
+     7.33289120024335,
+     7.331260934825654,
+     7.330056820771333,
+     7.329113780136357,
+     7.3284796032087876,
+     7.328034465237173,
+     7.327696086616318,
+     7.327439787339303,
+     7.327221163870046,
+     7.327062178847605,
+     7.326970644054649
+    ],
+    "centroid_residuals_mm": {
+     "LV": 9.223407672155457,
+     "RV": 13.912020901921633,
+     "LA": 5.239431192553942,
+     "RA": 11.842165707468107
+    },
+    "rotation_degrees": 9.645185982788497
+   }
+  },
+  "s0507": {
+   "files": {
+    "s0507_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0507_0000.nii.gz",
+     "bytes": 43862674,
+     "sha256": "4a6ea312c1bc5d477c05ca99dcf1138a05aee59fa8e9276443fd58cb363b4142"
+    },
+    "s0507_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0507/s0507_part_551.nii.gz",
+     "bytes": 428645,
+     "sha256": "44926083fcca1a29eb388e7a60cd3f36d81ebb597c44a4bd2701ef8e4bb4365f"
+    },
+    "s0507_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0507/s0507_part_552.nii.gz",
+     "bytes": 204457,
+     "sha256": "2327298630d6e1aa86d6df66c27da058952f20ed1bbb4f04a08dcb82a9086aab"
+    },
+    "s0507_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0507/s0507_part_553.nii.gz",
+     "bytes": 320358,
+     "sha256": "0524623e31f5a1078a9a6bb6d361474549a9499cedc01e8090aed0a389de23c4"
+    },
+    "s0507_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0507/s0507_part_554.nii.gz",
+     "bytes": 472124,
+     "sha256": "def0f5a15dff66718f2498476c79125ca4ac8b4cc3009f1c86cb7e8748903c09"
+    },
+    "s0507_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0507/s0507_part_555.nii.gz",
+     "bytes": 203919,
+     "sha256": "88175bdd4354f055d93a54fc3d812ab592461db496f27ba83e85dfd4a1bcacd6"
+    },
+    "s0507_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0507/s0507_part_556.nii.gz",
+     "bytes": 313553,
+     "sha256": "2b67322d6b39265568328ba19d4190e8aa656a573c213463fec851f337b2d717"
+    },
+    "s0507_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0507/s0507_part_557.nii.gz",
+     "bytes": 122332,
+     "sha256": "89898918c34c0bf5468f78dfbb73e9edea6e54566c484a6b0faeb503b8bb3158"
+    },
+    "s0507_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0507/s0507_part_558.nii.gz",
+     "bytes": 128871,
+     "sha256": "b505da2ca3aea2b09dabe01fc66ea6549c5ba3fec7b99c71f32d4714ec947726"
+    },
+    "s0507_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0507/s0507_part_559.nii.gz",
+     "bytes": 1272424,
+     "sha256": "4fed0f77a290e0549ef2fa83dfe4453b3c116769f4f34bf448d7578e289788bd"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    228,
+    440
+   ],
+   "blood_hu": [
+    179.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 173 / 186 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.97917622317953,
+      -0.08900951374095001,
+      0.18245884583507907
+     ],
+     [
+      0.07170008792866607,
+      0.9924635476358271,
+      0.09937406102766258
+     ],
+     [
+      -0.18992899028555732,
+      -0.08422240246934042,
+      0.9781786981791214
+     ]
+    ],
+    "translation_mm": [
+     102.0668705112637,
+     76.86694013712106,
+     -99.07464423633883
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9845480771762751,
+      -0.06072356408738108,
+      0.16424899540948143
+     ],
+     [
+      0.054374994739308465,
+      0.9975994512549713,
+      0.042880004697760876
+     ],
+     [
+      -0.16645853440301075,
+      -0.03328638791316277,
+      0.9854864650029933
+     ]
+    ],
+    "initial_translation_mm": [
+     93.48112666199324,
+     52.333477982964894,
+     -93.82818534389679
+    ],
+    "icp_rms_history_mm": [
+     6.65616343385128,
+     6.599650533806376,
+     6.567871453385598,
+     6.549340674933702,
+     6.538449565709773,
+     6.531731427549758,
+     6.527445324060517,
+     6.524619930211107,
+     6.522886365125778,
+     6.5217732196307425,
+     6.52099352261241,
+     6.520380902333692,
+     6.519951876909678,
+     6.519664381565868,
+     6.519476387338813,
+     6.519334516596586,
+     6.51920259459464,
+     6.519101812731932,
+     6.519024164001624
+    ],
+    "centroid_residuals_mm": {
+     "LV": 3.0423399904074593,
+     "RV": 9.43498758577369,
+     "LA": 9.034439437859152,
+     "RA": 3.2485883969416833
+    },
+    "rotation_degrees": 12.861951194846332
+   }
+  },
+  "s0657": {
+   "files": {
+    "s0657_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0657_0000.nii.gz",
+     "bytes": 36565700,
+     "sha256": "a23add6403d8afb4e588c387831dd6d859f99026ba821492ef442db5c07a8cb8"
+    },
+    "s0657_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0657/s0657_part_551.nii.gz",
+     "bytes": 619757,
+     "sha256": "c427ebc0d53767db33c72ff63a0991f3999c9099afd0ea6a0737fcca489a9af2"
+    },
+    "s0657_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0657/s0657_part_552.nii.gz",
+     "bytes": 291203,
+     "sha256": "084cb50eb82cbaeebc50858727572804d889c6ec769580e1502bb3797122b5b2"
+    },
+    "s0657_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0657/s0657_part_553.nii.gz",
+     "bytes": 418802,
+     "sha256": "2b94d2ccf1037901e22e0c6439c1ef88991ba7e76bb51787b05a01a6895a0bac"
+    },
+    "s0657_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0657/s0657_part_554.nii.gz",
+     "bytes": 567750,
+     "sha256": "99367ef4b016cc337fcdf0a79fc31644cca7a6b0885ea5c8e739b0bf8a0ea652"
+    },
+    "s0657_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0657/s0657_part_555.nii.gz",
+     "bytes": 292215,
+     "sha256": "0547a1ec890931aa32b8073490d97fb943fb23ccd35f5771e6e236cb5218d3ce"
+    },
+    "s0657_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0657/s0657_part_556.nii.gz",
+     "bytes": 423897,
+     "sha256": "534254a5138e0b5f8cdeccda6b9854a2ebb43757a32a8a214751b0dc5b34a5c7"
+    },
+    "s0657_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0657/s0657_part_557.nii.gz",
+     "bytes": 187973,
+     "sha256": "f445f3c0c54bf168b67c1c7f2b1c41d761dcfbf4c2b3efdb19e350bf33fd2ec6"
+    },
+    "s0657_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0657/s0657_part_558.nii.gz",
+     "bytes": 192699,
+     "sha256": "badd43f7201146c575c7ea8893abdeaba3fe9d1c84c2b1c1726c11695736477f"
+    },
+    "s0657_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0657/s0657_part_559.nii.gz",
+     "bytes": 1500573,
+     "sha256": "fe1a52f06dc35501f1354f868f7ecc7b605d73e22e3311e7559b9133be7f4df2"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    255,
+    488
+   ],
+   "blood_hu": [
+    125.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 132 / 119 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9937537019366003,
+      -0.04543288554982987,
+      -0.10192856713364842
+     ],
+     [
+      0.039736555878759655,
+      0.9975694977555827,
+      -0.057237254254274526
+     ],
+     [
+      0.10428128314418084,
+      0.052829443100323926,
+      0.9931437277290297
+     ]
+    ],
+    "translation_mm": [
+     -57.45707296708784,
+     -30.57475579761308,
+     -186.26655499953512
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.998078690822807,
+      -0.037200536512895815,
+      -0.04954843093967298
+     ],
+     [
+      0.03403904741017246,
+      0.9974208846789425,
+      -0.06318957238091563
+     ],
+     [
+      0.05177132581689261,
+      0.06138158428574213,
+      0.9967708016057317
+     ]
+    ],
+    "initial_translation_mm": [
+     -25.480317382628364,
+     -33.12064860650668,
+     -186.33030288616277
+    ],
+    "icp_rms_history_mm": [
+     6.644892306205519,
+     6.5467800779091165,
+     6.49530422119196,
+     6.467588988963124,
+     6.452002456797487,
+     6.442731551714002,
+     6.437267901888198,
+     6.433890147587352,
+     6.431723471935556,
+     6.430327201905503,
+     6.429386311778507,
+     6.428725604395347,
+     6.428301868552415,
+     6.428018666112796,
+     6.427849388628385,
+     6.427737903621994,
+     6.427669113640716
+    ],
+    "centroid_residuals_mm": {
+     "LV": 10.358485419858228,
+     "RV": 5.288030519681088,
+     "LA": 1.5335922060265093,
+     "RA": 7.579337544846155
+    },
+    "rotation_degrees": 7.14550289579543
+   }
+  },
+  "s0778": {
+   "files": {
+    "s0778_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0778_0000.nii.gz",
+     "bytes": 46279120,
+     "sha256": "bf4f742db092bf59febc36a1b7affac72fc182a1e7c044fd032822131d8506e8"
+    },
+    "s0778_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0778/s0778_part_551.nii.gz",
+     "bytes": 505406,
+     "sha256": "6a0d70ed8252f4ad6f5ba987107b2e349cfe8a50c9b5c0f9f884c5ec3a75de4d"
+    },
+    "s0778_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0778/s0778_part_552.nii.gz",
+     "bytes": 213321,
+     "sha256": "54d11343676ea62e5b44cfaa6ab9828200cede67cedc0414f44275a55ac2e683"
+    },
+    "s0778_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0778/s0778_part_553.nii.gz",
+     "bytes": 350552,
+     "sha256": "4271b6e94ecca47d766e3064691d33deba5d99364ca13d684b01eefe5466b13f"
+    },
+    "s0778_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0778/s0778_part_554.nii.gz",
+     "bytes": 496875,
+     "sha256": "70dd06a799ffe317d61e8b2c5bf7a28505ffb2fb3f9a1b599813866b0ffceffd"
+    },
+    "s0778_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0778/s0778_part_555.nii.gz",
+     "bytes": 231123,
+     "sha256": "20232ab9d57d287bb15889d695181314ae19166b744ec2cc6830f74abbe08e55"
+    },
+    "s0778_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0778/s0778_part_556.nii.gz",
+     "bytes": 352405,
+     "sha256": "f9d524a262bf853381a67b2ed1a7e76f99b975589f34e39eb182d73d520a299c"
+    },
+    "s0778_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0778/s0778_part_557.nii.gz",
+     "bytes": 129281,
+     "sha256": "b667b7992ae2e8b7eb80633327c93c925ad57a2cf53cdce93619f4a7e8433286"
+    },
+    "s0778_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0778/s0778_part_558.nii.gz",
+     "bytes": 137515,
+     "sha256": "7a1963e604fb8217ce902a8bee934743f806b1a80b0830aa600b554d58318335"
+    },
+    "s0778_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0778/s0778_part_559.nii.gz",
+     "bytes": 1412844,
+     "sha256": "fa73d2e39a71952944db89da0402c7e54a2bef63430b474dab676747f24c6cda"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    201,
+    431
+   ],
+   "blood_hu": [
+    116.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 118 / 115 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9781426185266677,
+      -0.20342320277661718,
+      0.04308153193534424
+     ],
+     [
+      0.2077372975429824,
+      0.9469721229770136,
+      -0.24513060501280756
+     ],
+     [
+      0.009068243012360176,
+      0.24872233288651452,
+      0.9685323784428471
+     ]
+    ],
+    "translation_mm": [
+     -52.148202701110655,
+     -426.0255036366801,
+     -1164.7055978834474
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9826363813547798,
+      -0.16940861001714166,
+      0.07567340939883291
+     ],
+     [
+      0.1840361701066098,
+      0.9417662959637727,
+      -0.2814372609999733
+     ],
+     [
+      -0.023588771279452102,
+      0.2904771361720852,
+      0.9565911369183752
+     ]
+    ],
+    "initial_translation_mm": [
+     7.073108856887078,
+     -492.4168135019789,
+     -1136.2201313958103
+    ],
+    "icp_rms_history_mm": [
+     4.9189096323804895,
+     4.798524171527382,
+     4.732682320463913,
+     4.696713203566057,
+     4.676985389487084,
+     4.665461289638601,
+     4.6586706493486885,
+     4.6545448625126316,
+     4.6519944134400895,
+     4.650272703976491,
+     4.649016313340114,
+     4.648172791425669,
+     4.647613412575762,
+     4.647260921282431,
+     4.64702111539716,
+     4.646860197612335,
+     4.646747055513485,
+     4.646681185197056
+    ],
+    "centroid_residuals_mm": {
+     "LV": 5.274273289850145,
+     "RV": 8.060183811075445,
+     "LA": 4.233982915379185,
+     "RA": 5.966601949916978
+    },
+    "rotation_degrees": 18.768986483327
+   }
+  },
+  "s0332": {
+   "files": {
+    "s0332_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0332_0000.nii.gz",
+     "bytes": 55670627,
+     "sha256": "dd1dac114b99e4ebfb523815b44803eaad37216c81b6110fce2d500e8e90f5cc"
+    },
+    "s0332_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0332/s0332_part_551.nii.gz",
+     "bytes": 506589,
+     "sha256": "59272054b8c70d78cc4bfb415d37d6adbb0bf91e8a6bdcf4c778ee23ed9eee4f"
+    },
+    "s0332_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0332/s0332_part_552.nii.gz",
+     "bytes": 270286,
+     "sha256": "6ebd399dad8605318e720a34f9a941de62534a97c69dea67c3da83d9613addd4"
+    },
+    "s0332_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0332/s0332_part_553.nii.gz",
+     "bytes": 397022,
+     "sha256": "3a5e1843db35b6417cede1ab15ee6710a48aae7d1eb6b1e2cfa65ea57e70f066"
+    },
+    "s0332_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0332/s0332_part_554.nii.gz",
+     "bytes": 510429,
+     "sha256": "9b47827004df5bc655c40d06a75125751560cd3069eb6c7926f6f3092b7e4a41"
+    },
+    "s0332_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0332/s0332_part_555.nii.gz",
+     "bytes": 253094,
+     "sha256": "263fd128beacdf6c465c4785739900ec4a9db3acf2df77e46e2ded6d1166c645"
+    },
+    "s0332_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0332/s0332_part_556.nii.gz",
+     "bytes": 370136,
+     "sha256": "d99a80247a1a7352cc98eeb26fb8345fa121b1eb9edf0799261350f47d7b4592"
+    },
+    "s0332_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0332/s0332_part_557.nii.gz",
+     "bytes": 226951,
+     "sha256": "928def576d542f0507d970886472ae186092c8cd6b22180570fa265cc1063567"
+    },
+    "s0332_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0332/s0332_part_558.nii.gz",
+     "bytes": 187775,
+     "sha256": "f28a3ce8fdd9c7ec5506a97bcb8b41b56c37cae0991e9696d8111d55710b775e"
+    },
+    "s0332_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0332/s0332_part_559.nii.gz",
+     "bytes": 1512668,
+     "sha256": "ecdfc610dc3917f8d58c43a5b94ee5e4af173423fdf462fc6387f4f358230c52"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    225,
+    430
+   ],
+   "blood_hu": [
+    301.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 332 / 271 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9891348213857412,
+      0.0059386064977079295,
+      0.1468912457400448
+     ],
+     [
+      -0.007372088070064159,
+      0.9999303534941526,
+      0.009216315887898972
+     ],
+     [
+      -0.14682628320462285,
+      -0.010199074169928077,
+      0.9891097115317351
+     ]
+    ],
+    "translation_mm": [
+     87.49602254145174,
+     15.405717503428974,
+     -112.71203044812734
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9831930148964352,
+      0.05876254714315061,
+      0.1728538646143245
+     ],
+     [
+      -0.05561201700257168,
+      0.9981871049929475,
+      -0.023017536590693284
+     ],
+     [
+      -0.17389306778524527,
+      0.013017929138200646,
+      0.9846784929595999
+     ]
+    ],
+    "initial_translation_mm": [
+     109.22343576734502,
+     6.826254656264297,
+     -103.82500563727405
+    ],
+    "icp_rms_history_mm": [
+     7.00799198900305,
+     6.887288846036151,
+     6.8195231819887985,
+     6.782633682739154,
+     6.76145800361758,
+     6.749720219985268,
+     6.743089620989778,
+     6.739572848294074,
+     6.737503731752399,
+     6.736266156911383,
+     6.735540793158078,
+     6.735095773549499,
+     6.734824425633576,
+     6.734631864689352,
+     6.734486612491812,
+     6.734383905770908,
+     6.734317877905793
+    ],
+    "centroid_residuals_mm": {
+     "LV": 7.924221071589455,
+     "RV": 11.3277438988476,
+     "LA": 5.675700556818195,
+     "RA": 6.495872396505042
+    },
+    "rotation_degrees": 8.472208201297413
+   }
+  },
+  "s1361": {
+   "files": {
+    "s1361_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s1361_0000.nii.gz",
+     "bytes": 56404814,
+     "sha256": "fadaac76c6603a9d699feb326469ce64cbc63120544770da6bb4f3bf59570156"
+    },
+    "s1361_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1361/s1361_part_551.nii.gz",
+     "bytes": 470846,
+     "sha256": "9ca12b675b78203e50c4804684e64fe9d9acc3bc9c370897c23e4cff7a630530"
+    },
+    "s1361_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1361/s1361_part_552.nii.gz",
+     "bytes": 269212,
+     "sha256": "5e95233f9404cb677605420afe881f92b887460b687cb30516b3c20466fbeb0a"
+    },
+    "s1361_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1361/s1361_part_553.nii.gz",
+     "bytes": 384063,
+     "sha256": "f9f18ce12acb74fec6239206421cbf2d31541cdd6da2a2eaad1ca434dc3f76a3"
+    },
+    "s1361_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1361/s1361_part_554.nii.gz",
+     "bytes": 577767,
+     "sha256": "bea1280f801f6ee9aa7740bebcfa90bfcdeb3d95f01bd14a23c7871cc8e1d3bd"
+    },
+    "s1361_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1361/s1361_part_555.nii.gz",
+     "bytes": 265791,
+     "sha256": "17af579a514c458087a35b08424a2b260109e3b231a182bf8e933838f1293e10"
+    },
+    "s1361_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1361/s1361_part_556.nii.gz",
+     "bytes": 417867,
+     "sha256": "6b4fbdcb08aab46a6439ee13fe339a833b7c782726a8e9eb8c10bedab516fbb7"
+    },
+    "s1361_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1361/s1361_part_557.nii.gz",
+     "bytes": 166174,
+     "sha256": "04427c31a297ab0d59749802dabfe1a4a526c0c19205cdfd97562267e1bddd2a"
+    },
+    "s1361_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1361/s1361_part_558.nii.gz",
+     "bytes": 171841,
+     "sha256": "76621cbb808dd5c1ef8b4e855d62d15da9381f23e54b520bc78fca8e674704d4"
+    },
+    "s1361_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1361/s1361_part_559.nii.gz",
+     "bytes": 1579927,
+     "sha256": "daa9801e69febfc65e65c9230432860de10a0578cd834a891c0fad3dd2572ee7"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    283,
+    475
+   ],
+   "blood_hu": [
+    196.0,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 158 / 234 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9780354668740262,
+      -0.03526930882149498,
+      0.20543296082118348
+     ],
+     [
+      0.03805678456758153,
+      0.9992291542057798,
+      -0.009632161417741265
+     ],
+     [
+      -0.20493488401167972,
+      0.017238713422259164,
+      0.9786237888354565
+     ]
+    ],
+    "translation_mm": [
+     132.8536160504892,
+     -4.508576549934588,
+     -124.01869301562914
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9777375119244149,
+      -0.008405282019372688,
+      0.20966332299672474
+     ],
+     [
+      0.023855588592738744,
+      0.9971716506844817,
+      -0.07127138250433844
+     ],
+     [
+      -0.20847126581077827,
+      0.07468634617760156,
+      0.9751726416516674
+     ]
+    ],
+    "initial_translation_mm": [
+     138.2497088193807,
+     -33.572576413320945,
+     -110.7122589274357
+    ],
+    "icp_rms_history_mm": [
+     6.825792142335584,
+     6.778778286141012,
+     6.7480450711052296,
+     6.728364760861065,
+     6.715871398491087,
+     6.707589563839169,
+     6.702169884052811,
+     6.698267982421251,
+     6.69559608942506,
+     6.693791497285996,
+     6.692507957731518,
+     6.6915698429864525,
+     6.690907106326442,
+     6.6904352884851,
+     6.690132000134531,
+     6.68992109373882,
+     6.689730272669184,
+     6.68955554485842,
+     6.6894109701152455,
+     6.689316002234357
+    ],
+    "centroid_residuals_mm": {
+     "LV": 4.724339416418234,
+     "RV": 10.797775590385667,
+     "LA": 5.7798819738685125,
+     "RA": 7.348618906216435
+    },
+    "rotation_degrees": 12.055922907780014
+   }
+  },
+  "s0040": {
+   "files": {
+    "s0040_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0040_0000.nii.gz",
+     "bytes": 51477255,
+     "sha256": "e29cc4c91f884811c828659974417e7cf0743e83445bdb6b9b865563f7458593"
+    },
+    "s0040_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0040/s0040_part_551.nii.gz",
+     "bytes": 464920,
+     "sha256": "1725c9fad758ed2119447cea4f79306eaacf23ec0b65e95d0a4c51fd4978241c"
+    },
+    "s0040_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0040/s0040_part_552.nii.gz",
+     "bytes": 226033,
+     "sha256": "0c03264c51ada48b8b0068cc4579111b9fe4a3d2f349fe8623cbbbae12b46e9f"
+    },
+    "s0040_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0040/s0040_part_553.nii.gz",
+     "bytes": 343048,
+     "sha256": "1defc28372779f954520b1b70c0d5ac79dafa73c930ba863d85d50f147ec6a8e"
+    },
+    "s0040_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0040/s0040_part_554.nii.gz",
+     "bytes": 472012,
+     "sha256": "00158118226bd740c30fcbf580aefedd02486d85445aa31283cc0f9dffe56e62"
+    },
+    "s0040_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0040/s0040_part_555.nii.gz",
+     "bytes": 247359,
+     "sha256": "192bc3e8b63e35ef047d22cca689d9f966dc5d4433227cddc6cf8fee3b758c8f"
+    },
+    "s0040_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0040/s0040_part_556.nii.gz",
+     "bytes": 346647,
+     "sha256": "1ac6e5f0d2e662e4b473a83303813be5524588d522318d4afe015f332752778d"
+    },
+    "s0040_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0040/s0040_part_557.nii.gz",
+     "bytes": 155700,
+     "sha256": "3662ba2891d0af8aaf3ba08cd79fe5eed56fd516b7e597134565a3bc55da453b"
+    },
+    "s0040_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0040/s0040_part_558.nii.gz",
+     "bytes": 159392,
+     "sha256": "f5d242ca95594dbfbb299e5d1403456886890822e907f8cd7e07de67a449b88e"
+    },
+    "s0040_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0040/s0040_part_559.nii.gz",
+     "bytes": 1262366,
+     "sha256": "4fb38bbedec5c341d715390e070973d7ffc3b3f6f3679109bea4727ddaf53514"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    212,
+    421
+   ],
+   "blood_hu": [
+    133.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 137 / 130 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9958209373191993,
+      -0.08896860586427215,
+      -0.020621541341011036
+     ],
+     [
+      0.08827225276966105,
+      0.9955652642282016,
+      -0.03252405345587544
+     ],
+     [
+      0.023423709946980845,
+      0.03056782348809562,
+      0.9992581938515793
+     ]
+    ],
+    "translation_mm": [
+     -19.4919483425765,
+     -22.291889516690702,
+     -118.09301464816554
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9967891012282719,
+      -0.06186739237360325,
+      0.050832208622327436
+     ],
+     [
+      0.06638125772416523,
+      0.9934953589268805,
+      -0.09252297235663036
+     ],
+     [
+      -0.04477740831592559,
+      0.09560019639958164,
+      0.9944121812170595
+     ]
+    ],
+    "initial_translation_mm": [
+     20.01780124074191,
+     -53.10265401655187,
+     -101.9044227922302
+    ],
+    "icp_rms_history_mm": [
+     6.688627262898069,
+     6.519249251592535,
+     6.422160442362977,
+     6.364622817159259,
+     6.330596240193516,
+     6.309798108531124,
+     6.296602941245822,
+     6.288092221843233,
+     6.28257773428885,
+     6.279189832729619,
+     6.277062717811012,
+     6.275474318219789,
+     6.2743905583691175,
+     6.273616051247611,
+     6.273028288605388,
+     6.272619332587243,
+     6.272331214792194,
+     6.272105309408667,
+     6.271962615246945,
+     6.2718552215078125,
+     6.271759045180039
+    ],
+    "centroid_residuals_mm": {
+     "LV": 8.476438588095304,
+     "RV": 11.144928346701056,
+     "LA": 4.721850730244229,
+     "RA": 9.446483679066997
+    },
+    "rotation_degrees": 5.5440610309154295
+   }
+  },
+  "s1012": {
+   "files": {
+    "s1012_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s1012_0000.nii.gz",
+     "bytes": 53033438,
+     "sha256": "128a7001fe04b0d669667a105da5878121aee7bd59b5a50bd93b22cc1ad0a4b1"
+    },
+    "s1012_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1012/s1012_part_551.nii.gz",
+     "bytes": 467641,
+     "sha256": "87c3bf1b5c7dea15c871a6802ee4494abec0e20f97c0af49f4635bf5250d8a4f"
+    },
+    "s1012_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1012/s1012_part_552.nii.gz",
+     "bytes": 244347,
+     "sha256": "d232e52b0128873458c2ee5db4a319978066e64a6da66019a1493900757d0ee5"
+    },
+    "s1012_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1012/s1012_part_553.nii.gz",
+     "bytes": 360231,
+     "sha256": "4387b5d10dd846181f251d091fc66227a22008a2395822a23ecc79ce77cda6ef"
+    },
+    "s1012_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1012/s1012_part_554.nii.gz",
+     "bytes": 513450,
+     "sha256": "9ebb51e64b78bde26e75914b9badaccac8dfff364498d1fb71dc9263febc165e"
+    },
+    "s1012_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1012/s1012_part_555.nii.gz",
+     "bytes": 249023,
+     "sha256": "7489757e2b6c23063d709e134a7d03f59dd4a0e272275fde4c3ce684a7847961"
+    },
+    "s1012_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1012/s1012_part_556.nii.gz",
+     "bytes": 367080,
+     "sha256": "e4fedce0842bd61e6b419de809430ede11942a816fa0472373afcddc01d678eb"
+    },
+    "s1012_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1012/s1012_part_557.nii.gz",
+     "bytes": 160685,
+     "sha256": "914d3f84fccbdb10282fe902958d0efd7f1f6ee5c2d67fe3356fff9d61ecb6c2"
+    },
+    "s1012_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1012/s1012_part_558.nii.gz",
+     "bytes": 163765,
+     "sha256": "8f08835c5e9450004492e2f3eb69502dcb54b2fb6cc2a2e595cccb41e5ada286"
+    },
+    "s1012_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1012/s1012_part_559.nii.gz",
+     "bytes": 1430213,
+     "sha256": "9fd16678e8ea20ea9ed2e4be9fcd183e38683dd07ffa82a45219aac480713009"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    251,
+    452
+   ],
+   "blood_hu": [
+    126.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 131 / 122 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9895760123030222,
+      -0.11062542503927333,
+      0.09220266378652067
+     ],
+     [
+      0.10021817738169905,
+      0.9887829632445716,
+      0.11074551241280756
+     ],
+     [
+      -0.10341969249973774,
+      -0.10035071963949847,
+      0.98956258027024
+     ]
+    ],
+    "translation_mm": [
+     40.55886842003514,
+     77.75842556188462,
+     -138.0854955876116
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9873875891425186,
+      -0.07431647947311742,
+      0.13979559966624988
+     ],
+     [
+      0.0625840391603857,
+      0.9942813771684585,
+      0.08653196552930241
+     ],
+     [
+      -0.14542691239827638,
+      -0.07669161554377939,
+      0.9863921173932755
+     ]
+    ],
+    "initial_translation_mm": [
+     68.2584662814553,
+     66.57985894393369,
+     -131.3592356751265
+    ],
+    "icp_rms_history_mm": [
+     6.359791037340706,
+     6.249196890641204,
+     6.190983517422906,
+     6.160577546168977,
+     6.144217480117016,
+     6.134989383826456,
+     6.129588868871302,
+     6.126282233086599,
+     6.124109144667621,
+     6.122618194873362,
+     6.121658435586295,
+     6.121002217393128,
+     6.120566635747069,
+     6.120253586263074,
+     6.120057260561706,
+     6.119944242488302,
+     6.119870066620207
+    ],
+    "centroid_residuals_mm": {
+     "LV": 7.117754248977703,
+     "RV": 9.54225892358347,
+     "LA": 5.712846969633681,
+     "RA": 7.343051919896656
+    },
+    "rotation_degrees": 10.27570136116162
+   }
+  },
+  "s1016": {
+   "files": {
+    "s1016_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s1016_0000.nii.gz",
+     "bytes": 72993962,
+     "sha256": "294d33e5742b9638e7c11aa3b712c0c33fc8b524549a23b4b93dd45c90025303"
+    },
+    "s1016_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1016/s1016_part_551.nii.gz",
+     "bytes": 545044,
+     "sha256": "98d0f5be3316fd3dcfcc4ba98c724a56b3c5bbbcf4b36044986e450cf8b406da"
+    },
+    "s1016_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1016/s1016_part_552.nii.gz",
+     "bytes": 342471,
+     "sha256": "1d00b5d3debd221a2d12428a89f39cfab929a44d4ea0674eb3617bc110faa1ad"
+    },
+    "s1016_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1016/s1016_part_553.nii.gz",
+     "bytes": 453407,
+     "sha256": "1e2e59f11d6fe49ae0f42101a2f052b67a6c7f072014172e2fe8f11f5ae1c194"
+    },
+    "s1016_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1016/s1016_part_554.nii.gz",
+     "bytes": 653480,
+     "sha256": "59fb66e379bbb7a71c5763032efeff50aefdf8ce1764ce4e44b0ab4283973351"
+    },
+    "s1016_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1016/s1016_part_555.nii.gz",
+     "bytes": 346386,
+     "sha256": "deed8f26fe89edb2da0519d558313d94d01645013d25c7c15620a3c584aa6073"
+    },
+    "s1016_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1016/s1016_part_556.nii.gz",
+     "bytes": 456451,
+     "sha256": "2a50fea75c19b61b1bd6710ab798f7e60cedf01c2e13dc392043dbc86614911c"
+    },
+    "s1016_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1016/s1016_part_557.nii.gz",
+     "bytes": 228042,
+     "sha256": "e94b154c616d95bad650f1a46c2e43d737a1d92bdb6526946fb5df69c8fb7656"
+    },
+    "s1016_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1016/s1016_part_558.nii.gz",
+     "bytes": 234825,
+     "sha256": "e8859a18112a3815025947514e37b32dc323d0a5282d045a4c48617fd7230bac"
+    },
+    "s1016_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1016/s1016_part_559.nii.gz",
+     "bytes": 2045023,
+     "sha256": "0cbf45355fd85b6c5b9e3db9839569ded660fa91af8b7a8b6e094ea7e7e4b640"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    237,
+    470
+   ],
+   "blood_hu": [
+    201.0,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 146 / 256 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.891031089906149,
+      -0.3799225024863937,
+      0.24844011134504335
+     ],
+     [
+      0.3310692375974639,
+      0.9183268345176199,
+      0.2169538774059641
+     ],
+     [
+      -0.3105748810468987,
+      -0.11106177159276866,
+      0.944038413494589
+     ]
+    ],
+    "translation_mm": [
+     -86.2970166877583,
+     -21.408155420530562,
+     478.12189533076764
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9107358119595939,
+      -0.3292522834432432,
+      0.2493054645644756
+     ],
+     [
+      0.2990343983209674,
+      0.9420910402930512,
+      0.15179888148591092
+     ],
+     [
+      -0.28484857281565595,
+      -0.06369776799046194,
+      0.9564538069964056
+     ]
+    ],
+    "initial_translation_mm": [
+     -74.47510145593367,
+     -18.889054755227562,
+     493.30174135357316
+    ],
+    "icp_rms_history_mm": [
+     6.660668218871142,
+     6.583780007708323,
+     6.533863496862367,
+     6.5014160722549645,
+     6.480960312887787,
+     6.4674001343896865,
+     6.458231654117304,
+     6.452312282297764,
+     6.448445412240852,
+     6.445943077953739,
+     6.444231624480225,
+     6.443102380397597,
+     6.442372379415367,
+     6.441888141355524,
+     6.441562393141517,
+     6.441340007296793,
+     6.44119608959337,
+     6.441097906335942
+    ],
+    "centroid_residuals_mm": {
+     "LV": 9.221958233613623,
+     "RV": 7.6874928580751005,
+     "LA": 5.680684073553693,
+     "RA": 7.674105990930918
+    },
+    "rotation_degrees": 28.753405092648045
+   }
+  },
+  "s0884": {
+   "files": {
+    "s0884_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0884_0000.nii.gz",
+     "bytes": 51409838,
+     "sha256": "f8bd124fb7af4a724ef290b5ec0fb733dac0c7181bacf0ad7112dff0256d5d5b"
+    },
+    "s0884_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0884/s0884_part_551.nii.gz",
+     "bytes": 515214,
+     "sha256": "23a4d05175c5a4a0d4dd01c1c6819e3e04e17fd4a2e806a5a727f0f8f00551e0"
+    },
+    "s0884_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0884/s0884_part_552.nii.gz",
+     "bytes": 232157,
+     "sha256": "f27cd45a7ee33ce1fe0c4f597882f0abf7d775dd308db19d4f61d6cf5fda4cfc"
+    },
+    "s0884_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0884/s0884_part_553.nii.gz",
+     "bytes": 405577,
+     "sha256": "02ad3541622bb06839ef6c10e9076419ad5b02de1ede875ba4747f62c28b8b07"
+    },
+    "s0884_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0884/s0884_part_554.nii.gz",
+     "bytes": 478279,
+     "sha256": "3bf8762b2540f3420d92fbf66304f95953c86af57666a09eb05d0ec94998ff75"
+    },
+    "s0884_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0884/s0884_part_555.nii.gz",
+     "bytes": 249160,
+     "sha256": "d4a647b3974ed02030cb25fa880733cc5ca4fc05854f3912cdb791ebb85be3ef"
+    },
+    "s0884_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0884/s0884_part_556.nii.gz",
+     "bytes": 382558,
+     "sha256": "44ca94092a1b8f4b33fac370dbd5628ca7c786cb681d5b8cb77119ef500d6479"
+    },
+    "s0884_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0884/s0884_part_557.nii.gz",
+     "bytes": 147154,
+     "sha256": "b53e24d2b0cfcc5d2cd8c671cdac7a5e4b6cbfdc868210438b5d71080134493e"
+    },
+    "s0884_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0884/s0884_part_558.nii.gz",
+     "bytes": 151321,
+     "sha256": "e879770a0bde475ea2b8476612ab1b299ae05de6832ccd3075aae6a327d4c69a"
+    },
+    "s0884_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0884/s0884_part_559.nii.gz",
+     "bytes": 1461524,
+     "sha256": "34a3384352f25f4cd0903ba708c3f42df95f576dd885b25af67a0f3c52dae95f"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    251,
+    455
+   ],
+   "blood_hu": [
+    180.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 183 / 178 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9767421273746347,
+      0.0824851371279607,
+      0.19791669652824903
+     ],
+     [
+      -0.07627809508199421,
+      0.9963315057414808,
+      -0.03879668642521859
+     ],
+     [
+      -0.20039079026326478,
+      0.02279764943795828,
+      0.9794507636210047
+     ]
+    ],
+    "translation_mm": [
+     7.8156589035233335,
+     16.73411007668568,
+     452.40496803668276
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.968902985462238,
+      0.10102954812037683,
+      0.22587615006670297
+     ],
+     [
+      -0.08166339831634714,
+      0.9922626176458893,
+      -0.09351998181112903
+     ],
+     [
+      -0.23357674143156643,
+      0.07216597556411652,
+      0.9696566288295514
+     ]
+    ],
+    "initial_translation_mm": [
+     7.031744565397307,
+     21.57692527775228,
+     462.233968202814
+    ],
+    "icp_rms_history_mm": [
+     5.306870251451283,
+     5.206573714003004,
+     5.152943895769791,
+     5.120050629132481,
+     5.100008466790492,
+     5.087920077541659,
+     5.080609377905418,
+     5.07583791747904,
+     5.072611354267488,
+     5.070304278978861,
+     5.068627598889069,
+     5.067445748700045,
+     5.066655713798308,
+     5.066157584218976,
+     5.065847467822319,
+     5.065636608838328,
+     5.065476127898233,
+     5.065361685040124,
+     5.065280045517531
+    ],
+    "centroid_residuals_mm": {
+     "LV": 5.406821663796925,
+     "RV": 7.542645310414378,
+     "LA": 3.052169883537727,
+     "RA": 5.6539710098247165
+    },
+    "rotation_degrees": 12.508946683955337
+   }
+  },
+  "s0869": {
+   "files": {
+    "s0869_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0869_0000.nii.gz",
+     "bytes": 47688697,
+     "sha256": "732fedcf68d062dd260d9147a6d2dcda60141779d67fc273c3e3fb76223826a0"
+    },
+    "s0869_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0869/s0869_part_551.nii.gz",
+     "bytes": 551784,
+     "sha256": "8e0a863743075d8a6a090f6b7b941bacdf1474dc4680ba51ff60c42674a07ae9"
+    },
+    "s0869_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0869/s0869_part_552.nii.gz",
+     "bytes": 226157,
+     "sha256": "894869f3b83fc6f606cf9a05d87ee2973d3359a2ea9af0e8e1ab2efdbc98fa5e"
+    },
+    "s0869_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0869/s0869_part_553.nii.gz",
+     "bytes": 343971,
+     "sha256": "601ef588e15a9e218bbfd7cd73da1d1b687d12bca532e6ce1fb48fd4ab364f2c"
+    },
+    "s0869_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0869/s0869_part_554.nii.gz",
+     "bytes": 503248,
+     "sha256": "8e50c694ac4897104dc24c946e79b06e38985c710ff4a4794c0168e87096177e"
+    },
+    "s0869_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0869/s0869_part_555.nii.gz",
+     "bytes": 229638,
+     "sha256": "56abe9b26a46b6e4bebe68577464f12b7ef3e77ae66eea9a4b31355d98f35668"
+    },
+    "s0869_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0869/s0869_part_556.nii.gz",
+     "bytes": 353971,
+     "sha256": "8818bd30fa28001daed0c085507515e2075a2d6903fb85330ee6b676c97cc3a1"
+    },
+    "s0869_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0869/s0869_part_557.nii.gz",
+     "bytes": 136563,
+     "sha256": "1a430ef1bb27ed5e52589647e224124512e494d7342e87c3b13b4c586e1ff348"
+    },
+    "s0869_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0869/s0869_part_558.nii.gz",
+     "bytes": 143018,
+     "sha256": "a4da7654aa18142e82156458a31110f74d4f20f34bfd4dd107ee80ca58024437"
+    },
+    "s0869_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0869/s0869_part_559.nii.gz",
+     "bytes": 1421999,
+     "sha256": "954e436f5d7ed2afd0062f473a3d281117003685e72af941eb33a126f8f1dae3"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    218,
+    459
+   ],
+   "blood_hu": [
+    116.0,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 121 / 111 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9958710894273762,
+      0.05294489122317083,
+      0.07374016365657013
+     ],
+     [
+      -0.041215053817756496,
+      0.9874628444446849,
+      -0.15237601576367502
+     ],
+     [
+      -0.0808832033337612,
+      0.14870766400753832,
+      0.9855678252073221
+     ]
+    ],
+    "translation_mm": [
+     51.373261116333886,
+     -66.57992399299846,
+     9.083694098587102
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9826172988454833,
+      0.09904177114436685,
+      0.15701583225328958
+     ],
+     [
+      -0.07046078923339455,
+      0.9814785272235392,
+      -0.17814369980361497
+     ],
+     [
+      -0.1717513353374973,
+      0.1639836216446635,
+      0.9713963406571421
+     ]
+    ],
+    "initial_translation_mm": [
+     95.45601985928417,
+     -69.01719066515517,
+     22.27979270728224
+    ],
+    "icp_rms_history_mm": [
+     6.476881278904868,
+     6.359213124605834,
+     6.290018573037974,
+     6.246955690411217,
+     6.219709656506553,
+     6.202542840630576,
+     6.1904815432999465,
+     6.181831880918307,
+     6.175610919616605,
+     6.171348906550323,
+     6.168174516857923,
+     6.165881785882975,
+     6.164264530609478,
+     6.163044131413156,
+     6.162109909548544,
+     6.1613255703706,
+     6.160762433753577,
+     6.160348668011156,
+     6.1600418724537045,
+     6.159772823767117,
+     6.159569525917273,
+     6.159423775442666,
+     6.159317121674499,
+     6.159235061432828
+    ],
+    "centroid_residuals_mm": {
+     "LV": 9.096260821575187,
+     "RV": 9.81727085304609,
+     "LA": 3.4771844150223976,
+     "RA": 11.070201324588975
+    },
+    "rotation_degrees": 10.117073306386661
+   }
+  },
+  "s1297": {
+   "files": {
+    "s1297_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s1297_0000.nii.gz",
+     "bytes": 39949547,
+     "sha256": "2f6c2daa26e9e11ebd35a1f76b7fedef51d57b4902be0fa6a913008a56362bac"
+    },
+    "s1297_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1297/s1297_part_551.nii.gz",
+     "bytes": 409166,
+     "sha256": "218ef5ceeafd245f6611d3d3f1a36dc88f6a6d43964eea4fd07ca788ac2c9295"
+    },
+    "s1297_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1297/s1297_part_552.nii.gz",
+     "bytes": 203018,
+     "sha256": "bffd9f19a138b695fa79bb403edbcc37c8acab7129aba0167d6ed7fa6e83e31e"
+    },
+    "s1297_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1297/s1297_part_553.nii.gz",
+     "bytes": 282269,
+     "sha256": "14753c8b402a242789df53171616bf0338e92f4fd1dc9c08f908dbb5135c70de"
+    },
+    "s1297_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1297/s1297_part_554.nii.gz",
+     "bytes": 429030,
+     "sha256": "ef252f53ef9de284ebe9713f5613045a980946c0b6cf1466cd1113e647f64b58"
+    },
+    "s1297_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1297/s1297_part_555.nii.gz",
+     "bytes": 196004,
+     "sha256": "20cab7d1c0290ccd29c9764998945a3c8b6dae1155ab4dd9167ea1d0f13ddfe2"
+    },
+    "s1297_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1297/s1297_part_556.nii.gz",
+     "bytes": 297939,
+     "sha256": "c53b5eb2c6d30188d6d3430e80014c9a887254a42478ac5a48cf8b2028820ab6"
+    },
+    "s1297_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1297/s1297_part_557.nii.gz",
+     "bytes": 117002,
+     "sha256": "1db69cf97403632bc93da7eab046743569a59770611ddac61b7e45513172a9fb"
+    },
+    "s1297_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1297/s1297_part_558.nii.gz",
+     "bytes": 123626,
+     "sha256": "99e0889b031e18333af9f7f8c662a30b27a93f0939b0d766c5a53ea50551d110"
+    },
+    "s1297_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1297/s1297_part_559.nii.gz",
+     "bytes": 1249774,
+     "sha256": "1a2fda133736ca571f564ac88db8126f7a806d2e79f810174f1626af2b4a3653"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    228,
+    439
+   ],
+   "blood_hu": [
+    158.0,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 160 / 156 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9961665962354416,
+      -0.071355970391204,
+      0.05060077108329477
+     ],
+     [
+      0.07767540577713768,
+      0.9875895050238322,
+      -0.13650458198954116
+     ],
+     [
+      -0.040232373557265964,
+      0.13991174023759387,
+      0.9893462796521938
+     ]
+    ],
+    "translation_mm": [
+     -0.33061152462862253,
+     96.54230067927567,
+     525.9373470872185
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9967729297290906,
+      -0.03135386199365472,
+      0.07389629149942528
+     ],
+     [
+      0.044208326960597816,
+      0.9827967448616278,
+      -0.17932144912623615
+     ],
+     [
+      -0.06700261477457498,
+      0.1820095976246068,
+      0.9810112924864314
+     ]
+    ],
+    "initial_translation_mm": [
+     -0.5883759094859631,
+     104.33923669965615,
+     530.8297485303707
+    ],
+    "icp_rms_history_mm": [
+     6.8097390128677135,
+     6.6984491764924945,
+     6.638169975146129,
+     6.605744250467521,
+     6.587328823069086,
+     6.57725008511219,
+     6.571889502887074,
+     6.569018103432813,
+     6.567075126218644,
+     6.565822187176549,
+     6.565000077791575,
+     6.564524134110331,
+     6.564222508385536,
+     6.564031446307973,
+     6.563919495277745,
+     6.563847170184797
+    ],
+    "centroid_residuals_mm": {
+     "LV": 6.649760318335503,
+     "RV": 10.72861108457047,
+     "LA": 5.161888713394804,
+     "RA": 5.388868949939106
+    },
+    "rotation_degrees": 9.407353961597666
+   }
+  },
+  "s1379": {
+   "files": {
+    "s1379_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s1379_0000.nii.gz",
+     "bytes": 59030058,
+     "sha256": "2f9a6f735b95c4d5e503f872d353a28afe5646d0a915453dc4e26a38ef6d81c3"
+    },
+    "s1379_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1379/s1379_part_551.nii.gz",
+     "bytes": 579726,
+     "sha256": "1d2e1de02a5f9ec0f3dd1785ad1bafed7277949ee0be81b1a11b64404ce03333"
+    },
+    "s1379_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1379/s1379_part_552.nii.gz",
+     "bytes": 271669,
+     "sha256": "a85ef594b24621d5840b85aecc7758d34e9f695b0edc106a8c5fe83eeb5d0cce"
+    },
+    "s1379_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1379/s1379_part_553.nii.gz",
+     "bytes": 394659,
+     "sha256": "0cd81ab5a344907f31d66cefd8e4f460ebe3a978f825193d1a740b693fd254a5"
+    },
+    "s1379_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1379/s1379_part_554.nii.gz",
+     "bytes": 551589,
+     "sha256": "c00144b2d8665d79f2217938d5fa2adfdb7e66256c63eced00700f81453f072d"
+    },
+    "s1379_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1379/s1379_part_555.nii.gz",
+     "bytes": 280944,
+     "sha256": "c36dcdb210474a7fcfdc8e647ac1e3dd6014b2d43a73d4b8a8b32fa7871ab667"
+    },
+    "s1379_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1379/s1379_part_556.nii.gz",
+     "bytes": 397549,
+     "sha256": "fe4898d04863f0fb90bac6e9738178aed2d660dcb7571a3f93495e9c778fbbfb"
+    },
+    "s1379_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1379/s1379_part_557.nii.gz",
+     "bytes": 183863,
+     "sha256": "6418fc159d780c6ef437f296753e0fad8342178a84c851e20c22071a37956aa8"
+    },
+    "s1379_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1379/s1379_part_558.nii.gz",
+     "bytes": 179245,
+     "sha256": "b22fcfc86cb8bc46035de39b65c5cb9df33559103138c01cf0118c809248f87f"
+    },
+    "s1379_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s1379/s1379_part_559.nii.gz",
+     "bytes": 1689579,
+     "sha256": "8b7e272cd01a32cc8a8b440c4e1e05916c262825859e663ecebaadde643b8c79"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    230,
+    459
+   ],
+   "blood_hu": [
+    192.0,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 125 / 259 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9954180998487328,
+      -0.04951256018647865,
+      0.08180044545916468
+     ],
+     [
+      0.04820896756855966,
+      0.998678005200447,
+      0.0178364058831824
+     ],
+     [
+      -0.08257543181546838,
+      -0.013811166230133376,
+      0.9964891117056185
+     ]
+    ],
+    "translation_mm": [
+     42.103285409300966,
+     11.359172283618648,
+     -74.76208535076694
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.9893587771569821,
+      -0.032507460487038196,
+      0.14181845816085897
+     ],
+     [
+      0.03345227158835155,
+      0.9994311412820959,
+      -0.004282448031854079
+     ],
+     [
+      -0.1415985719843913,
+      0.008981027126671993,
+      0.9898834201883224
+     ]
+    ],
+    "initial_translation_mm": [
+     73.48408835120736,
+     2.5809342775996527,
+     -66.7545216438354
+    ],
+    "icp_rms_history_mm": [
+     6.184598463507222,
+     6.0906032644749555,
+     6.040238593569708,
+     6.011619020163525,
+     5.993445151914375,
+     5.981462666165303,
+     5.973759126671892,
+     5.968873175000852,
+     5.965453770752501,
+     5.962981320846713,
+     5.961100834094352,
+     5.959710318597388,
+     5.958847823444584,
+     5.958268264138864,
+     5.957884741943502,
+     5.957644991607356,
+     5.957461902313846,
+     5.9573223865487686,
+     5.957222901387922
+    ],
+    "centroid_residuals_mm": {
+     "LV": 6.5965212879597965,
+     "RV": 8.616659053516281,
+     "LA": 6.732612573643371,
+     "RA": 9.400426837645636
+    },
+    "rotation_degrees": 5.561581537213816
+   }
+  },
+  "s0669": {
+   "files": {
+    "s0669_0000.nii.gz": {
+     "path": "0037_totalsegmentator/images/s0669_0000.nii.gz",
+     "bytes": 55873325,
+     "sha256": "bb611a84ce8031e5a8df1e03df1618a23e126edbdeee1e556994a0b6a70ecfc5"
+    },
+    "s0669_part_551.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0669/s0669_part_551.nii.gz",
+     "bytes": 497240,
+     "sha256": "f45541f859f56dfeea249442298024bf251c3fbc38a77f86d5483eafd518ebce"
+    },
+    "s0669_part_552.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0669/s0669_part_552.nii.gz",
+     "bytes": 265144,
+     "sha256": "aa5b1b35bf5e3b16fec7f55a76b581ec86309445cf3266627daa991bb529f2f9"
+    },
+    "s0669_part_553.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0669/s0669_part_553.nii.gz",
+     "bytes": 380745,
+     "sha256": "b549b883c94f6becf1e4b97d3c36ecce2f450195d8c034ad85754e80bf3d39e9"
+    },
+    "s0669_part_554.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0669/s0669_part_554.nii.gz",
+     "bytes": 537040,
+     "sha256": "3c308ccc4601227eeef0bd13f48eb6248a0165e0fb51de791a3b576f3c9cd997"
+    },
+    "s0669_part_555.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0669/s0669_part_555.nii.gz",
+     "bytes": 270770,
+     "sha256": "8ec9ad467c2b31c0679ab0852ca1d59e5ccae65adc65a81aa349f92a0da28ce2"
+    },
+    "s0669_part_556.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0669/s0669_part_556.nii.gz",
+     "bytes": 390461,
+     "sha256": "c1a316cdd95c96851bc599aa62e747379edfebbc039fa2a88cb0405848a8114e"
+    },
+    "s0669_part_557.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0669/s0669_part_557.nii.gz",
+     "bytes": 173094,
+     "sha256": "aac4621d1d870822845067205248bd7d7f19695c4e3b47ccc84685ff6ab7a5f6"
+    },
+    "s0669_part_558.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0669/s0669_part_558.nii.gz",
+     "bytes": 179666,
+     "sha256": "b87c3c99d32db67a40f4f5813cdac06cdb9039084352a8247154f87bef579002"
+    },
+    "s0669_part_559.nii.gz": {
+     "path": "0037_totalsegmentator/segmentations/s0669/s0669_part_559.nii.gz",
+     "bytes": 1466499,
+     "sha256": "b56e33be189fa9b890ccf785e9842c9c44a18c5843f243eb414b20166bdbe76e"
+    }
+   },
+   "body_mask": "derived: CT > -500 HU, axial 3x3 closing, largest component, hole fill",
+   "expected_z": [
+    220,
+    433
+   ],
+   "blood_hu": [
+    283.5,
+    45.0
+   ],
+   "blood_hu_source": "mean of the CT PA / aorta label medians 243 / 324 HU; SD as s0011",
+   "scene_from_ct": {
+    "convention": "p_scene_mm = p_ct_mm @ rotation + translation_mm",
+    "rotation": [
+     [
+      0.9990749817353755,
+      -0.04299800541504363,
+      -0.0005936335457912744
+     ],
+     [
+      0.04269139853993142,
+      0.9934182995082941,
+      -0.10628982403200228
+     ],
+     [
+      0.0051599768568829675,
+      0.10616616095713902,
+      0.9943350144224326
+     ]
+    ],
+    "translation_mm": [
+     -5.443844959452532,
+     17.161154885521256,
+     659.4055838821669
+    ],
+    "source": "chest_fit/cohort.py place: four chamber centroids, then balanced labelled rigid ICP of the CADS chamber surfaces onto the fixed native heart (no scale)",
+    "initial_rotation": [
+     [
+      0.99791081598452,
+      -0.021495429500842402,
+      0.06092577329574339
+     ],
+     [
+      0.02926003546734433,
+      0.9911389049957533,
+      -0.12956666750468424
+     ],
+     [
+      -0.057600813063356376,
+      0.13107866918150296,
+      0.9896971904678958
+     ]
+    ],
+    "initial_translation_mm": [
+     -18.116354836881676,
+     25.282623588526207,
+     663.0573965407989
+    ],
+    "icp_rms_history_mm": [
+     5.515246416908425,
+     5.430709278612248,
+     5.379717727105088,
+     5.3471684177239345,
+     5.326132992615519,
+     5.313042825030888,
+     5.3046880392831195,
+     5.29893457561136,
+     5.295524342593311,
+     5.293031272418127,
+     5.291224744165377,
+     5.2898722019035365,
+     5.289018914571328,
+     5.288463976207196,
+     5.288057944060056,
+     5.287731576859767,
+     5.28749095651785,
+     5.287305702685525,
+     5.287172128793933,
+     5.2870876614504425
+    ],
+    "centroid_residuals_mm": {
+     "LV": 5.3286819405904255,
+     "RV": 8.375976366575825,
+     "LA": 2.8690944962220972,
+     "RA": 6.713429623449784
+    },
+    "rotation_degrees": 6.579338900687466
+   }
+  }
+ }
+}

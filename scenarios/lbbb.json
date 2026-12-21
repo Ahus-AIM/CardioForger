@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "lbbb",
+  "title": "Left bundle branch block",
+  "description": "Complete left bundle branch block: the left bundle branch and its three fascicles (anterior, posterior, septal) are disabled and the LV distal network (the Purkinje-myocardial junctions seeded from those fascicles) is removed, so the LV endocardium has no direct Purkinje input and activates by myocardial spread from the right side of the septum. His bundle, right bundle branch and moderator band are unchanged.",
+  "clinical_intent": "Wide QRS (>= 120 ms) with late LV lateral activation, septal flash / delayed lateral wall contraction, interventricular mechanical delay.",
+  "overlays": {
+    "conduction": {
+      "branches": {
+        "lbb": {"enabled": false},
+        "lbb_anterior": {"enabled": false},
+        "lbb_posterior": {"enabled": false},
+        "lbb_septal": {"enabled": false}
+      },
+      "distal": {
+        "LV": {"enabled": false}
+      }
+    }
+  },
+  "expected_signature": {
+    "qrs_ms_min": 120,
+    "lv_junctions": 0,
+    "activation_order": "RV before LV; LV lateral wall last"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "provenance": "Explicit diagnostic anatomy addition: canonical pericardial provider using the retained original normal-offset reference model, with regional fat priors. Thin outward fat/fluid/fibrous-sac/connective layers fill construction and generic surrounding space. No CT organs or native tissue overwritten; no solver/scanner default change. Illustrative, not patient measured. Optional morphological groove fill, target-volume scaling and contact correction are absent in this named reference spec; the full existing default remains available.",
+  "fat_base_m": 0.0015,
+  "fat_rv_m": 0.0035,
+  "fat_atria_m": 0.0012,
+  "fat_av_groove_m": 0.007,
+  "fat_iv_groove_m": 0.006,
+  "av_groove_sigma_m": 0.008,
+  "iv_groove_sigma_m": 0.006,
+  "av_locus_offset_m": 0.007,
+  "fluid_m": 0.0008,
+  "shell_m": 0.001,
+  "connective_m": 0.001
+}

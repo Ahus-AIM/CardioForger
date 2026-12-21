@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "provenance": "Illustrative, ADDED anatomy that is not part of the source heart model and never fed back to the solver. Routes follow the usual coronary course (left main from the left aortic sinus to the anterior interventricular groove top, LAD down that groove to the apex, circumflex around the left AV groove, RCA from the right sinus around the right AV groove to the crux and down the posterior interventricular groove) found as shortest epicardial paths attracted to the grooves; proximal diameters 3.6-4 mm tapering to 1.2-1.4 mm, wall 0.5 mm, centreline lifted into the epicardial fat by half its local thickness (at least 0.8 mm). Groove loci are the approximations of the pericardial layer (a few mm). Not patient specific; no validation against anatomy or imaging data; below about 0.5 mm spacing these vessels alias.",
+  "control_step_m": 0.003,
+  "paint_step_m": 0.001,
+  "interface_step_m": 0.0025,
+  "ring_points": 12,
+  "smoothing_window_m": 0.006,
+  "offset_fraction": 0.5,
+  "min_offset_m": 0.0008,
+  "groove_cost": {
+    "weight": 8.0,
+    "iv_sigma_m": 0.004,
+    "av_sigma_m": 0.006,
+    "cap": 9.0
+  },
+  "landmark_band_m": 0.004,
+  "ostia": {
+    "left": {
+      "height_fraction": 0.35,
+      "toward": {
+        "left": 1.0,
+        "posterior": 0.4
+      }
+    },
+    "right": {
+      "height_fraction": 0.35,
+      "toward": {
+        "left": -0.6,
+        "posterior": -0.8
+      }
+    }
+  },
+  "vessels": {
+    "left_main": {
+      "origin": "left_ostium",
+      "legs": [
+        [
+          "bifurcation",
+          "iv"
+        ]
+      ],
+      "radius_m": [
+        0.002,
+        0.0019
+      ],
+      "wall_m": 0.0005
+    },
+    "lad": {
+      "origin": "left_main",
+      "legs": [
+        [
+          "apex",
+          "iv"
+        ]
+      ],
+      "radius_m": [
+        0.0019,
+        0.0006
+      ],
+      "wall_m": 0.0005
+    },
+    "circumflex": {
+      "origin": "left_main",
+      "legs": [
+        [
+          "left_av_posterior",
+          "av_left"
+        ]
+      ],
+      "radius_m": [
+        0.0017,
+        0.0006
+      ],
+      "wall_m": 0.0005
+    },
+    "rca": {
+      "origin": "right_ostium",
+      "legs": [
+        [
+          "right_av_anterior",
+          "av_right"
+        ],
+        [
+          "crux",
+          "av_right"
+        ],
+        [
+          "pda_end",
+          "iv"
+        ]
+      ],
+      "radius_m": [
+        0.002,
+        0.0007
+      ],
+      "wall_m": 0.0005
+    }
+  },
+  "plaque": []
+}

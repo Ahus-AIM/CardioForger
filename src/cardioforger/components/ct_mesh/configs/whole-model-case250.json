@@ -1,0 +1,32 @@
+{
+  "schema": "ct-whole-model-config-v1",
+  "case": "250",
+  "heart": {
+    "path": "data/ct250-mesh/joint-vessels-v5-cs.npz",
+    "sha256": "1fee704bf5e2578929542003e0457a92bd25835e0754f089f3becb74abf6fe71"
+  },
+  "fat": {
+    "path": "data/ct250-mesh/fat-best.npz",
+    "sha256": "3443bea9be1a0998566097a1509f83ac2f58b109c74d848472a5f7a9b7c1c81f"
+  },
+  "settings": null,
+  "aortic_wall": {
+    "target_wall_compliance_ml_per_mmhg": 0.8,
+    "factors": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "beats": {
+    "steps": 2400,
+    "checkpoint_every": 200,
+    "circulation": "periodic-lv"
+  },
+  "replay": {
+    "beat": "last"
+  }
+}

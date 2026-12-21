@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "modality": "ultrasound",
+  "roles": {
+    "myocardium": {
+      "density_kg_m3": 1050,
+      "sound_speed_m_s": 1580,
+      "attenuation_db_cm_at_1mhz": 1.0,
+      "attenuation_power": 1.0,
+      "diffuse_rms_relative": 1.0,
+      "backscatter_anisotropy_db": 8.0,
+      "provenance": "Assumed density/speed; loss from lower sheep fixed-tissue perpendicular estimate (Baldwin 2005 PMID 15831326; ITIS). Not human calibration. Backscatter anisotropy 8 dB is ASSUMED, not measured: weakest along the fibres, strongest across them, within the literature range of roughly 6 to 10 dB for myocardial integrated-backscatter anisotropy."
+    },
+    "blood": {
+      "density_kg_m3": 1049,
+      "sound_speed_m_s": 1590,
+      "attenuation_db_cm_at_1mhz": 0.0596,
+      "attenuation_power": 1.56,
+      "diffuse_rms_relative": 0.015,
+      "provenance": "Whole human blood 37C measured density/speed and attenuation fit (Treeby 2011, PMID 21208728); relative diffuse amplitude assumed."
+    },
+    "fat": {
+      "density_kg_m3": 911,
+      "sound_speed_m_s": 1440,
+      "attenuation_db_cm_at_1mhz": 1.1,
+      "attenuation_power": 1.1,
+      "diffuse_rms_relative": 0.22,
+      "provenance": "Histology-phantom global parameters (PMC13201891); not epicardial fat of this subject."
+    },
+    "muscle": {
+      "density_kg_m3": 1085,
+      "sound_speed_m_s": 1585,
+      "attenuation_db_cm_at_1mhz": 0.6,
+      "attenuation_power": 1.1,
+      "diffuse_rms_relative": 0.55,
+      "provenance": "Histology-phantom parameters (PMC13201891); anisotropy not resolved."
+    },
+    "skin": {
+      "density_kg_m3": 1100,
+      "sound_speed_m_s": 1600,
+      "attenuation_db_cm_at_1mhz": 0.8,
+      "attenuation_power": 1.1,
+      "diffuse_rms_relative": 0.6,
+      "provenance": "Histology-phantom parameters (PMC13201891); relative diffuse amplitude assumed."
+    },
+    "vessel_wall": {
+      "density_kg_m3": 1085,
+      "sound_speed_m_s": 1565,
+      "attenuation_db_cm_at_1mhz": 0.6,
+      "attenuation_power": 1.1,
+      "diffuse_rms_relative": 0.4,
+      "provenance": "Artery surrogate from histology-phantom study (PMC13201891); not a measured aorta/vein map."
+    },
+    "valve": {
+      "density_kg_m3": 1120,
+      "sound_speed_m_s": 1650,
+      "attenuation_db_cm_at_1mhz": 0.8,
+      "attenuation_power": 1.0,
+      "diffuse_rms_relative": 0.2,
+      "provenance": "Unmeasured collagenous-shell surrogate retained from the sibling catalog; needs calibration."
+    },
+    "pericardial_surface": {
+      "density_kg_m3": 1120,
+      "sound_speed_m_s": 1650,
+      "attenuation_db_cm_at_1mhz": 0.8,
+      "attenuation_power": 1.0,
+      "diffuse_rms_relative": 0.3,
+      "provenance": "Unmeasured thin collagenous-shell surrogate from the sibling catalog."
+    },
+    "serous_fluid": {
+      "density_kg_m3": 1000,
+      "sound_speed_m_s": 1530,
+      "attenuation_db_cm_at_1mhz": 0.0022,
+      "attenuation_power": 2.0,
+      "diffuse_rms_relative": 0.0,
+      "provenance": "Assumed near-water/plasma surrogate from the sibling catalog."
+    },
+    "connective": {
+      "density_kg_m3": 1100,
+      "sound_speed_m_s": 1600,
+      "attenuation_db_cm_at_1mhz": 0.6,
+      "attenuation_power": 1.0,
+      "diffuse_rms_relative": 0.15,
+      "provenance": "Unmeasured mediastinal connective-tissue surrogate from the sibling catalog."
+    },
+    "rib": {
+      "density_kg_m3": 1900,
+      "sound_speed_m_s": 3000,
+      "attenuation_db_cm_at_1mhz": 4.0,
+      "attenuation_power": 1.0,
+      "diffuse_rms_relative": 0.15,
+      "provenance": "Illustrative effective bone settings from the sibling catalog; not calibrated."
+    },
+    "lung": {
+      "density_kg_m3": 300,
+      "sound_speed_m_s": 600,
+      "attenuation_db_cm_at_1mhz": 8.0,
+      "attenuation_power": 1.0,
+      "diffuse_rms_relative": 0.01,
+      "provenance": "Illustrative effective aerated-lung settings from the sibling catalog; not validated."
+    },
+    "closure_unknown": {
+      "density_kg_m3": 1050,
+      "sound_speed_m_s": 1580,
+      "attenuation_db_cm_at_1mhz": 1.0,
+      "attenuation_power": 1.0,
+      "diffuse_rms_relative": 1.0,
+      "provenance": "PLACEHOLDER: the sibling catalog defines no unknown-role acoustics (it keeps legacy amplitudes); myocardium values reused."
+    },
+    "vessel_unknown": {
+      "density_kg_m3": 1085,
+      "sound_speed_m_s": 1565,
+      "attenuation_db_cm_at_1mhz": 0.6,
+      "attenuation_power": 1.1,
+      "diffuse_rms_relative": 0.4,
+      "provenance": "PLACEHOLDER: no unknown-role acoustics in the sibling catalog; vessel_wall values reused."
+    },
+    "surround_unknown": {
+      "density_kg_m3": 1100,
+      "sound_speed_m_s": 1600,
+      "attenuation_db_cm_at_1mhz": 0.6,
+      "attenuation_power": 1.0,
+      "diffuse_rms_relative": 0.15,
+      "provenance": "PLACEHOLDER: no unknown-role acoustics in the sibling catalog; connective values reused. Synthetic surround, not anatomy."
+    },
+    "air": {
+      "density_kg_m3": 1.2,
+      "sound_speed_m_s": 343,
+      "attenuation_db_cm_at_1mhz": 100.0,
+      "attenuation_power": 2.0,
+      "diffuse_rms_relative": 0.0,
+      "provenance": "Air at room temperature: density 1.2 kg/m^3 and speed 343 m/s are standard values; the attenuation is an ASSUMED very high effective value (air is a total reflector for imaging, the engine does not propagate in it); no scatterers."
+    },
+    "bone": {
+      "density_kg_m3": 1900,
+      "sound_speed_m_s": 3500,
+      "attenuation_db_cm_at_1mhz": 10.0,
+      "attenuation_power": 1.0,
+      "diffuse_rms_relative": 0.15,
+      "provenance": "ASSUMED effective prior for cortical bone: density about 1900 kg/m^3, speed about 3500 m/s, attenuation of the order of 10 dB/cm/MHz (published values vary widely); sternum and spine as one role; not calibrated."
+    },
+    "liver": {
+      "density_kg_m3": 1060,
+      "sound_speed_m_s": 1595,
+      "attenuation_db_cm_at_1mhz": 0.5,
+      "attenuation_power": 1.1,
+      "diffuse_rms_relative": 0.5,
+      "provenance": "Liver prior: density about 1060 kg/m^3, speed about 1595 m/s and attenuation about 0.5 dB/cm/MHz are typical soft-tissue literature values (ASSUMED here, not measured on this subject); diffuse scattering strength assumed."
+    }
+  }
+}

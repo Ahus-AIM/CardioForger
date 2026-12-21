@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "name": "triglyceride-structure-assumed-chain",
+  "provenance": "Multi-peak adipose spectrum at the physical level of the steady-state evaluation; amplitudes sum to 1. Study; every number is assumed or unverified, see the per-number sources.",
+  "components": [
+    {
+      "shift_ppm": -3.8,
+      "shift_source": "triglyceride 1H peak assignments (0.90, 1.30, 1.60, 2.02, 2.24, 2.75, 4.20, 5.21, 5.29 ppm) relative to water at 4.7 ppm; recalled, NOT verified against a source",
+      "amplitude": 0.0882,
+      "amplitude_source": "assumed: hydrogen-count formula of a triglyceride (methyl 9, methylene 6(CL-4)-8ndb+2nmidb, beta-carboxyl 6, allylic 4(ndb-nmidb), alpha-carboxyl 6, diallylic 2nmidb, glycerol 4 and 1, olefinic 2ndb) with ASSUMED chain parameters ndb 2.5, nmidb 0.6, CL 17.5; not taken from a published table",
+      "t2_ms": null,
+      "t2_source": "assumed: the fat material's T2 (mr_materials_default.json) for every component; per-peak T2 and J-coupling behaviour under a bSSFP train are unknown"
+    },
+    {
+      "shift_ppm": -3.4,
+      "shift_source": "triglyceride 1H peak assignments (0.90, 1.30, 1.60, 2.02, 2.24, 2.75, 4.20, 5.21, 5.29 ppm) relative to water at 4.7 ppm; recalled, NOT verified against a source",
+      "amplitude": 0.6098,
+      "amplitude_source": "assumed: hydrogen-count formula of a triglyceride (methyl 9, methylene 6(CL-4)-8ndb+2nmidb, beta-carboxyl 6, allylic 4(ndb-nmidb), alpha-carboxyl 6, diallylic 2nmidb, glycerol 4 and 1, olefinic 2ndb) with ASSUMED chain parameters ndb 2.5, nmidb 0.6, CL 17.5; not taken from a published table",
+      "t2_ms": null,
+      "t2_source": "assumed: the fat material's T2 (mr_materials_default.json) for every component; per-peak T2 and J-coupling behaviour under a bSSFP train are unknown"
+    },
+    {
+      "shift_ppm": -3.1,
+      "shift_source": "triglyceride 1H peak assignments (0.90, 1.30, 1.60, 2.02, 2.24, 2.75, 4.20, 5.21, 5.29 ppm) relative to water at 4.7 ppm; recalled, NOT verified against a source",
+      "amplitude": 0.0588,
+      "amplitude_source": "assumed: hydrogen-count formula of a triglyceride (methyl 9, methylene 6(CL-4)-8ndb+2nmidb, beta-carboxyl 6, allylic 4(ndb-nmidb), alpha-carboxyl 6, diallylic 2nmidb, glycerol 4 and 1, olefinic 2ndb) with ASSUMED chain parameters ndb 2.5, nmidb 0.6, CL 17.5; not taken from a published table",
+      "t2_ms": null,
+      "t2_source": "assumed: the fat material's T2 (mr_materials_default.json) for every component; per-peak T2 and J-coupling behaviour under a bSSFP train are unknown"
+    },
+    {
+      "shift_ppm": -2.68,
+      "shift_source": "triglyceride 1H peak assignments (0.90, 1.30, 1.60, 2.02, 2.24, 2.75, 4.20, 5.21, 5.29 ppm) relative to water at 4.7 ppm; recalled, NOT verified against a source",
+      "amplitude": 0.0745,
+      "amplitude_source": "assumed: hydrogen-count formula of a triglyceride (methyl 9, methylene 6(CL-4)-8ndb+2nmidb, beta-carboxyl 6, allylic 4(ndb-nmidb), alpha-carboxyl 6, diallylic 2nmidb, glycerol 4 and 1, olefinic 2ndb) with ASSUMED chain parameters ndb 2.5, nmidb 0.6, CL 17.5; not taken from a published table",
+      "t2_ms": null,
+      "t2_source": "assumed: the fat material's T2 (mr_materials_default.json) for every component; per-peak T2 and J-coupling behaviour under a bSSFP train are unknown"
+    },
+    {
+      "shift_ppm": -2.46,
+      "shift_source": "triglyceride 1H peak assignments (0.90, 1.30, 1.60, 2.02, 2.24, 2.75, 4.20, 5.21, 5.29 ppm) relative to water at 4.7 ppm; recalled, NOT verified against a source",
+      "amplitude": 0.0588,
+      "amplitude_source": "assumed: hydrogen-count formula of a triglyceride (methyl 9, methylene 6(CL-4)-8ndb+2nmidb, beta-carboxyl 6, allylic 4(ndb-nmidb), alpha-carboxyl 6, diallylic 2nmidb, glycerol 4 and 1, olefinic 2ndb) with ASSUMED chain parameters ndb 2.5, nmidb 0.6, CL 17.5; not taken from a published table",
+      "t2_ms": null,
+      "t2_source": "assumed: the fat material's T2 (mr_materials_default.json) for every component; per-peak T2 and J-coupling behaviour under a bSSFP train are unknown"
+    },
+    {
+      "shift_ppm": -1.95,
+      "shift_source": "triglyceride 1H peak assignments (0.90, 1.30, 1.60, 2.02, 2.24, 2.75, 4.20, 5.21, 5.29 ppm) relative to water at 4.7 ppm; recalled, NOT verified against a source",
+      "amplitude": 0.0118,
+      "amplitude_source": "assumed: hydrogen-count formula of a triglyceride (methyl 9, methylene 6(CL-4)-8ndb+2nmidb, beta-carboxyl 6, allylic 4(ndb-nmidb), alpha-carboxyl 6, diallylic 2nmidb, glycerol 4 and 1, olefinic 2ndb) with ASSUMED chain parameters ndb 2.5, nmidb 0.6, CL 17.5; not taken from a published table",
+      "t2_ms": null,
+      "t2_source": "assumed: the fat material's T2 (mr_materials_default.json) for every component; per-peak T2 and J-coupling behaviour under a bSSFP train are unknown"
+    },
+    {
+      "shift_ppm": -0.5,
+      "shift_source": "triglyceride 1H peak assignments (0.90, 1.30, 1.60, 2.02, 2.24, 2.75, 4.20, 5.21, 5.29 ppm) relative to water at 4.7 ppm; recalled, NOT verified against a source",
+      "amplitude": 0.0392,
+      "amplitude_source": "assumed: hydrogen-count formula of a triglyceride (methyl 9, methylene 6(CL-4)-8ndb+2nmidb, beta-carboxyl 6, allylic 4(ndb-nmidb), alpha-carboxyl 6, diallylic 2nmidb, glycerol 4 and 1, olefinic 2ndb) with ASSUMED chain parameters ndb 2.5, nmidb 0.6, CL 17.5; not taken from a published table",
+      "t2_ms": null,
+      "t2_source": "assumed: the fat material's T2 (mr_materials_default.json) for every component; per-peak T2 and J-coupling behaviour under a bSSFP train are unknown"
+    },
+    {
+      "shift_ppm": 0.51,
+      "shift_source": "triglyceride 1H peak assignments (0.90, 1.30, 1.60, 2.02, 2.24, 2.75, 4.20, 5.21, 5.29 ppm) relative to water at 4.7 ppm; recalled, NOT verified against a source",
+      "amplitude": 0.0098,
+      "amplitude_source": "assumed: hydrogen-count formula of a triglyceride (methyl 9, methylene 6(CL-4)-8ndb+2nmidb, beta-carboxyl 6, allylic 4(ndb-nmidb), alpha-carboxyl 6, diallylic 2nmidb, glycerol 4 and 1, olefinic 2ndb) with ASSUMED chain parameters ndb 2.5, nmidb 0.6, CL 17.5; not taken from a published table",
+      "t2_ms": null,
+      "t2_source": "assumed: the fat material's T2 (mr_materials_default.json) for every component; per-peak T2 and J-coupling behaviour under a bSSFP train are unknown"
+    },
+    {
+      "shift_ppm": 0.59,
+      "shift_source": "triglyceride 1H peak assignments (0.90, 1.30, 1.60, 2.02, 2.24, 2.75, 4.20, 5.21, 5.29 ppm) relative to water at 4.7 ppm; recalled, NOT verified against a source",
+      "amplitude": 0.049,
+      "amplitude_source": "assumed: hydrogen-count formula of a triglyceride (methyl 9, methylene 6(CL-4)-8ndb+2nmidb, beta-carboxyl 6, allylic 4(ndb-nmidb), alpha-carboxyl 6, diallylic 2nmidb, glycerol 4 and 1, olefinic 2ndb) with ASSUMED chain parameters ndb 2.5, nmidb 0.6, CL 17.5; not taken from a published table",
+      "t2_ms": null,
+      "t2_source": "assumed: the fat material's T2 (mr_materials_default.json) for every component; per-peak T2 and J-coupling behaviour under a bSSFP train are unknown"
+    }
+  ],
+  "water_fraction": {
+    "value": 0.0,
+    "source": "assumed: zero by default; 0.10-0.20 of the signal is an unverified guess for adipose water, set it explicitly (block water_fraction) to use it"
+  },
+  "water_compartment": {
+    "pd_relative": 0.8,
+    "t1_ms": 1030,
+    "t2_ms": 40,
+    "source": "assumed: myocardium-like water compartment of adipose tissue (the myocardium role of mr_materials_default.json); only used when water_fraction > 0"
+  }
+}

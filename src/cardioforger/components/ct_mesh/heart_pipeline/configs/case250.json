@@ -1,0 +1,49 @@
+{
+ "input_heart": "data/ct250-inputs/inputs/pressure-heart-original.npz",
+ "input_sha256": "7f807f45800b773ee332b88a147a13891048b97065defc178f0d495e0bfed92a",
+ "arch": "data/ct250-inputs/inputs/arch-250.json",
+ "arch_sha256": "e8153c93b3171f4346c64ba4f4f9ca0efa0cb4f8ac9b854bc1e7dab3d580b0a0",
+ "arch_wall": "data/ct250-inputs/inputs/arch-wall-250.npz",
+ "arch_wall_sha256": "0c8194863727a7754db9f9f32666a606277e575dd8c8e214f175d24af4a8441e",
+ "remesh": {
+  "size_scale": 1.7,
+  "hmin_mm": 0.6
+ },
+ "fill_pits": {},
+ "fit_on": "remesh",
+ "collar_s_mm": 76,
+ "tube": [
+  0.8,
+  0.5
+ ],
+ "aorta_env": {
+  "ROOT_T_SIGMA": "15",
+  "OUTER_WIDE": "4,20",
+  "OUTER_HAUSD": "0.25"
+ },
+ "rim_mm": 20,
+ "sliver_zone": {"centre_mm": [21.7, -164.5, 235.4], "radius_mm": 8.0},
+ "root": {
+  "fit_overreach_stations": 8,
+  "annulus_radius_reference_mm": 14.9368072329063,
+  "sinus_fade_mm": [22.0, 35.0],
+  "size_knots_mm": [0.0, 20.0, 40.0]
+ },
+ "stubs": [
+  "PA",
+  "IVC",
+  "SVC",
+  "PV1",
+  "PV2",
+  "PV3",
+  "PV4"
+ ],
+ "stub_repair_passes": 2,
+ "remesh_note": "RemeshParameters defaults: hausd_mm 0.3, ventricular exterior (labels 30, 31) at 0.1; size_scale/hmin as the first remesh",
+ "case": "250",
+ "reference_output": {
+  "name": "joint-vessels-v2",
+  "sha256": "199e6eb330d71a461f98fd5165334a50002cd7f72777180af68ebfaec0ac3016"
+ },
+ "note": "historical (joint-vessels-v2), superseded by case250-v3; its recorded mesh fails the current element-volume gate (237 tets below 0.001 x label median, a 919-tet cluster below 0.01 x median) and cap gate (cap 187 quality, reversed triangles) by design, so it no longer builds on current main; the recorded mesh is reproducible from its pinned source. Kept because tests read its schema."
+}

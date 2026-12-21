@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "lv-wall-thin",
+  "title": "Thin LV wall",
+  "description": "LV wall including the septum thinned to 0.7 times its median thickness, geometry only.",
+  "clinical_intent": "Anatomical variation for imaging and signal studies; no change of material, cell or loading. Unqualified: not calibrated to a disease.",
+  "overlays": {
+    "shape": {
+      "lv_wall_factor": 0.7
+    }
+  }
+}

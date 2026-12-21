@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "sequence": "bssfp_flow",
+  "field_t": 1.5,
+  "tr_ms": 3.0,
+  "te_ms": 1.5,
+  "flip_deg": 60.0,
+  "matrix": [
+    160,
+    160
+  ],
+  "fov_m": [
+    0.24,
+    0.24
+  ],
+  "slice_thickness_m": 0.008,
+  "slice_subsamples": 8,
+  "plane": null,
+  "phases": 25,
+  "start_time_s": 20.8,
+  "phase_duration_s": 0.032,
+  "views_per_segment": 160,
+  "noise_relative": 0.03,
+  "provenance": "Typical 1.5 T 2D cine bSSFP values (TR about 3 ms, TE about 1.5 ms, flip 60 deg, 8 mm slice, 1.5 mm in-plane) chosen as an illustrative default, not a scanner protocol. The plane is null: supply one or use --short-axis-fraction / --four-chamber-fraction. All ny lines of a phase are placed in phase_duration_s (not a real segmented multi-beat timeline). Blood model: Lagrangian spins (mr/spins.py, mr/lagrangian.py); density_per_voxel = 16 particles per cell of the saved flow grid is an ASSUMED trade-off between speckle-like particle noise (about 1/sqrt(particles per pixel)) and cost; seed, substeps = 2 RK2 steps per saved flow interval and steady_state_in_slab initialisation are declared numerical choices. The Eulerian flow block is not used. Blood compartments covered by the loaded flow group (LH, RH or FH, see flow_groups.py) carry moving spins; blood outside the saved flow domain keeps the voxel signal.",
+  "blood_model": "lagrangian",
+  "lagrangian": {
+    "density_per_voxel": 16.0,
+    "seed": 20261022,
+    "substeps": 2,
+    "catalysation": 0,
+    "initial_state": "steady_state_in_slab",
+    "budget_bytes": 1073741824
+  }
+}

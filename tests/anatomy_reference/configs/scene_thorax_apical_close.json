@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "provenance": "EXPLICIT CURRENT-NATIVE ULTRASOUND CONTACT VARIANT requested. Pair with us_phased_array_tdi_30fps_close.json explicit probe (derived from saved1.604 s native heart,20 mm standoff). Thorax geometry remains referenced to prepared case.nodes, so its gap is not the dynamic-apex standoff. Old default40 mm scene and CT/MR scenes remain frozen. Illustrative geometry, not patient calibration or mechanical loading.",
+  "placement": {
+    "provenance": "Explicit current-native US contact variant. Thorax body frame stays derived from prepared case.nodes. Inner wall is 0.020854113879081104 m beyond its reference apex; wall11 mm. This places outer skin at the explicit1.604 s probe position in us_phased_array_tdi_30fps_close.json, exactly20 mm toward the heart from the former dynamic40 mm probe. Automatic scene standoff alone is not contact-correct for this moving heart. Unchanged reference-based pericardial layers remain clear across201sourceframes1.604\u20132.404 s; not patient calibration.",
+    "chest_wall_gap_m": 0.020854113879081104,
+    "midline_offset_m": -0.045,
+    "ap_depth_m": 0.27,
+    "half_width_m": 0.18,
+    "half_length_m": 0.4,
+    "corner_radius_m": 0.06
+  },
+  "wall": {
+    "provenance": "Close-apical current-native US geometry: skin2 mm, subcutaneous fat1 mm and muscle8 mm. Illustrative thin chest wall, not fitted anatomy; the separate gap accounts for reference-body versus dynamic-heart placement.",
+    "skin_m": 0.002,
+    "fat_m": 0.001,
+    "muscle_m": 0.008
+  },
+  "ribs": {
+    "provenance": "Close-apical illustrative ribs: radius4 mm and axis4 mm inside8 mm muscle. Other rib placement and pitch retain the default. No new anatomical calibration.",
+    "count": 7,
+    "pitch_m": 0.025,
+    "radius_m": 0.004,
+    "centre_c_m": 0.0,
+    "x_start_m": -0.03,
+    "x_end_m": 0.15,
+    "axis_depth_m": 0.004
+  },
+  "sternum": {
+    "provenance": "Close-apical illustrative sternum: half-thickness4 mm and axis4 mm inside8 mm muscle. Other dimensions retain the default.",
+    "half_width_m": 0.015,
+    "half_length_m": 0.095,
+    "half_thickness_m": 0.004,
+    "centre_c_m": 0.0,
+    "axis_depth_m": 0.004
+  },
+  "spine": {
+    "provenance": "Vertebral column as one cylinder of radius 22 mm (thoracic vertebral body about 30-45 mm wide) on the midline 75 mm in front of the back surface; no discs, processes, ribs articulation or spinal canal. Assumed.",
+    "radius_m": 0.022,
+    "offset_from_back_m": 0.075
+  },
+  "lungs": {
+    "provenance": "Two ellipsoids with semi axes 65 mm (left-right), 160 mm (cranio-caudal), 85 mm (anteroposterior), centred 82 mm either side of the midline and 110 mm behind the inner chest wall, so they lie lateral and posterior to the heart; the heart plus the exclusion margin is carved out (cardiac notch). 4 mm pleural gap to the wall. Assumed, no fissures or hila.",
+    "centre_offset_m": 0.082,
+    "semi_axes_m": [
+      0.065,
+      0.16,
+      0.085
+    ],
+    "centre_c_m": 0.02,
+    "centre_depth_m": 0.11,
+    "pleural_gap_m": 0.004
+  },
+  "liver": {
+    "provenance": "Liver dome as one ellipsoid with semi axes 75, 70, 90 mm (left-right, cranio-caudal, anteroposterior) on the patient's right, caudal to the right lung; the lung has priority where they overlap and the heart exclusion margin applies. Assumed, no diaphragm.",
+    "centre_offset_m": 0.07,
+    "semi_axes_m": [
+      0.075,
+      0.07,
+      0.09
+    ],
+    "centre_c_m": -0.14,
+    "centre_depth_m": 0.12
+  },
+  "exclusion": {
+    "provenance": "Lung and liver stay at least 15 mm from the rasterised heart (every mesh part except the surround) of the reference configuration: about 4-10 mm pericardial fat, fluid and fibrous layer plus an assumed 5-8 mm allowance for cardiac excursion. Evaluated on a 2 mm lattice with conservative half-voxel-diagonal slack.",
+    "margin_m": 0.015,
+    "field_spacing_m": 0.002
+  },
+  "respiration": {
+    "provenance": "Optional rigid respiratory pose of the body (not the heart), as in an earlier prototype: 0.25 Hz (15 breaths/min), a few millimetres of translation and 0.015 rad rotation about the left axis; ILLUSTRATIVE, disabled by default.",
+    "enabled": false,
+    "frequency_hz": 0.25,
+    "phase_rad": 0.0,
+    "translation_m": [
+      0.001,
+      0.004,
+      0.003
+    ],
+    "rotation_rad": 0.015,
+    "pivot_m": [
+      0.0,
+      0.0,
+      -0.1
+    ]
+  },
+  "ultrasound": {
+    "provenance": "Scatterers are drawn in a sphere of 180 mm around the heart at 5 % of the protocol density (the renderer scales amplitude by the full protocol density, so backscatter power per volume is 5 % of the role's), capped at 3 million points; none within 10 mm of the heart. Interfaces use 16 segments per body. Illustrative budget choices, not physics.",
+    "region_radius_m": 0.18,
+    "density_fraction": 0.05,
+    "max_points": 3000000,
+    "heart_clearance_m": 0.01,
+    "surface_segments": 16
+  }
+}

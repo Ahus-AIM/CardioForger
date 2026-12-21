@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "systemic-resistance-up",
+  "description": "At fixed pressure gradient systemic peripheral flow scales by 1/1.5; coupled pressure and output require beats.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "settings": {
+      "Plugins.Circulation.Circs.Circ_1.CircParameters.SysPerResist": {
+        "multiply": 1.5,
+        "unit": "mmHg*s/ml"
+      }
+    }
+  },
+  "notes": [
+    "Illustrative positive factor, not patient fitted. Applied to the actual selected source settings, including fresh seed; no checkpoint volume transplant."
+  ],
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9682304/",
+    "src/cardioforger/coupling/circulation.py"
+  ]
+}

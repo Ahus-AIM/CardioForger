@@ -1,0 +1,71 @@
+{
+  "muscles": [
+    {
+      "role": "anterior",
+      "azimuth_deg": 100.0,
+      "height": 0.52,
+      "heads": 1,
+      "length_m": 0.0105,
+      "radius_m": 0.0035,
+      "rise_deg": 45.0
+    },
+    {
+      "role": "posterior",
+      "azimuth_deg": -110.0,
+      "height": 0.55,
+      "heads": 2,
+      "length_m": 0.012,
+      "radius_m": 0.0028,
+      "rise_deg": 45.0
+    }
+  ],
+  "base_flare": 0.3,
+  "base_embed_m": 0.001,
+  "chord_radius_m": 0.00025,
+  "basal_chords_per_head": 2,
+  "basal_chord_radius_m": 0.0005,
+  "strands": {
+    "count": 45,
+    "length_m": [
+      0.01,
+      0.035
+    ],
+    "radius_m": [
+      0.0009,
+      0.002
+    ],
+    "crossing_deg": 40.0,
+    "head_fraction": 0.1,
+    "smooth_outflow_m": 0.03,
+    "weights": {
+      "basal": {
+        "septal": 0,
+        "anterior": 0.3,
+        "lateral": 0.3,
+        "inferior": 0.3
+      },
+      "mid": {
+        "septal": 0.4,
+        "anterior": 0.8,
+        "lateral": 0.8,
+        "inferior": 0.8
+      },
+      "apical": {
+        "septal": 1,
+        "anterior": 1,
+        "lateral": 1,
+        "inferior": 1
+      }
+    },
+    "seed": 20261214
+  },
+  "ring_points": 12,
+  "axial_samples": 10,
+  "false_tendon_probability": 0.0,
+  "false_tendon_radius_m": 0.001,
+  "moderator_band_radius_m": 0.00225,
+  "moderator_band_heights": [
+    0.36,
+    0.5
+  ]
+}

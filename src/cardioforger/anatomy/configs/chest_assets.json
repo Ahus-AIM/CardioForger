@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "default": "s0011",
+  "provenance": "Registry of prepared chest assets (docs/layered-anatomy.md#chest-assets-by-name). Paths are relative to the artifact root. A chest is prepared by cardioforger/components/chest_fit/chest_cohort_build.py; a refused chest is kept with its reason and cannot be selected. The default is the chest of fit_defaults in default_prepared_models.json.",
+  "chests": [
+    {
+      "name": "s0011",
+      "subject": "s0011",
+      "verdict": "accepted",
+      "asset": "cardiac/anatomy-v2-cover/chest-asset",
+      "overlay": "cardiac/mr-chest-structure/interior-v1",
+      "descriptors": {
+        "chest_width_mm": 376.5,
+        "chest_depth_mm": 268.5,
+        "subcutaneous_fat_mm": 19.7,
+        "lungs_ml": 5281,
+        "heart_ml": 515.1
+      }
+    },
+    {
+      "name": "s0076",
+      "subject": "s0076",
+      "verdict": "screened",
+      "asset": "cardiac/chest-cohort/s0076/asset",
+      "overlay": "cardiac/chest-cohort/s0076/interior",
+      "descriptors": {
+        "chest_width_mm": 391.5,
+        "chest_depth_mm": 262.5,
+        "subcutaneous_fat_mm": 18.5,
+        "lungs_ml": 3896,
+        "heart_ml": 803.6
+      },
+      "fallbacks": [
+        "ivc_far_end_line",
+        "svc_level_min",
+        "port_radius_tolerance",
+        "port_axis_normal_reference (ivc 69.9 to 44.7 deg, pv_ls 60.8 to 56.3 deg)"
+      ],
+      "note": "graph stage passed on code 88c39bbb3 (peak 8.5 GB); asset peak 21.2 GB; functional proof with heart 853 pending; A2C at the nominal pose is outside_ct (13.8 % of the plane below the CT crop); heart_fills_its_footprint fails (leftover 0.465 of the footprint, limit 0.35): needs the chest scale (centroid estimate 0.88)",
+      "imaging_contract": {
+        "role_assignment_sha256": "4dd495b75d944beb2c0c68109e0143d7de489940f203a52aa135898b0ac336f4",
+        "mr_materials_sha256": "468812ee7fb1e6370b26feac89dcf7de95732117b2a827ed6ac6374b03170097",
+        "class_table_sha256": "c3b9e33fac7297e899dc9dad7a461070635f4a2e753ef52516db3cd47391b12b",
+        "recorded_from": "scanner metadata of the A4C cine fitted in this chest (5ca8db2b7e31 first frame source); the hashes follow the chest's class table, not the heart (heart 853 and 298 equal)"
+      }
+    },
+    {
+      "name": "s0657",
+      "subject": "s0657",
+      "verdict": "screened",
+      "asset": "cardiac/chest-cohort/s0657/asset",
+      "overlay": "cardiac/chest-cohort/s0657/interior",
+      "descriptors": {
+        "chest_width_mm": 330.0,
+        "chest_depth_mm": 297.0,
+        "subcutaneous_fat_mm": 8.3,
+        "lungs_ml": 9062,
+        "heart_ml": 579.4
+      },
+      "fallbacks": [
+        "port_axis_normal_reference (ivc 71 to within 60 deg)"
+      ],
+      "note": "graph stage passed on code 3329688d6 (peak 5.4 GB); asset 62 s / 4.7 GB host / 1.1 GB card (CUDA transform); overlay rules v2; functional proof with heart 853 pending; fit of heart 853 refused by name: aortic hand-over station (window [258, 254] mm on a 260 mm chain)",
+      "imaging_contract": {
+        "role_assignment_sha256": "22a39e1bf5b132e126eec379681c6b1e5d7d347b9881e8ef6c8010f53074d126",
+        "mr_materials_sha256": "fe7e9bd22da3591b094dae2caab2d99c42ab575d83c1bb92e45db83aa575fa4b",
+        "class_table_sha256": "ba4186f67abb63faeaa4d36fa31e3a3ba75b2eb85a32519c726842032263af85",
+        "recorded_from": "scanner metadata of the A4C cine fitted in this chest (5ca8db2b7e31 first frame source); the hashes follow the chest's class table, not the heart (heart 853 and 298 equal)"
+      }
+    },
+    {
+      "name": "s0024",
+      "subject": "s0024",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "round1_svc"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): svc: the vessel label does not reach the chamber label (no component)",
+      "receipt": "cardiac/chest-cohort/s0024/receipts/preflight.json"
+    },
+    {
+      "name": "s0029",
+      "subject": "s0029",
+      "verdict": "screened",
+      "asset": "cardiac/chest-cohort/join3/s0029/asset",
+      "overlay": "cardiac/chest-cohort/join3/s0029/interior",
+      "descriptors": {
+        "chest_width_mm": 360.0,
+        "chest_depth_mm": 289.5,
+        "subcutaneous_fat_mm": 12.1,
+        "lungs_ml": 6801,
+        "heart_ml": 634.8
+      },
+      "us_qualified": false,
+      "fallbacks": [
+        "ivc_far_end_line",
+        "svc_level_min",
+        "svc_guide_reaches_chamber_within",
+        "svc_guided_extension",
+        "pv_extra_vein (pv_r_extra1)"
+      ],
+      "note": "built from the thorax input alone under the IVC reading gate (code 8e2f4cbb9); IVC reading 10.62 mm label / 11.77 mm line, 7.5 deg (the 3 mm section 14.0 mm); the recorded extra pulmonary vein pv_r_extra1 is joined to its stub vein by a constructed connector (vgm_join; the tube of the stub vein hands over before the join, a fit refuses by name where no station within that cap keeps the clearances: NoVeinStationUnderJoin); rebuilt on 7 December (join3, 75 mm y air margin); MR only, not qualified for ultrasound",
+      "imaging_contract": {
+        "role_assignment_sha256": "858651cbdfdbd20453b73fd35f2e9504c793104b4ecefd3e446f315fd3db188b",
+        "mr_materials_sha256": "b4b39e8b4d32d12cb7634b6d1b34f84e80bad4d171585930b8d24c141ed892b7",
+        "class_table_sha256": "8e837de96ce31f81173d55773ddbff1f002a23086485072e0a79cda51edbd08a",
+        "recorded_from": "scanner metadata of the A4C cine fitted in this chest (775e1d838698 first frame source); the hashes follow the chest's class table, not the heart (heart 853 and 298 equal)"
+      }
+    },
+    {
+      "name": "s0040",
+      "subject": "s0040",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "ostium_region_size"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): ostium region 26.9 times the left atrium label (limit 10): bright soft tissue leaks in at 70 HU",
+      "receipt": "cardiac/chest-cohort/s0040/receipts/preflight.json"
+    },
+    {
+      "name": "s0163",
+      "subject": "s0163",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "vein_ostia_count"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): label defect: left lower-lobe vein absent from the accepted paths (rejected lower-left path 10.7 mm long, inscribed 3.4 mm); stub veins right 2 (of 4 accepted paths: upper 6.9, middle 5.6 / 31 mm, lower 7.8 mm, and two 16 to 17 mm paths on the atrial floor), left 1 (upper, 8.7 mm); the second left path is 17 mm long",
+      "receipt": "cardiac/chest-cohort/s0163/receipts/preflight.json"
+    },
+    {
+      "name": "s0507",
+      "subject": "s0507",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "vein_ostia_count"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): label defect: one right vein (lower lobe, inscribed 8.6 mm, vein-region section 11.1 mm at 5 mm) with one thick branch within 40 mm: the label merges the two right veins (CT shows two, at two heights) or one is absent; left 2 (7.0 and 7.6 mm)",
+      "receipt": "cardiac/chest-cohort/s0507/receipts/preflight.json"
+    },
+    {
+      "name": "s0669",
+      "subject": "s0669",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "no_ostium_path"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): ostial paths: right 0, left 0 (two per side give the four named ports)",
+      "receipt": "cardiac/chest-cohort/s0669/receipts/preflight.json"
+    },
+    {
+      "name": "s0692",
+      "subject": "s0692",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "vein_ostia_count"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): label defect: veins thin in the label in a 356 HU atrium: one right path 20 mm long, inscribed 3.4 mm; none on the left (rejected upper-left 22.5 mm, inscribed 2.1 mm); label within 6 mm of the atrium 11.0 mL right and 8.8 mL left. Also the graph stage refuses it on the aorta refit unless the bone mask is released (fallback bone_release_for_uncovered_vessel)",
+      "receipt": "cardiac/chest-cohort/s0692/receipts/preflight.json"
+    },
+    {
+      "name": "s0869",
+      "subject": "s0869",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "vein_ostia_count"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): label defect: the right lower-lobe vein is rejected by the lateral test: probable real vein rejected by the lateral test (115.9 mm long, inscribed 6.4 mm, lateral fraction 0.13; not rescued: s0011 rejects a 38.3 mm / 5.4 mm / 0.18 path); right has the upper vein (7.3 mm) and a 22 mm / 3.4 mm inferior stub that is a recorded extra",
+      "receipt": "cardiac/chest-cohort/s0869/receipts/preflight.json"
+    },
+    {
+      "name": "s1012",
+      "subject": "s1012",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "vein_ostia_count"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): label defect: left upper-lobe vein not in the vein region (one left path, lower lobe, inscribed 9.2 mm, one thick branch to 35 mm); right 3 (middle 6.2, lower 7.3 mm, thin inferior 3.4 mm / 27 mm: a recorded extra)",
+      "receipt": "cardiac/chest-cohort/s1012/receipts/preflight.json"
+    },
+    {
+      "name": "s1143",
+      "subject": "s1143",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "ostium_region_size"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): ostium region 14.1 times the left atrium label (limit 10): bright soft tissue leaks in at 70 HU",
+      "receipt": "cardiac/chest-cohort/s1143/receipts/preflight.json"
+    },
+    {
+      "name": "s1340",
+      "subject": "s1340",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "ostium_region_size"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): ostium region 14.6 times the left atrium label (limit 10): bright soft tissue leaks in at 70 HU",
+      "receipt": "cardiac/chest-cohort/s1340/receipts/preflight.json"
+    },
+    {
+      "name": "s1361",
+      "subject": "s1361",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "round1_ivc"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): no usable cross-sections along the path",
+      "receipt": "cardiac/chest-cohort/s1361/receipts/preflight.json"
+    },
+    {
+      "name": "s1379",
+      "subject": "s1379",
+      "verdict": "screened",
+      "asset": "cardiac/chest-cohort/join3/s1379/asset",
+      "overlay": "cardiac/chest-cohort/join3/s1379/interior",
+      "descriptors": {
+        "chest_width_mm": 354.0,
+        "chest_depth_mm": 298.5,
+        "subcutaneous_fat_mm": 17.5,
+        "lungs_ml": 7469,
+        "heart_ml": 823.4
+      },
+      "us_qualified": false,
+      "fallbacks": [
+        "ivc_far_end_line",
+        "svc_level_min",
+        "svc_guide_reaches_chamber_within",
+        "svc_guided_extension",
+        "pv_extra_vein (pv_r_extra1)",
+        "port_axis_normal_reference (pv_ls 61.1 to 38.6 deg)"
+      ],
+      "note": "built from the thorax input alone under the IVC reading gate (code 8e2f4cbb9); IVC reading 13.11 mm label / 14.68 mm line, 29.7 deg (the 3 mm section 13.0 mm); the recorded extra pulmonary vein pv_r_extra1 is joined to its stub vein by a constructed connector (vgm_join; the tube of the stub vein hands over before the join, a fit refuses by name where no station within that cap keeps the clearances: NoVeinStationUnderJoin); rebuilt on 7 December (join3, 75 mm y air margin); MR only, not qualified for ultrasound",
+      "imaging_contract": {
+        "role_assignment_sha256": "741731e9a768851a4d4654c19b42653cdd731a1f3421f953b4116370728b4017",
+        "mr_materials_sha256": "30f4c385adfb7fc4437d34574d94ab7dec9c54fa661008ad08c24bf619d6e611",
+        "class_table_sha256": "8e837de96ce31f81173d55773ddbff1f002a23086485072e0a79cda51edbd08a",
+        "recorded_from": "scanner metadata of the A4C cine fitted in this chest (74d7deb0dd61 first frame source); the hashes follow the chest's class table, not the heart (heart 853 and 298 equal)"
+      }
+    },
+    {
+      "name": "s1016",
+      "subject": "s1016",
+      "verdict": "refused",
+      "reason": "graph stage: port ivc: radius 16.2 mm outside [5.0 - 0.75, 12.0]; the pre-flight passes (veins right 2, left 3: the third left vein, 4.5 mm inscribed and 22 mm long at mid height, is a recorded extra, pv_l_extra1; a lingular vein or the appendage root)",
+      "receipt": "cardiac/chest-cohort/s1016/receipts/preflight.json"
+    },
+    {
+      "name": "s1362",
+      "subject": "s1362",
+      "verdict": "preflight_refused",
+      "criterion": [
+        "vein_ostia_count"
+      ],
+      "reason": "pre-flight (CT only, before the graph stage): label defect: right one vein (upper lobe, inscribed 7.6 mm, 138 mm); left upper vein 4.5 mm / 33 mm only; the left lower-lobe vein is rejected by the lateral test: probable real vein rejected by the lateral test (46.3 mm long, inscribed 6.7 mm, lateral fraction 0.0; not rescued)",
+      "receipt": "cardiac/chest-cohort/s1362/receipts/preflight.json"
+    },
+    {
+      "name": "s0332",
+      "subject": "s0332",
+      "verdict": "refused",
+      "reason": "graph stage refused: port svc: radius 3.5 mm outside [5.0 - 0.75, 12.0]; every other gate passes (pre-flight passes; round 1 with the recorded bone release and SVC reach fallbacks). Not built either: the old cohort's prepare step of 9 November failed, so there is no v1 model"
+    },
+    {
+      "name": "s0778",
+      "subject": "s0778",
+      "verdict": "screened",
+      "asset": "cardiac/chest-cohort/air2/s0778/asset",
+      "overlay": "cardiac/chest-cohort/air2/s0778/interior",
+      "descriptors": {
+        "chest_width_mm": 357.0,
+        "chest_depth_mm": 298.5,
+        "subcutaneous_fat_mm": 9.3,
+        "lungs_ml": 7993,
+        "heart_ml": 673.0
+      },
+      "us_qualified": false,
+      "fallbacks": [
+        "ivc_far_end_line",
+        "svc_guide_reaches_chamber_within",
+        "svc_guided_extension"
+      ],
+      "note": "built from the thorax input alone under the IVC reading gate, with air on each y face that no body reaches (chest contract branch); IVC reading 13.53 mm label / 13.79 mm line, 35.2 deg (the 3 mm section 13.3 mm); MR only, not qualified for ultrasound",
+      "imaging_contract": {
+        "role_assignment_sha256": "858651cbdfdbd20453b73fd35f2e9504c793104b4ecefd3e446f315fd3db188b",
+        "mr_materials_sha256": "b4b39e8b4d32d12cb7634b6d1b34f84e80bad4d171585930b8d24c141ed892b7",
+        "class_table_sha256": "fe69ccbd2e81f4a378082abc5a599b6c67783b0ea7c8aaf4ba16f5305a2156bf",
+        "recorded_from": "scanner metadata of the A4C cine fitted in this chest (5ca8db2b7e31 first frame source); the hashes follow the chest's class table, not the heart (heart 853 and 298 equal)"
+      }
+    },
+    {
+      "name": "s0720",
+      "subject": "s0720",
+      "verdict": "refused",
+      "reason": "graph stage refused: port ivc: radius 14.3 mm outside [5.0 - 0.75, 12.0] (oval section, aspect 1.7 to 1.9, at the atrial funnel) and port pv_ls: axis 64 deg from the centroid direction, 60.1 deg from the outward normal (limit 60); pre-flight passes"
+    },
+    {
+      "name": "s0884",
+      "subject": "s0884",
+      "verdict": "screened",
+      "asset": "cardiac/chest-cohort/air3/s0884/asset",
+      "overlay": "cardiac/chest-cohort/air3/s0884/interior",
+      "descriptors": {
+        "chest_width_mm": 376.5,
+        "chest_depth_mm": 282.0,
+        "subcutaneous_fat_mm": 20.3,
+        "lungs_ml": 5212,
+        "heart_ml": 670.9
+      },
+      "us_qualified": false,
+      "fallbacks": [
+        "ivc_far_end_line",
+        "port_axis_normal_reference (pv_li 76.5 to 56.0 deg)"
+      ],
+      "note": "built from the thorax input alone under the IVC reading gate, with air on each y face that no body reaches (chest contract branch); IVC reading 12.31 mm label / 13.59 mm line, 59.6 deg (the 3 mm section 9.1 mm, 82 deg from the centroid direction and 66.8 deg from the normal over the first 10 mm); MR only, not qualified for ultrasound",
+      "imaging_contract": {
+        "role_assignment_sha256": "858651cbdfdbd20453b73fd35f2e9504c793104b4ecefd3e446f315fd3db188b",
+        "mr_materials_sha256": "b4b39e8b4d32d12cb7634b6d1b34f84e80bad4d171585930b8d24c141ed892b7",
+        "class_table_sha256": "8e837de96ce31f81173d55773ddbff1f002a23086485072e0a79cda51edbd08a",
+        "recorded_from": "scanner metadata of the A4C cine fitted in this chest (5ca8db2b7e31 first frame source); the hashes follow the chest's class table, not the heart (heart 853 and 298 equal)"
+      }
+    },
+    {
+      "name": "s0011-ct",
+      "subject": "s0011",
+      "verdict": "screened",
+      "asset": "cardiac/chest-cohort/ct/s0011/asset",
+      "overlay": "cardiac/chest-cohort/ct/s0011/interior-v1",
+      "descriptors": {
+        "chest_width_mm": 376.5,
+        "chest_depth_mm": 268.5,
+        "subcutaneous_fat_mm": 19.7,
+        "lungs_ml": 5281,
+        "heart_ml": 515.1
+      },
+      "us_qualified": false,
+      "note": "the default chest rebuilt from its thorax input alone (no v1 model; lattice of the default chest, 75 mm of air in x and z), its interior overlay built with the rules of the default chest (v1): the proof of the v1-free path; MR only"
+    },
+    {
+      "name": "s1297",
+      "subject": "s1297",
+      "verdict": "screened",
+      "asset": "cardiac/chest-cohort/air3/s1297/asset",
+      "overlay": "cardiac/chest-cohort/air3/s1297/interior",
+      "descriptors": {
+        "chest_width_mm": 328.5,
+        "chest_depth_mm": 256.5,
+        "subcutaneous_fat_mm": 15.2,
+        "lungs_ml": 4710,
+        "heart_ml": 499.9
+      },
+      "us_qualified": false,
+      "fallbacks": [
+        "port_axis_normal_reference x2"
+      ],
+      "note": "built from the thorax input alone (no v1 model: the old cohort's build step of 9 November failed on a rib clearance, which concerns the old heart, not the chest); graph stage passed (97.7 s, 4.3 GB); rebuilt on 7 December with the 75 mm air margin on the y faces the body does not reach (air3: grid 522 x 522 x 467 from 522 x 372 x 467); MR only, not qualified for ultrasound; functional proof with heart 853",
+      "imaging_contract": {
+        "role_assignment_sha256": "858651cbdfdbd20453b73fd35f2e9504c793104b4ecefd3e446f315fd3db188b",
+        "mr_materials_sha256": "b4b39e8b4d32d12cb7634b6d1b34f84e80bad4d171585930b8d24c141ed892b7",
+        "class_table_sha256": "8e837de96ce31f81173d55773ddbff1f002a23086485072e0a79cda51edbd08a",
+        "recorded_from": "scanner metadata of the A4C cine fitted in this chest (f61f50522d11 first frame source); the hashes follow the chest's class table, not the heart (heart 853 and 298 equal)"
+      }
+    }
+  ]
+}

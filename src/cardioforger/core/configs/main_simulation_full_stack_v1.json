@@ -1,0 +1,66 @@
+{
+  "schema": 2,
+  "name": "main-full-default-stack-v1",
+  "description": "Default stack on main-root8: the built-in solver policy of simulate (core/simulate_defaults.py; the profile states only the model, the record and the checkpoint forks) with the four ring-fit shell valves (prepare-right-valves --all-valves: all four refitted to the anatomical rings; MV and TV hinges on the ring surface, MV template built on the ring hinge), the AV contact root bound to lumen 175 and the PV contact root bound to the trunk lumen 178, and the contact candidate shell-img-ch4-root5-ec-mvr0-avr0 (MV edge/chord contact; MV and AV same-leaflet exclusion on the true one-ring). One identity: profile name + model default-stack-v1 + the prepared ring-valve hashes.",
+  "fidelity": "full",
+  "electrical": "fine",
+  "seed_options": {
+    "systemic-venous-resistance": 0.01,
+    "right-valve-inertia-coefficient": 2.09,
+    "contact-minimum-cosine": 0.1,
+    "linear-iterations": 240,
+    "newmark-mode": "damped",
+    "purkinje-solver": "conditional_fused_scalar",
+    "purkinje-iterations": 32
+  },
+  "run_options": {
+    "systemic-venous-resistance": 0.01,
+    "right-valve-inertia-coefficient": 2.09,
+    "contact-minimum-cosine": 0.1,
+    "newmark-mode": "damped",
+    "shell-valves": "both",
+    "shell-valve-candidate": "shell-img-ch4-root5-ec-mvr0-avr0",
+    "shell-mitral-modulus-factor": 0.1,
+    "record-detail": "economic",
+    "export-every": 2,
+    "shell-valve-frame-every-ms": 2,
+    "checkpoint-every": 200,
+    "voltage-frames-every-ms": 2,
+    "shell-right-valves": "@stack/ring-valves",
+    "shell-tricuspid-modulus-factor": 0.3,
+    "shell-pulmonary-modulus-factor": 1.0
+  },
+  "run_flags": [
+    "allow-newmark-policy-change",
+    "allow-activation-sequence-change",
+    "shell-valves-replace-reduced-gates",
+    "allow-electrical-diffusion-policy-change",
+    "shell-left-ring-refit"
+  ],
+  "replay": {
+    "options": {
+      "spacing-mm": 1.5,
+      "source-motion": "linear",
+      "leaflet-domain-policy": "park",
+      "leaflet-treatment": "penalty",
+      "leaflet-penalty-scale": 6,
+      "leaflet-penalty-iterations": 8,
+      "field-dtype": "float16",
+      "field-interval-ms": 2,
+      "leaflet-domain-preflight-every-ms": 20,
+      "heart": "both"
+    },
+    "flags": []
+  },
+  "model": "default-stack-v1",
+  "stack": [
+    "unified-record-format",
+    "root-continuity-v1",
+    "pulmonary-annulus-v1",
+    "gv1-pulmonary-trunk-v1",
+    "tissue-labels-v1",
+    "right-valve-shells-v1 ring refit (TV/PV/AV/MV; MV/TV hinge on the ring surface, MV ring template)",
+    "wall-bound roots (AV lumen 175, PV trunk lumen 178)",
+    "contact shell-img-ch4-root5-ec-mvr0-avr0 (MV edge/chord contact, MV/AV one-ring self-contact)"
+  ]
+}

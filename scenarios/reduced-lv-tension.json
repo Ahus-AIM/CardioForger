@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "reduced-lv-tension",
+  "title": "Weakened LV contraction",
+  "description": "Land17 Tref and uncapped active tension at fixed calcium/stretch/history scale by 0.7 in LV myocardium (material 31) only; EF is not prescribed.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/lv-active-tension-down"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "Land17 Tref and uncapped active tension at fixed calcium/stretch/history scale by 0.7 in LV myocardium (material 31) only; EF is not prescribed."
+  }
+}

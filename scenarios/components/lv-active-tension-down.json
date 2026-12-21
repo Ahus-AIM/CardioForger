@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "lv-active-tension-down",
+  "description": "Land17 Tref and uncapped active tension at fixed calcium/stretch/history scale by 0.7 in LV myocardium (material 31) only; EF is not prescribed.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "settings": {
+      "Materials.Mat_31.Land17.Tref": {
+        "multiply": 0.7,
+        "unit": "kPa"
+      }
+    }
+  },
+  "notes": [
+    "Material 30 = RV; 31 = LV; 32 = RA; 33 = LA. No scar, cell loss or passive-material change."
+  ],
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/28392437/",
+    "src/cardioforger/mechanics/activation.py"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+ "schema": "template-openings-v1",
+ "template": {
+  "case": "250",
+  "file": "joint-vessels-v5-cs.npz",
+  "sha256": "1fee704bf5e2578929542003e0457a92bd25835e0754f089f3becb74abf6fe71"
+ },
+ "provenance": "Constants of the finished case 250 heart that its build wrote and that the fitted hearts inherit (same topology). cs_stub.json of that build (sha256 0f253ba6e77e3360903a5690395626c43bd5552bff7e6b9a354a25bdfad5216a): end_ring.axis and end_ring.margin_mm. proximal_rim_ids and proximal_centre_mm: the outer rim of the coronary-sinus inlet bore of the case 250 heart before the stub was added (read back with bores.find_bores on that intermediate heart; the same rim ids and centre are in the template, checked by the readback).",
+ "cs_stub_reference": {
+  "end_ring_axis": [
+   0.63858,
+   0.40674,
+   0.65329
+  ],
+  "margin_mm": 0.15
+ },
+ "proximal_rim_ids": [
+  60417,
+  60418,
+  60419,
+  60420,
+  60421,
+  60422,
+  60423,
+  60424,
+  60425,
+  60426
+ ],
+ "proximal_centre_mm": [
+  6.64866242,
+  -164.15970973,
+  179.26069037
+ ],
+ "centre_tolerance_mm": 0.3
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "spherical-heart",
+  "title": "Spherical heart",
+  "description": "Shorter long axis and wider short axis, geometry only.",
+  "clinical_intent": "Anatomical variation for imaging and signal studies; no change of material, cell or loading. Unqualified: not calibrated to a disease.",
+  "overlays": {
+    "shape": {
+      "long_axis_factor": 0.88,
+      "short_axis_factor": 1.08
+    }
+  }
+}

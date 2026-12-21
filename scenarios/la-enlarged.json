@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "la-enlarged",
+  "title": "Enlarged left atrium",
+  "description": "Left atrium enlarged to 1.6 times its volume, with conduction slowed by about 25 % in its wall and Bachmann's bundle.",
+  "clinical_intent": "Structural remodelling of a dilated left atrium for ECG, imaging and signal studies: longer path and slower conduction. Unqualified: not calibrated to a disease or patient; fibrosis pattern, hypertrophy and cell remodelling are not modelled.",
+  "overlays": {
+    "shape": {
+      "la_volume_factor": 1.6,
+      "la_conductivity_factor": 0.5625
+    }
+  },
+  "notes": [
+    "Conductivity 0.75^2 = 0.5625, for conduction speed x0.75 if speed goes as its square root; the measured effect is in the record. 25 % is the sensitivity step of Andlauer et al. 2018, not a patient measurement. Slowed LA conduction with dilation: mitral stenosis and atrial septal defect mapping studies."
+  ],
+  "sources": [
+    "https://esc365.escardio.org/journal/57938 (Andlauer et al. 2018, Europace, abstract)",
+    "https://digital.library.adelaide.edu.au/items/31324441-0def-4e1b-acbf-55ea5c04dc1e (rheumatic mitral stenosis, abstract)"
+  ]
+}

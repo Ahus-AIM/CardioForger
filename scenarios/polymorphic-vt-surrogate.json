@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "polymorphic-vt-surrogate",
+  "title": "Polymorphic ventricular tachycardia (surrogate)",
+  "description": "Surrogate polymorphic ventricular tachycardia: three unsynchronised ventricular foci (LV lateral free wall, LV posterior paraseptal, RV anterior free wall) with incommensurate periods 0.28, 0.31 and 0.35 s and staggered first beats, on continuing sinus rhythm. Whichever focus finds excitable tissue captures, so the QRS morphology and cycle length change beat to beat.",
+  "clinical_intent": "Irregular wide QRS of changing morphology at about 180-210 bpm with AV dissociation and collapsing stroke volume. Reduced mechanism experiment: competing automatic foci, not re-entry or fibrillation; no diagnostic or clinical validation is claimed.",
+  "overlays": {
+    "stimulation": {
+      "ventricular_foci": [
+        {"name": "lv_lateral", "chamber": "LV", "wall": "free", "height": 0.4, "angle_deg": 180, "radius_mm": 6.0, "period_s": 0.28, "offset_s": 0.30},
+        {"name": "lv_posterior_paraseptal", "chamber": "LV", "wall": "free", "height": 0.35, "angle_deg": -70, "radius_mm": 6.0, "period_s": 0.31, "offset_s": 0.42},
+        {"name": "rv_anterior", "chamber": "RV", "wall": "free", "height": 0.5, "angle_deg": 60, "radius_mm": 6.0, "period_s": 0.35, "offset_s": 0.37}
+      ]
+    }
+  },
+  "expected_signature": {"status": "experimental", "rhythm": "irregular wide QRS of changing morphology, sinus P waves independent"}
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "slow-distal-purkinje",
+  "title": "Slow distal Purkinje conduction",
+  "description": "Reduced distal cable conduction target, 3 to 2 m/s.",
+  "clinical_intent": "Reduced mechanism experiment; no diagnostic or clinical validation is claimed.",
+  "overlays": {},
+  "references": [
+    "components/distal-cable-slowing"
+  ],
+  "expected_signature": {
+    "status": "experimental",
+    "prediction": "Distal edge conductance decreases on unchanged network geometry; activation and QRS changes remain experimental."
+  }
+}

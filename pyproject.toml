@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cardioforger"
+version = "0.1.0"
+description = "GPU whole-heart simulation with synthetic CT, MR and ultrasound image formation"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=2",
+    "scipy>=1.14",
+    "meshio>=5.3",
+    "torch>=2.10,<2.11",
+    "cupy-cuda12x>=13.6,<14",
+    "cuda-bindings>=12.9,<13",
+    "zarr>=3.1.6",
+    "numcodecs>=0.16.6",
+    "pillow>=11",
+    "pyvista>=0.46,<0.47",
+    "vtk>=9.5,<9.6",
+    "manifold3d>=3.3,<4",
+]
+
+[project.optional-dependencies]
+reports = ["matplotlib>=3.10"]
+visualization = [
+    "trame>=3,<4",
+    "trame-vtk>=2,<3",
+    "trame-vuetify>=3,<4",
+]
+
+[project.scripts]
+cardioforger = "cardioforger.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Ahus-AIM/CardioForger"
+
+[dependency-groups]
+dev = ["matplotlib>=3.10", "pre-commit>=4.2", "pytest>=8", "ruff==0.17.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cardioforger"]
+
+[tool.semantic_release]
+version_toml = ["pyproject.toml:project.version"]
+branch = "main"
+tag_format = "v{version}"
+commit_parser = "conventional"
+build_command = "uv lock && git add uv.lock"
+upload_to_vcs_release = true
+allow_zero_version = true
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["data", "runs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PERF", "RUF"]
+ignore = ["E501"]  # the formatter wraps code; long comment and string lines are allowed
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

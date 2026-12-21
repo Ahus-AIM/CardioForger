@@ -1,0 +1,24 @@
+{
+  "version": "pinned-rebuild-configs-v1",
+  "rule": "A per-case configs/rebuild-case<N>-template.json is used by the chain only when it is listed here with its sha256; a per-case file that is not listed, or whose sha256 differs, is a named refusal; a case without a per-case file takes the default set (template_defaults).",
+  "pins": {
+    "146": {
+      "file": "rebuild-case146-template.json",
+      "sha256": "980423bd9c77ff54372305f1d4e16601f64deb9d1fdd5771eab3e5e6a0635ac4",
+      "reason": "Accepted heart: its tree and aortic wall target (0.4253) are pinned by hand for its smaller aorta; pad rule open-faces-v1; the fat is built by the chain like every heart's."
+    },
+    "375": {
+      "file": "rebuild-case375-template.json",
+      "sha256": "df7241d1b5933a8a536153c56ba54afd6ab59c49e0d6c55b489fbd744097e93d",
+      "reason": "Accepted heart: its tree and recorded file hashes are pinned; pad rule open-faces-v1; the fat is built by the chain like every heart's."
+    },
+    "748": {
+      "file": "rebuild-case748-template.json",
+      "sha256": "feb19274de4c67774183273674677005fa5ee460f32cad64bc862f077cea3191",
+      "reason": "Deliberate pin of the seed and seat rule that pass the build's QA (seed 23, wall-aware-v2, see pinned_because in the file)."
+    }
+  },
+  "retired": {
+    "464": "7 December 2026: rebuild-case464-template.json (seed order 5, 7, 2, 4, envelope-v1, shell fat version 1, aortic wall target 0.80, pad open-faces-v1) retired like 879's: its accepted tree (seed 5) is refused by the lift preflight of main and the other three seeds fail the build's QA, so the chain takes the default set; the hand build of 5 December (rebuild464-seed5) is reproducible only from the commit before this one"
+  }
+}

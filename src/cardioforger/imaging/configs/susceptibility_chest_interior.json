@@ -1,0 +1,79 @@
+{
+ "schema": 2,
+ "purpose": "Susceptibility of the material roles that the chest interior overlay adds or re-labels, in ppm relative to water (the convention of susceptibility.role_ppm in the MR protocol). Read by mr/susceptibility_roles.py: the ONE resolver of the per-role dipole path of the protocol and of the B0 map generator. A role the protocol lists keeps the protocol value; a role with 'inherits' takes the value of its parent role from the protocol; the others take rel_water_ppm. Roles of an overlay family are active only when that family is declared in the scene.",
+ "units": "ppm, SI volume susceptibility",
+ "water_abs_ppm": -9.05,
+ "provenance": "Literature values quoted from the cited papers as remembered, NOT re-extracted from the papers in this session: Schenck, Med Phys 23:815-850 (1996) for water -9.05, air +0.36 and adipose about -8.4 ppm; Hopkins and Wehrli, Magn Reson Med 37:494-500 (1997) for cortical bone about -11.3 ppm. Verify before quantitative use.",
+ "role_chi": {
+  "bone_cortex": {
+   "family": "bone",
+   "rel_water_ppm": -2.25,
+   "abs_ppm": -11.3,
+   "note": "cortical bone, SI volume susceptibility (Hopkins and Wehrli, Magn Reson Med 37:494, 1997)"
+  },
+  "bone_marrow": {
+   "family": "bone",
+   "overlay_name": "marrow_mixed",
+   "rel_water_ppm": 0.357,
+   "abs_ppm": -8.693,
+   "fat_fraction_nominal": 0.55,
+   "note": "linear mixture of fat (-8.4 ppm) and water (-9.05 ppm) by the nominal fat fraction of the level; trabecular bone volume (about 0.1-0.25 of the vertebral marrow volume, -11.3 ppm) is NOT included: add bv_tv*(-11.3 - marrow) if wanted"
+  },
+  "marrow_water_rich": {
+   "family": "bone",
+   "rel_water_ppm": 0.195,
+   "abs_ppm": -8.855,
+   "fat_fraction_nominal": 0.3,
+   "note": "linear mixture of fat (-8.4 ppm) and water (-9.05 ppm) by the nominal fat fraction of the level; trabecular bone volume (about 0.1-0.25 of the vertebral marrow volume, -11.3 ppm) is NOT included: add bv_tv*(-11.3 - marrow) if wanted"
+  },
+  "marrow_fatty": {
+   "family": "bone",
+   "rel_water_ppm": 0.52,
+   "abs_ppm": -8.53,
+   "fat_fraction_nominal": 0.8,
+   "note": "linear mixture of fat (-8.4 ppm) and water (-9.05 ppm) by the nominal fat fraction of the level; trabecular bone volume (about 0.1-0.25 of the vertebral marrow volume, -11.3 ppm) is NOT included: add bv_tv*(-11.3 - marrow) if wanted"
+  },
+  "costal_cartilage": {
+   "family": "wall",
+   "rel_water_ppm": 0.0,
+   "note": "assumed water-like soft tissue (the cartilage proxy is withheld; no overlay voxel carries this role)"
+  }
+ },
+ "lung_density_roles": {
+  "family": "lung",
+  "inherits": "lung",
+  "rule": "The eight lung_density_k roles carry the susceptibility of the protocol role lung (6 ppm in mr_cine_default.json), the established prior of the uniform lung; the density affects proton density only. The alternative density rule (anatomy spec chest_interior_lung_chi = density) takes rel = 9.41 x (1 - rho) per level: it doubles the field spread in the heart and is unverified; it is selectable and off.",
+  "density_rule_rel_water_ppm": {
+   "lung_density_0": 8.704,
+   "lung_density_1": 8.328,
+   "lung_density_2": 8.046,
+   "lung_density_3": 7.763,
+   "lung_density_4": 7.434,
+   "lung_density_5": 7.01,
+   "lung_density_6": 6.399,
+   "lung_density_7": 5.364
+  },
+  "density_rule_formula": "macroscopic average: air fraction (1 - rho) x 9.41 ppm, rho = 1 + HU/1000 at the bin centre; alveolar microstructure not modelled"
+ },
+ "roles_that_follow_the_protocol": {
+  "wall_fat": {
+   "role": "fat",
+   "table_value_rel_water_ppm": 0.65,
+   "note": "the overlay's wall fat carries the role fat, which has one protocol value (0.4 ppm) for all fat; the Schenck-based table value is informational"
+  },
+  "bowel_gas": {
+   "role": "air",
+   "table_value_rel_water_ppm": 9.41,
+   "note": "gas carries the role air (protocol 9.0 ppm, the same quantity rounded; +0.36 ppm absolute)"
+  }
+ },
+ "scanner_part_of_role": {
+  "bone_cortex": "scene:chest_interior:bone_cortex",
+  "marrow_water_rich": "scene:chest_interior:marrow_water_rich",
+  "marrow_mixed": "scene:chest_interior:marrow_mixed",
+  "marrow_fatty": "scene:chest_interior:marrow_fatty",
+  "wall_fat": "scene:chest_interior:wall_fat",
+  "costal_cartilage": "scene:chest_interior:costal_cartilage",
+  "bowel_gas": "scene:chest_interior:bowel_gas"
+ }
+}
